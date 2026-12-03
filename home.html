@@ -1,0 +1,125 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>BMainQuest | Home</title>
+
+
+    <!-- LOCAL CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- LOCAL JAVASCRIPT -->
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/home.js"></script>
+
+</head>
+
+<body>
+
+
+    <!-- =====================================
+         HOME PAGE
+    ====================================== -->
+
+    <main class="home-layout">
+
+
+        <!-- USER DASHBOARD -->
+
+        <section class="home-card">
+
+
+            <!-- LOGO -->
+
+            <a class="brand" href="home.html">
+
+                <span class="brand-icon" aria-hidden="true">
+
+                    ↗
+
+                </span>
+
+                BMAINQUEST<span class="brand-dot">.</span>
+
+            </a>
+
+
+
+            <!-- SESSION STATUS -->
+
+            <p id="home-status"
+               role="status"
+               aria-live="polite">
+
+                Checking your session…
+
+            </p>
+
+
+
+            <!-- =====================================
+                 AUTHENTICATED USER CONTENT
+            ====================================== -->
+
+            <div id="home-content" hidden>
+
+
+                <!-- WELCOME MESSAGE -->
+
+                <h1 id="welcome">
+
+                    Welcome, runner.
+
+                </h1>
+
+
+                <!-- DESCRIPTION -->
+
+                <p>
+
+                    You are logged in.
+
+                    The personalized onboarding and dashboard
+                    will be built in the next phase.
+
+                </p>
+
+
+
+                <!-- LOGOUT BUTTON -->
+
+                <button
+
+                    class="primary"
+
+                    id="logout"
+
+                    type="button">
+
+                    Log out
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>

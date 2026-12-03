@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>BMainQuest | Your race. Your pace.</title>
+
+
+    <!-- LOCAL CSS -->
+
+    <link rel="stylesheet" href="css/style.css">
+
+
+    <!-- LOCAL JAVASCRIPT -->
+
+    <script defer src="js/config.js"></script>
+    <script defer src="js/auth.js"></script>
+
+</head>
+
+<body>
+
+<main class="auth-layout">
+
+
+    <!-- =====================================
+         HERO SECTION
+    ====================================== -->
+
+    <section class="hero" aria-label="About BMainQuest">
+
+
+        <!-- LOGO -->
+
+        <a class="brand" href="index.html">
+
+            <span class="brand-icon" aria-hidden="true">
+                ↗
+            </span>
+
+            BMAINQUEST<span class="brand-dot">.</span>
+
+        </a>
+
+
+        <!-- HERO CONTENT -->
+
+        <div class="hero-copy">
+
+            <span class="eyebrow">
+
+                <span class="live-dot"></span>
+
+                YOUR PERSONAL RUNNING COACH
+
+            </span>
+
+
+            <!-- MAIN TITLE -->
+
+            <h1>
+
+                Your race.<br>
+
+                <em>Your pace.</em>
+
+            </h1>
+
+
+            <!-- DESCRIPTION -->
+
+            <p>
+
+                Train smarter, find your rhythm and make
+                every kilometer count.
+
+            </p>
+
+
+            <!-- =====================================
+                 MARATHON IMAGE
+            ====================================== -->
+
+            <div class="route-art">
+
+                <img
+
+                    class="marathon-image"
+
+                    src="Slike/Maraton.png"
+
+                    alt="Stylized marathon city map"
+
+                    draggable="false"
+
+                >
+
+
+                <div class="model-caption">
+
+                    <span>YOUR MARATHON JOURNEY</span>
+
+                    <span>42.195 KM</span>
+
+                </div>
+
+            </div>
+
+
+            <!-- APPLICATION FEATURES -->
+
+            <div class="features">
+
+                <span>01 / Smart training</span>
+
+                <span>02 / Live guidance</span>
+
+                <span>03 / Your music</span>
+
+            </div>
+
+        </div>
+
+
+        <!-- HERO FOOTER -->
+
+        <p class="hero-footer">
+
+            BUILT FOR EVERY FINISH LINE
+
+            <span>•</span>
+
+            BELGRADE
+
+        </p>
+
+    </section>
+
+
+
+    <!-- =====================================
+         AUTHENTICATION SECTION
+    ====================================== -->
+
+    <section class="auth-panel"
+             aria-label="Account access">
+
+        <div class="auth-card">
+
+
+            <!-- LOGIN / SIGNUP TABS -->
+
+            <div class="tabs"
+                 role="group"
+                 aria-label="Account action">
+
+                <button
+
+                    type="button"
+
+                    class="tab active"
+
+                    id="login-tab"
+
+                    aria-pressed="true">
+
+                    Log in
+
+                </button>
+
+
+                <button
+
+                    type="button"
+
+                    class="tab"
+
+                    id="signup-tab"
+
+                    aria-pressed="false">
+
+                    Sign up
+
+                </button>
+
+            </div>
+
+
+
+            <!-- FORM HEADER -->
+
+            <div class="form-heading">
+
+                <p class="eyebrow">
+
+                    LET'S GET MOVING
+
+                </p>
+
+
+                <h2 id="form-title">
+
+                    Welcome back.
+
+                </h2>
+
+
+                <p id="form-description">
+
+                    Log in to continue your running journey.
+
+                </p>
+
+            </div>
+
+
+
+            <!-- =====================================
+                 AUTHENTICATION FORM
+            ====================================== -->
+
+            <form id="auth-form" method="post">
+
+
+                <!-- FULL NAME -->
+
+                <div id="name-field"
+                     class="field"
+                     hidden>
+
+                    <label for="full-name">
+
+                        Full name
+
+                    </label>
+
+
+                    <input
+
+                        id="full-name"
+
+                        name="name"
+
+                        type="text"
+
+                        autocomplete="name"
+
+                        placeholder="Alex Runner"
+
+                        maxlength="100"
+
+                        disabled
+
+                    >
+
+                </div>
+
+
+
+                <!-- EMAIL -->
+
+                <div class="field">
+
+                    <label for="email">
+
+                        Email address
+
+                    </label>
+
+
+                    <input
+
+                        id="email"
+
+                        name="email"
+
+                        type="email"
+
+                        autocomplete="email"
+
+                        placeholder="you@example.com"
+
+                        required
+
+                    >
+
+                </div>
+
+
+
+                <!-- PASSWORD -->
+
+                <div class="field">
+
+                    <label for="password">
+
+                        Password
+
+                    </label>
+
+
+                    <div class="password-wrap">
+
+                        <input
+
+                            id="password"
+
+                            name="password"
+
+                            type="password"
+
+                            autocomplete="current-password"
+
+                            placeholder="Enter your password"
+
+                            required
+
+                        >
+
+
+                        <button
+
+                            type="button"
+
+                            class="show-password"
+
+                            id="toggle-password"
+
+                            aria-label="Show password"
+
+                            aria-pressed="false">
+
+                            Show
+
+                        </button>
+
+                    </div>
+
+
+                    <small id="password-hint" hidden>
+
+                        Use at least 8 characters.
+
+                    </small>
+
+                </div>
+
+
+
+                <!-- CONFIRM PASSWORD -->
+
+                <div id="confirm-field"
+                     class="field"
+                     hidden>
+
+                    <label for="confirm-password">
+
+                        Confirm password
+
+                    </label>
+
+
+                    <input
+
+                        id="confirm-password"
+
+                        type="password"
+
+                        autocomplete="new-password"
+
+                        placeholder="Repeat your password"
+
+                        disabled
+
+                    >
+
+                </div>
+
+
+
+                <!-- SUBMIT BUTTON -->
+
+                <button
+
+                    id="submit-button"
+
+                    type="submit"
+
+                    class="primary"
+
+                    disabled>
+
+                    Log in
+
+                    <span aria-hidden="true">→</span>
+
+                </button>
+
+
+
+                <!-- STATUS MESSAGE -->
+
+                <p
+
+                    id="status"
+
+                    class="status"
+
+                    role="status"
+
+                    aria-live="polite"
+
+                    hidden>
+
+                </p>
+
+            </form>
+
+
+
+            <!-- SWITCH BETWEEN LOGIN AND SIGNUP -->
+
+            <p class="switch-text">
+
+                <span id="switch-label">
+
+                    New to BMainQuest?
+
+                </span>
+
+
+                <button
+
+                    id="switch-mode"
+
+                    class="text-button"
+
+                    type="button">
+
+                    Create an account
+
+                </button>
+
+            </p>
+
+
+
+            <!-- PROTOTYPE NOTICE -->
+
+            <p class="privacy-note">
+
+                Development prototype.
+
+                Authentication is currently disabled.
+
+                Please do not enter real credentials.
+
+            </p>
+
+        </div>
+
+
+
+        <!-- AUTHENTICATION FOOTER -->
+
+        <footer class="panel-footer">
+
+            BMainQuest
+
+            <span>•</span>
+
+            Marathon companion
+
+            <span>•</span>
+
+            v0.2
+
+        </footer>
+
+    </section>
+
+</main>
+
+</body>
+
+</html>

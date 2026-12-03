@@ -1,0 +1,1892 @@
+
+/* ============================================================
+   BMAINQUEST - LUNAR ECLIPSE
+   Version: 0.3
+
+   Team: Peace N Love
+
+   CONTENTS:
+
+   00. GLOBAL VARIABLES
+   01. GLOBAL SETTINGS AND SHARED COMPONENTS
+
+   02. INDEX.HTML - DESKTOP
+   03. INDEX.HTML - TABLET AND MOBILE
+
+   04. HOME.HTML - DESKTOP
+   05. HOME.HTML - TABLET AND MOBILE
+
+   06. SHARED ANIMATIONS
+   07. ACCESSIBILITY
+
+   08. FUTURE PAGES
+
+   No external libraries or resources.
+============================================================ */
+
+
+
+/* ============================================================
+   00. GLOBAL VARIABLES
+
+   Changes here affect the entire application.
+============================================================ */
+
+:root {
+
+    color-scheme: dark;
+
+    /* Background colors */
+
+    --bg: #080808;
+    --panel: #0e0d0c;
+    --surface: #181410;
+    --surface-hover: #241b13;
+
+    /* Border colors */
+
+    --line: #382a1e;
+
+    /* Text colors */
+
+    --text: #fff5e6;
+    --muted: #aa9c8e;
+
+    /* Lunar Eclipse colors */
+
+    --accent: #ff6500;
+    --gold: #ffb52e;
+    --gold-light: #ffd780;
+    --accent-dark: #110900;
+
+    /* Status colors */
+
+    --error: #ff8585;
+    --success: #91dfad;
+
+    /* Shared gradient */
+
+    --gradient: linear-gradient(
+        120deg,
+        #ff6500,
+        #ff9d19,
+        #ffd780
+    );
+
+    /* Effects */
+
+    --glow: 0 0 30px rgba(255, 101, 0, 0.18);
+
+    /* Border radius */
+
+    --radius: 16px;
+
+    /* Local system fonts */
+
+    font-family: "Segoe UI", Arial, sans-serif;
+
+    font-synthesis: none;
+}
+
+
+
+/* ============================================================
+   01. GLOBAL SETTINGS AND SHARED COMPONENTS
+
+   Applies to all pages.
+   Do not add page-specific layouts here.
+============================================================ */
+
+
+/* 01.01 - Global reset */
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+
+    margin: 0;
+    min-width: 280px;
+
+    color: var(--text);
+    background: var(--bg);
+}
+
+button,
+input {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+a {
+    -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+::selection {
+
+    background: var(--gold);
+    color: var(--accent-dark);
+}
+
+
+/* 01.02 - Shared brand */
+
+.brand {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 12px;
+
+    width: fit-content;
+
+    font-size: 23px;
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: -0.04em;
+
+    color: var(--text);
+}
+
+
+/* 01.03 - Lunar Eclipse logo */
+
+.brand-icon {
+
+    position: relative;
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 35px;
+    height: 35px;
+
+    overflow: hidden;
+
+    border-radius: 50%;
+
+    background: var(--gradient);
+
+    font-size: 0;
+
+    box-shadow:
+        0 0 18px rgba(255, 101, 0, 0.30);
+}
+
+.brand-icon::after {
+
+    content: "";
+
+    position: absolute;
+
+    top: -4px;
+    left: 7px;
+
+    width: 33px;
+    height: 33px;
+
+    background: var(--bg);
+
+    border-radius: 50%;
+}
+
+.brand-dot {
+
+    color: var(--gold);
+
+    margin-left: -10px;
+}
+
+
+/* 01.04 - Shared primary button */
+
+.primary {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    width: 100%;
+    min-height: 56px;
+
+    margin-top: 20px;
+    padding: 16px 20px;
+
+    background: var(--gradient);
+
+    color: var(--accent-dark);
+
+    border: 1px solid rgba(255, 215, 128, 0.40);
+
+    border-radius: 13px;
+
+    font-size: 16px;
+    font-weight: 800;
+
+    box-shadow:
+        0 5px 25px rgba(255, 101, 0, 0.14),
+        inset 0 1px 0 rgba(255, 255, 255, 0.15);
+
+    transition:
+        transform 0.2s,
+        filter 0.2s,
+        box-shadow 0.2s;
+}
+
+.primary:hover:not(:disabled) {
+
+    transform: translateY(-2px);
+
+    filter: brightness(1.10);
+
+    box-shadow:
+        0 6px 30px rgba(255, 101, 0, 0.25);
+}
+
+.primary:active:not(:disabled) {
+
+    transform: scale(0.985);
+}
+
+.primary:disabled {
+
+    opacity: 0.50;
+
+    cursor: not-allowed;
+}
+
+
+/* 01.05 - Shared text buttons */
+
+.text-button {
+
+    padding: 5px;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--gold);
+
+    font-size: inherit;
+    font-weight: 750;
+
+    transition: color 0.2s;
+}
+
+.text-button:hover:not(:disabled) {
+
+    color: var(--gold-light);
+
+    text-decoration: underline;
+}
+
+.text-button:disabled {
+
+    opacity: 0.50;
+
+    cursor: not-allowed;
+}
+
+
+/* 01.06 - Shared status messages */
+
+.status {
+
+    margin-top: 16px;
+    padding: 13px 15px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 11px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.6;
+
+    overflow-wrap: anywhere;
+}
+
+.status.error {
+
+    color: var(--error);
+
+    background:
+        rgba(255, 80, 80, 0.05);
+
+    border-color:
+        rgba(255, 80, 80, 0.30);
+}
+
+.status.success {
+
+    color: var(--success);
+
+    background:
+        rgba(100, 220, 150, 0.05);
+
+    border-color:
+        rgba(100, 220, 150, 0.30);
+}
+
+
+/* ============================================================
+   END OF GLOBAL SETTINGS
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   02. INDEX.HTML - DESKTOP
+
+   Login and Sign Up page.
+
+   Includes:
+   - Main layout
+   - Hero section
+   - Local marathon image
+   - Authentication panel
+   - Login and Sign Up forms
+============================================================ */
+
+
+/* 02.01 - Main page layout */
+
+.auth-layout {
+
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.3fr)
+        minmax(0, 1fr);
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    max-width: 1920px;
+
+    margin: 0 auto;
+}
+
+
+/* 02.02 - Hero section */
+
+.auth-layout .hero {
+
+    position: relative;
+
+    isolation: isolate;
+
+    overflow: hidden;
+
+    display: flex;
+
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+
+    gap: 24px;
+
+    padding: clamp(28px, 4vw, 65px);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(255, 101, 0, 0.12),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #15100b,
+            #080808 75%
+        );
+
+    border-right: 1px solid var(--line);
+}
+
+
+/* Decorative eclipse */
+
+.auth-layout .hero::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: -220px;
+    right: -220px;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+
+    background: #080808;
+
+    border:
+        1px solid rgba(255, 181, 46, 0.50);
+
+    box-shadow:
+        -10px 15px 70px rgba(255, 101, 0, 0.18),
+        0 0 130px rgba(255, 101, 0, 0.10);
+
+    pointer-events: none;
+}
+
+
+/* Decorative orbital lines */
+
+.auth-layout .hero::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    left: -350px;
+    bottom: -320px;
+
+    width: 850px;
+    height: 480px;
+
+    border:
+        1px solid rgba(255, 181, 46, 0.12);
+
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(255, 181, 46, 0.025),
+        0 0 0 50px rgba(255, 181, 46, 0.025),
+        0 0 0 75px rgba(255, 181, 46, 0.025);
+
+    transform: rotate(-25deg);
+
+    pointer-events: none;
+}
+
+
+/* 02.03 - Hero content */
+
+.auth-layout .hero-copy {
+
+    position: relative;
+
+    width: 100%;
+
+    max-width: 900px;
+}
+
+.auth-layout .eyebrow {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 9px;
+
+    color: var(--gold);
+
+    font-size: 10px;
+    font-weight: 800;
+
+    letter-spacing: 0.16em;
+
+    line-height: 1.5;
+}
+
+.auth-layout .live-dot {
+
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+    box-shadow: 0 0 12px var(--accent);
+
+    animation: pulse 3s infinite;
+}
+
+
+/* 02.04 - Hero typography */
+
+.auth-layout .hero h1 {
+
+    margin: 18px 0;
+
+    font-size: clamp(48px, 6vw, 96px);
+
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: -0.065em;
+
+    line-height: 0.98;
+}
+
+.auth-layout .hero h1 em {
+
+    font-style: inherit;
+
+    color: var(--gold);
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-layout .hero-copy > p {
+
+    max-width: 460px;
+
+    color: var(--muted);
+
+    font-size: clamp(15px, 1.5vw, 19px);
+
+    line-height: 1.6;
+}
+
+
+/* 02.05 - Marathon image container
+
+   Local image:
+   Slike/Maraton.png
+
+   The image is loaded directly from index.html.
+   No external resources are required.
+*/
+
+.auth-layout .route-art {
+
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+
+    max-width: 900px;
+
+    margin-top: 24px;
+
+    overflow: hidden;
+
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 55%,
+            rgba(255, 101, 0, 0.10),
+            transparent 70%
+        );
+}
+
+
+/* Local marathon image */
+
+.auth-layout .marathon-image {
+
+    position: relative;
+
+    z-index: 1;
+
+    display: block;
+
+    width: 100%;
+
+    height: auto;
+
+    max-height: 500px;
+
+    object-fit: contain;
+
+    border-radius: 20px;
+
+    filter:
+        drop-shadow(
+            0 0 25px rgba(255, 101, 0, 0.15)
+        );
+
+    user-select: none;
+
+    -webkit-user-drag: none;
+}
+
+
+/* Orange atmosphere behind the image */
+
+.auth-layout .route-art::before {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    top: 48%;
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    width: 85%;
+    height: 75%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 101, 0, 0.14),
+            transparent 70%
+        );
+
+    pointer-events: none;
+}
+
+
+/* Ground glow below the image */
+
+.auth-layout .route-art::after {
+
+    content: "";
+
+    position: absolute;
+
+    z-index: -1;
+
+    left: 50%;
+    bottom: 32px;
+
+    transform: translateX(-50%);
+
+    width: 80%;
+    height: 45px;
+
+    border-radius: 50%;
+
+    background:
+        radial-gradient(
+            ellipse,
+            rgba(255, 101, 0, 0.18),
+            transparent 70%
+        );
+
+    filter: blur(15px);
+
+    pointer-events: none;
+}
+
+
+/* 02.06 - Marathon image caption */
+
+.auth-layout .model-caption {
+
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    width: 100%;
+
+    padding: 14px 6px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+
+    letter-spacing: 0.12em;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.auth-layout .model-caption span:first-child {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 8px;
+}
+
+.auth-layout .model-caption span:first-child::before {
+
+    content: "";
+
+    display: inline-block;
+
+    flex-shrink: 0;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: var(--gold);
+
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.auth-layout .model-caption span:last-child {
+
+    color: var(--gold);
+
+    white-space: nowrap;
+}
+
+
+/* 02.07 - Application feature labels */
+
+.auth-layout .features {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin-top: 22px;
+}
+
+.auth-layout .features span {
+
+    padding: 9px 12px;
+
+    border:
+        1px solid rgba(255, 181, 46, 0.14);
+
+    border-radius: 8px;
+
+    background:
+        rgba(255, 181, 46, 0.035);
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+
+/* 02.08 - Hero footer */
+
+.auth-layout .hero-footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 600;
+
+    letter-spacing: 0.10em;
+}
+
+.auth-layout .hero-footer span {
+
+    color: var(--gold);
+}
+
+
+/* 02.09 - Authentication panel */
+
+.auth-layout .auth-panel {
+
+    position: relative;
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+
+    padding: 45px 40px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(255, 101, 0, 0.05),
+            transparent 60%
+        ),
+        var(--panel);
+}
+
+.auth-layout .auth-card {
+
+    width: 100%;
+
+    max-width: 440px;
+
+    animation: appear 0.5s ease-out;
+}
+
+
+/* 02.10 - Login and Sign Up tabs */
+
+.auth-layout .tabs {
+
+    display: grid;
+
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5px;
+
+    padding: 6px;
+
+    margin-bottom: 32px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--line);
+
+    border-radius: 16px;
+}
+
+.auth-layout .tab {
+
+    min-height: 46px;
+
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+
+    border-radius: 11px;
+
+    background: transparent;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        color 0.2s,
+        box-shadow 0.2s;
+}
+
+.auth-layout .tab:hover:not(.active):not(:disabled) {
+
+    background: var(--surface-hover);
+
+    color: var(--text);
+}
+
+.auth-layout .tab.active {
+
+    background: var(--gradient);
+
+    color: var(--accent-dark);
+
+    box-shadow:
+        0 0 20px rgba(255, 101, 0, 0.15);
+
+    border-color:
+        rgba(255, 215, 128, 0.30);
+}
+
+.auth-layout .tab:disabled {
+
+    opacity: 0.50;
+
+    cursor: not-allowed;
+}
+
+
+/* 02.11 - Authentication form heading */
+
+.auth-layout .form-heading {
+
+    margin-bottom: 26px;
+}
+
+.auth-layout .form-heading h2 {
+
+    margin: 9px 0 12px;
+
+    font-size: clamp(30px, 3vw, 42px);
+
+    font-weight: 800;
+
+    line-height: 1.1;
+
+    letter-spacing: -0.045em;
+
+    color: var(--text);
+}
+
+.auth-layout .form-heading > p:last-child {
+
+    color: var(--muted);
+
+    font-size: 14px;
+
+    line-height: 1.5;
+
+    margin: 0;
+}
+
+
+/* 02.12 - Authentication input fields */
+
+.auth-layout .field {
+
+    display: grid;
+
+    gap: 8px;
+
+    margin-bottom: 17px;
+}
+
+.auth-layout .field label {
+
+    color: var(--text);
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.auth-layout .field input {
+
+    width: 100%;
+
+    min-width: 0;
+    min-height: 55px;
+
+    padding: 15px 16px;
+
+    background: var(--surface);
+
+    color: var(--text);
+
+    border: 1px solid var(--line);
+
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.auth-layout .field input::placeholder {
+
+    color: #928477;
+}
+
+.auth-layout .field input:hover {
+
+    border-color: #76502b;
+}
+
+.auth-layout .field input:focus {
+
+    background: var(--surface-hover);
+
+    border-color: var(--gold);
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 181, 46, 0.08);
+}
+
+.auth-layout .field small {
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.5;
+}
+
+
+/* 02.13 - Password visibility */
+
+.auth-layout .password-wrap {
+
+    position: relative;
+}
+
+.auth-layout .password-wrap input {
+
+    padding-right: 75px;
+}
+
+.auth-layout .show-password {
+
+    position: absolute;
+
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    min-height: 44px;
+
+    padding: 12px;
+
+    border: 0;
+
+    border-radius: 8px;
+
+    background: transparent;
+
+    color: var(--gold);
+
+    font-size: 12px;
+
+    font-weight: 700;
+}
+
+.auth-layout .show-password:hover {
+
+    background:
+        rgba(255, 181, 46, 0.06);
+
+    color: var(--gold-light);
+}
+
+
+/* 02.14 - Login and Sign Up switch */
+
+.auth-layout .switch-text {
+
+    margin: 26px 0 0;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 14px;
+}
+
+
+/* 02.15 - Development prototype notice */
+
+.auth-layout .privacy-note {
+
+    max-width: 380px;
+
+    margin: 24px auto 0;
+
+    padding: 12px 14px;
+
+    text-align: center;
+
+    color: var(--muted);
+
+    font-size: 12px;
+
+    line-height: 1.7;
+
+    background:
+        rgba(255, 181, 46, 0.035);
+
+    border:
+        1px solid rgba(255, 181, 46, 0.12);
+
+    border-radius: 10px;
+}
+
+
+/* 02.16 - Authentication footer */
+
+.auth-layout .panel-footer {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    margin-top: 35px;
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.auth-layout .panel-footer span {
+
+    color: var(--gold);
+}
+
+
+/* 02.17 - Browser autofill */
+
+.auth-layout input:-webkit-autofill,
+.auth-layout input:-webkit-autofill:hover,
+.auth-layout input:-webkit-autofill:focus {
+
+    -webkit-text-fill-color: var(--text);
+
+    caret-color: var(--text);
+
+    -webkit-box-shadow:
+        0 0 0 1000px var(--surface) inset;
+}
+
+
+/* 02.18 - Future scroll entrance
+
+   Reserved for animated runner introduction.
+
+   Planned assets:
+
+   3D_Modeli/runner_intro.glb
+   js/intro.js
+
+   Not implemented in the current version.
+*/
+
+
+/* ============================================================
+   END OF INDEX.HTML - DESKTOP
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   03. INDEX.HTML - TABLET AND MOBILE
+
+   Responsive styling exclusively for index.html.
+============================================================ */
+
+
+/* 03.01 - Tablet */
+
+@media (max-width: 1050px) {
+
+    .auth-layout {
+
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+
+    .auth-layout .hero {
+
+        padding: 35px 28px;
+    }
+
+    .auth-layout .hero h1 {
+
+        font-size: clamp(44px, 6vw, 80px);
+    }
+
+    .auth-layout .auth-panel {
+
+        padding: 35px 28px;
+    }
+
+    .auth-layout .marathon-image {
+
+        max-height: 380px;
+    }
+
+}
+
+
+/* 03.02 - Mobile */
+
+@media (max-width: 780px) {
+
+
+    /* Main mobile layout */
+
+    .auth-layout {
+
+        display: flex;
+
+        flex-direction: column;
+
+        min-height: 100svh;
+    }
+
+
+    /* Mobile hero */
+
+    .auth-layout .hero {
+
+        padding: 25px 24px 24px;
+
+        gap: 25px;
+
+        border: 0;
+
+        background:
+            radial-gradient(
+                ellipse at 50% 65%,
+                rgba(255, 101, 0, 0.12),
+                transparent 65%
+            ),
+            var(--bg);
+    }
+
+    .auth-layout .hero::before {
+
+        width: 300px;
+        height: 300px;
+
+        right: -180px;
+        top: -150px;
+    }
+
+
+    /* Mobile logo */
+
+    .auth-layout .brand {
+
+        font-size: 21px;
+    }
+
+    .auth-layout .brand-icon {
+
+        width: 30px;
+        height: 30px;
+    }
+
+    .auth-layout .brand-icon::after {
+
+        width: 29px;
+        height: 29px;
+    }
+
+
+    /* Mobile hero typography */
+
+    .auth-layout .hero h1 {
+
+        margin: 15px 0;
+
+        font-size: clamp(44px, 10vw, 65px);
+    }
+
+    .auth-layout .hero-copy > p {
+
+        margin: 12px 0;
+
+        max-width: 320px;
+
+        font-size: 14px;
+    }
+
+
+    /* Mobile marathon image */
+
+    .auth-layout .route-art {
+
+        margin-top: 18px;
+
+        border-radius: 18px;
+    }
+
+    .auth-layout .marathon-image {
+
+        display: block;
+
+        width: 100%;
+
+        height: auto;
+
+        max-height: 300px;
+
+        object-fit: contain;
+
+        border-radius: 14px;
+    }
+
+    .auth-layout .model-caption {
+
+        padding: 10px 4px;
+
+        font-size: 9px;
+    }
+
+
+    /* Hide secondary desktop elements */
+
+    .auth-layout .features,
+    .auth-layout .hero-footer {
+
+        display: none;
+    }
+
+
+    /* Mobile authentication panel */
+
+    .auth-layout .auth-panel {
+
+        flex: 1;
+
+        justify-content: flex-start;
+
+        padding: 0 24px 30px;
+
+        background: var(--bg);
+    }
+
+    .auth-layout .auth-card {
+
+        max-width: 460px;
+    }
+
+
+    /* Mobile login and signup tabs */
+
+    .auth-layout .tabs {
+
+        margin-bottom: 25px;
+    }
+
+
+    /* Mobile form heading */
+
+    .auth-layout .form-heading {
+
+        margin-bottom: 22px;
+    }
+
+    .auth-layout .form-heading h2 {
+
+        font-size: 32px;
+    }
+
+
+    /* Mobile form inputs */
+
+    .auth-layout .field input {
+
+        min-height: 54px;
+
+        font-size: 16px;
+    }
+
+
+    /* Mobile primary button */
+
+    .auth-layout .primary {
+
+        min-height: 55px;
+    }
+
+    .auth-layout .switch-text {
+
+        font-size: 13px;
+    }
+
+
+    /* Mobile prototype notice */
+
+    .auth-layout .privacy-note {
+
+        font-size: 11px;
+
+        margin-top: 20px;
+    }
+
+
+    /* Mobile footer */
+
+    .auth-layout .panel-footer {
+
+        margin-top: 25px;
+
+        font-size: 10px;
+    }
+
+}
+
+
+/* 03.03 - Small mobile devices */
+
+@media (max-width: 370px) {
+
+    .auth-layout .hero {
+
+        padding: 22px 18px 25px;
+    }
+
+    .auth-layout .hero h1 {
+
+        font-size: 40px;
+    }
+
+    .auth-layout .brand {
+
+        font-size: 19px;
+    }
+
+    .auth-layout .auth-panel {
+
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .auth-layout .marathon-image {
+
+        max-height: 230px;
+    }
+
+    .auth-layout .model-caption {
+
+        font-size: 8px;
+    }
+
+    .auth-layout .field input {
+
+        min-height: 52px;
+    }
+
+}
+
+
+/* ============================================================
+   END OF INDEX.HTML - TABLET AND MOBILE
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   04. HOME.HTML - DESKTOP
+
+   Main user dashboard.
+
+   Currently contains the temporary home page.
+============================================================ */
+
+
+/* 04.01 - Main home page layout */
+
+.home-layout {
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 101, 0, 0.10),
+            transparent 55%
+        ),
+        var(--bg);
+}
+
+
+/* 04.02 - Temporary home card */
+
+.home-layout .home-card {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding: 35px;
+
+    border:
+        1px solid rgba(255, 181, 46, 0.18);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1b140d,
+            #0e0d0c
+        );
+
+    box-shadow:
+        0 0 40px rgba(255, 101, 0, 0.05),
+        0 20px 60px rgba(0, 0, 0, 0.30);
+
+    animation: appear 0.5s ease-out;
+}
+
+
+/* 04.03 - Home page typography */
+
+.home-layout .home-card h1 {
+
+    margin: 30px 0 15px;
+
+    color: var(--text);
+
+    font-size: 36px;
+    font-weight: 800;
+
+    letter-spacing: -0.04em;
+}
+
+.home-layout .home-card p {
+
+    color: var(--muted);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 04.04 - Dashboard navigation
+
+   Reserved for future development.
+*/
+
+
+/* 04.05 - User profile and welcome section
+
+   Reserved for future development.
+*/
+
+
+/* 04.06 - Training statistics
+
+   Reserved for future development.
+*/
+
+
+/* 04.07 - Marathon countdown
+
+   Reserved for future development.
+*/
+
+
+/* 04.08 - AI coach
+
+   Reserved for future development.
+*/
+
+
+/* 04.09 - Music player
+
+   Reserved for future development.
+*/
+
+
+/* 04.10 - Upcoming training sessions
+
+   Reserved for future development.
+*/
+
+
+/* 04.11 - Dashboard quick actions
+
+   Reserved for future development.
+*/
+
+
+/* ============================================================
+   END OF HOME.HTML - DESKTOP
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   05. HOME.HTML - TABLET AND MOBILE
+
+   Responsive styling exclusively for home.html.
+============================================================ */
+
+
+/* 05.01 - Tablet */
+
+@media (max-width: 1050px) {
+
+    .home-layout {
+
+        padding: 24px;
+    }
+
+}
+
+
+/* 05.02 - Mobile */
+
+@media (max-width: 780px) {
+
+    .home-layout .home-card {
+
+        padding: 25px;
+    }
+
+}
+
+
+/* 05.03 - Small mobile devices */
+
+@media (max-width: 370px) {
+
+    .home-layout {
+
+        padding: 16px;
+    }
+
+    .home-layout .home-card {
+
+        padding: 20px;
+    }
+
+    .home-layout .brand {
+
+        font-size: 19px;
+    }
+
+    .home-layout .home-card h1 {
+
+        font-size: 30px;
+    }
+
+}
+
+
+/* ============================================================
+   END OF HOME.HTML - TABLET AND MOBILE
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   06. SHARED ANIMATIONS
+
+   All reusable CSS animations.
+============================================================ */
+
+
+/* 06.01 - Fade in and slide up */
+
+@keyframes appear {
+
+    from {
+
+        opacity: 0;
+
+        transform: translateY(10px);
+    }
+
+    to {
+
+        opacity: 1;
+
+        transform: translateY(0);
+    }
+
+}
+
+
+/* 06.02 - Pulsating glow */
+
+@keyframes pulse {
+
+    0%, 100% {
+
+        box-shadow:
+            0 0 6px var(--accent);
+    }
+
+    50% {
+
+        box-shadow:
+            0 0 16px var(--gold);
+    }
+
+}
+
+
+/* ============================================================
+   END OF SHARED ANIMATIONS
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   07. ACCESSIBILITY
+
+   Keyboard navigation and reduced motion.
+============================================================ */
+
+
+/* 07.01 - Keyboard focus */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+
+    outline: 2px solid var(--gold);
+
+    outline-offset: 3px;
+}
+
+
+/* 07.02 - Reduced motion */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+
+        animation: none !important;
+
+        transition: none !important;
+
+        scroll-behavior: auto !important;
+    }
+
+}
+
+
+/* ============================================================
+   END OF ACCESSIBILITY
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   08. FUTURE PAGES
+
+   Add new pages in separate sections.
+
+   Always place mobile styling immediately after
+   desktop styling of the corresponding page.
+
+
+   PLANNED STRUCTURE:
+
+
+   09. ONBOARDING.HTML - DESKTOP
+
+   10. ONBOARDING.HTML - TABLET AND MOBILE
+
+
+   11. TRAINING.HTML - DESKTOP
+
+   12. TRAINING.HTML - TABLET AND MOBILE
+
+
+   13. COACH.HTML - DESKTOP
+
+   14. COACH.HTML - TABLET AND MOBILE
+
+
+   15. MARATHON.HTML - DESKTOP
+
+   16. MARATHON.HTML - TABLET AND MOBILE
+
+
+   17. MUSIC.HTML - DESKTOP
+
+   18. MUSIC.HTML - TABLET AND MOBILE
+
+
+   19. STATISTICS.HTML - DESKTOP
+
+   20. STATISTICS.HTML - TABLET AND MOBILE
+
+
+   21. PROFILE.HTML - DESKTOP
+
+   22. PROFILE.HTML - TABLET AND MOBILE
+
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   END OF STYLE.CSS
+
+   BMAINQUEST
+   PEACE N LOVE TEAM
+============================================================ */
