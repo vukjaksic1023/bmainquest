@@ -13,11 +13,9 @@
 
     <title>BMainQuest | Your race. Your pace.</title>
 
-
     <!-- LOCAL CSS -->
 
     <link rel="stylesheet" href="css/style.css">
-
 
     <!-- LOCAL JAVASCRIPT -->
 
@@ -28,22 +26,132 @@
 
 <body>
 
-<main class="auth-layout">
+
+<!-- =====================================================
+     CINEMATIC SCROLL INTRO
+====================================================== -->
+
+<section class="scroll-intro"
+         id="scroll-intro"
+         aria-label="BMainQuest introduction">
+
+    <div class="intro-sticky" id="intro-sticky">
+
+        <!-- LOCAL VIDEO -->
+
+        <video
+
+            id="intro-video"
+
+            class="intro-video"
+
+            src="Videi/Step.mp4"
+
+            preload="auto"
+
+            muted
+
+            playsinline
+
+            aria-hidden="true"
+
+        ></video>
 
 
-    <!-- =====================================
-         HERO SECTION
-    ====================================== -->
+        <!-- CINEMATIC OVERLAY -->
 
-    <section class="hero" aria-label="About BMainQuest">
+        <div class="intro-overlay"></div>
+
+
+        <!-- INTRO LOGO -->
+
+        <a class="brand intro-brand"
+           href="#login-page">
+
+            <span class="brand-icon"
+                  aria-hidden="true"></span>
+
+            BMAINQUEST<span class="brand-dot">.</span>
+
+        </a>
+
+
+        <!-- SKIP INTRO -->
+
+        <a class="skip-intro"
+           href="#login-page">
+
+            Skip intro →
+
+        </a>
+
+
+        <!-- SCROLL INDICATOR -->
+
+        <div class="scroll-indicator">
+
+            <span class="intro-eyebrow">
+
+                EVERY JOURNEY STARTS WITH A STEP
+
+            </span>
+
+            <span class="scroll-label">
+
+                SCROLL TO BEGIN
+
+            </span>
+
+            <span class="scroll-arrow"
+                  aria-hidden="true">
+
+                ↓
+
+            </span>
+
+        </div>
+
+
+        <!-- VIDEO PROGRESS BAR -->
+
+        <div class="intro-progress"
+             aria-hidden="true">
+
+            <div id="intro-progress-fill"></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- =====================================================
+     MAIN LOGIN PAGE
+====================================================== -->
+
+<main class="auth-layout"
+      id="login-page"
+      tabindex="-1">
+
+
+    <!-- HERO SECTION -->
+
+    <section class="hero"
+             aria-label="About BMainQuest">
 
 
         <!-- LOGO -->
 
         <a class="brand" href="index.html">
 
-            <span class="brand-icon" aria-hidden="true">
+            <span class="brand-icon"
+                  aria-hidden="true">
+
                 ↗
+
             </span>
 
             BMAINQUEST<span class="brand-dot">.</span>
@@ -64,8 +172,6 @@
             </span>
 
 
-            <!-- MAIN TITLE -->
-
             <h1>
 
                 Your race.<br>
@@ -75,8 +181,6 @@
             </h1>
 
 
-            <!-- DESCRIPTION -->
-
             <p>
 
                 Train smarter, find your rhythm and make
@@ -85,32 +189,32 @@
             </p>
 
 
-            <!-- =====================================
-                 MARATHON IMAGE
-            ====================================== -->
+            <!-- MARATHON DISTANCE -->
 
-            <div class="route-art">
+            <div class="distance-display">
 
-                <img
+                <span class="distance-number">
 
-                    class="marathon-image"
+                    42.195
 
-                    src="Slike/Maraton.png"
+                </span>
 
-                    alt="Stylized marathon city map"
+                <span class="distance-unit">
 
-                    draggable="false"
+                    KM
 
-                >
+                </span>
+
+            </div>
 
 
-                <div class="model-caption">
+            <!-- MARATHON CAPTION -->
 
-                    <span>YOUR MARATHON JOURNEY</span>
+            <div class="model-caption">
 
-                    <span>42.195 KM</span>
+                <span>YOUR MARATHON JOURNEY</span>
 
-                </div>
+                <span>EVERY STEP COUNTS</span>
 
             </div>
 
@@ -146,9 +250,10 @@
 
 
 
-    <!-- =====================================
+
+    <!-- =================================================
          AUTHENTICATION SECTION
-    ====================================== -->
+    ================================================== -->
 
     <section class="auth-panel"
              aria-label="Account access">
@@ -223,9 +328,7 @@
 
 
 
-            <!-- =====================================
-                 AUTHENTICATION FORM
-            ====================================== -->
+            <!-- AUTHENTICATION FORM -->
 
             <form id="auth-form" method="post">
 
@@ -241,7 +344,6 @@
                         Full name
 
                     </label>
-
 
                     <input
 
@@ -275,7 +377,6 @@
 
                     </label>
 
-
                     <input
 
                         id="email"
@@ -306,7 +407,6 @@
 
                     </label>
 
-
                     <div class="password-wrap">
 
                         <input
@@ -324,7 +424,6 @@
                             required
 
                         >
-
 
                         <button
 
@@ -366,7 +465,6 @@
                         Confirm password
 
                     </label>
-
 
                     <input
 
@@ -436,7 +534,6 @@
 
                 </span>
 
-
                 <button
 
                     id="switch-mode"
@@ -481,13 +578,200 @@
 
             <span>•</span>
 
-            v0.2
+            v0.4
 
         </footer>
 
     </section>
 
 </main>
+
+
+
+
+<!-- =====================================================
+     SCROLL CONTROLLED VIDEO
+
+     Native JavaScript.
+     No external libraries.
+====================================================== -->
+
+<script>
+
+    "use strict";
+
+    (() => {
+
+        const intro =
+            document.getElementById("scroll-intro");
+
+        const sticky =
+            document.getElementById("intro-sticky");
+
+        const video =
+            document.getElementById("intro-video");
+
+        const progressBar =
+            document.getElementById("intro-progress-fill");
+
+        const reducedMotion = window.matchMedia(
+            "(prefers-reduced-motion: reduce)"
+        );
+
+        let frameRequested = false;
+
+        let targetTime = 0;
+
+
+        // CALCULATE VIDEO PROGRESS
+
+        function updateVideo() {
+
+            frameRequested = false;
+
+            if (intro.hidden || reducedMotion.matches) {
+
+                return;
+
+            }
+
+            const scrollDistance =
+                intro.offsetHeight - sticky.offsetHeight;
+
+            if (scrollDistance <= 0) return;
+
+            const position =
+                -intro.getBoundingClientRect().top;
+
+            const progress = Math.max(
+                0,
+                Math.min(1, position / scrollDistance)
+            );
+
+
+            // UPDATE PROGRESS BAR
+
+            progressBar.style.transform =
+                `scaleX(${progress})`;
+
+
+            // FADE INTRO CONTROLS
+
+            intro.classList.toggle(
+                "intro-started",
+                progress > 0.15
+            );
+
+            intro.classList.toggle(
+                "intro-ending",
+                progress > 0.94
+            );
+
+
+            // CHECK VIDEO AVAILABILITY
+
+            if (
+                video.readyState < 1 ||
+                !Number.isFinite(video.duration) ||
+                video.duration <= 0
+            ) {
+
+                return;
+
+            }
+
+
+            // MAP SCROLL POSITION TO VIDEO TIME
+
+            targetTime = progress * Math.max(
+                0,
+                video.duration - 0.04
+            );
+
+
+            // SEEK ONLY WHEN NECESSARY
+
+            if (
+                !video.seeking &&
+                Math.abs(video.currentTime - targetTime) > 0.015
+            ) {
+
+                video.currentTime = targetTime;
+
+            }
+
+        }
+
+
+        // OPTIMIZED SCROLL EVENT
+
+        function requestUpdate() {
+
+            if (frameRequested) return;
+
+            frameRequested = true;
+
+            requestAnimationFrame(updateVideo);
+
+        }
+
+
+        // VIDEO EVENTS
+
+        video.addEventListener(
+            "loadedmetadata",
+            requestUpdate
+        );
+
+        video.addEventListener(
+            "seeked",
+            requestUpdate
+        );
+
+
+        // FALLBACK IF VIDEO CANNOT BE LOADED
+
+        video.addEventListener("error", () => {
+
+            intro.hidden = true;
+
+        });
+
+        if (video.error) {
+
+            intro.hidden = true;
+
+        }
+
+
+        // SCROLL AND RESIZE EVENTS
+
+        window.addEventListener(
+            "scroll",
+            requestUpdate,
+            { passive: true }
+        );
+
+        window.addEventListener(
+            "resize",
+            requestUpdate
+        );
+
+        reducedMotion.addEventListener(
+            "change",
+            requestUpdate
+        );
+
+
+        // INITIALIZATION
+
+        video.pause();
+
+        requestUpdate();
+
+    })();
+
+</script>
 
 </body>
 
