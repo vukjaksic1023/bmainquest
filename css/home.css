@@ -1,0 +1,204 @@
+/* ============================================================
+   04. HOME.HTML - DESKTOP
+
+   Main user dashboard.
+
+   Currently contains the temporary home page.
+============================================================ */
+
+
+/* 04.01 - Main home page layout */
+
+.home-layout {
+
+    display: grid;
+
+    place-items: center;
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    padding: 24px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 101, 0, 0.10),
+            transparent 55%
+        ),
+        var(--bg);
+}
+
+
+/* 04.02 - Temporary home card */
+
+.home-layout .home-card {
+
+    width: 100%;
+
+    max-width: 500px;
+
+    padding: 35px;
+
+    border:
+        1px solid rgba(255, 181, 46, 0.18);
+
+    border-radius: 24px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1b140d,
+            #0e0d0c
+        );
+
+    box-shadow:
+        0 0 40px rgba(255, 101, 0, 0.05),
+        0 20px 60px rgba(0, 0, 0, 0.30);
+
+    animation: appear 0.5s ease-out;
+}
+
+
+/* 04.03 - Home page typography */
+
+.home-layout .home-card h1 {
+
+    margin: 30px 0 15px;
+
+    color: var(--text);
+
+    font-size: 36px;
+    font-weight: 800;
+
+    letter-spacing: -0.04em;
+}
+
+.home-layout .home-card p {
+
+    color: var(--muted);
+
+    line-height: 1.7;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* 04.04 - Dashboard navigation
+
+   Reserved for future development.
+*/
+
+
+/* 04.05 - User profile and welcome section
+
+   Reserved for future development.
+*/
+
+
+/* 04.06 - Training statistics
+
+   Reserved for future development.
+*/
+
+
+/* 04.07 - Marathon countdown
+
+   Reserved for future development.
+*/
+
+
+/* 04.08 - AI coach
+
+   Reserved for future development.
+*/
+
+
+/* 04.09 - Music player
+
+   Reserved for future development.
+*/
+
+
+/* 04.10 - Upcoming training sessions
+
+   Reserved for future development.
+*/
+
+
+/* 04.11 - Dashboard quick actions
+
+   Reserved for future development.
+*/
+
+
+/* ============================================================
+   END OF HOME.HTML - DESKTOP
+============================================================ */
+
+
+
+
+
+
+/* ============================================================
+   05. HOME.HTML - TABLET AND MOBILE
+
+   Responsive styling exclusively for home.html.
+============================================================ */
+
+
+/* 05.01 - Tablet */
+
+@media (max-width: 1050px) {
+
+    .home-layout {
+
+        padding: 24px;
+    }
+
+}
+
+
+/* 05.02 - Mobile */
+
+@media (max-width: 780px) {
+
+    .home-layout .home-card {
+
+        padding: 25px;
+    }
+
+}
+
+
+/* 05.03 - Small mobile devices */
+
+@media (max-width: 370px) {
+
+    .home-layout {
+
+        padding: 16px;
+    }
+
+    .home-layout .home-card {
+
+        padding: 20px;
+    }
+
+    .home-layout .brand {
+
+        font-size: 19px;
+    }
+
+    .home-layout .home-card h1 {
+
+        font-size: 30px;
+    }
+
+}
+
+
+/* ============================================================
+   END OF HOME.HTML - TABLET AND MOBILE
+============================================================ */

@@ -12,13 +12,17 @@
 
     <title>BMainQuest | Your race. Your pace.</title>
 
+
     <!-- LOCAL CSS -->
 
     <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/index.css">
+
 
     <!-- SUPABASE JAVASCRIPT SDK -->
 
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 
     <!-- LOCAL JAVASCRIPT -->
 
@@ -28,6 +32,7 @@
 </head>
 
 <body>
+
 
 <!-- =====================================================
      CINEMATIC SCROLL INTRO
@@ -51,9 +56,11 @@
             aria-hidden="true"
         ></video>
 
+
         <!-- CINEMATIC OVERLAY -->
 
         <div class="intro-overlay"></div>
+
 
         <!-- INTRO LOGO -->
 
@@ -67,6 +74,7 @@
 
         </a>
 
+
         <!-- SKIP INTRO -->
 
         <a class="skip-intro"
@@ -76,30 +84,26 @@
 
         </a>
 
+
         <!-- SCROLL INDICATOR -->
 
         <div class="scroll-indicator">
 
             <span class="intro-eyebrow">
-
                 EVERY JOURNEY STARTS WITH A STEP
-
             </span>
 
             <span class="scroll-label">
-
                 SCROLL TO BEGIN
-
             </span>
 
             <span class="scroll-arrow"
                   aria-hidden="true">
-
                 ↓
-
             </span>
 
         </div>
+
 
         <!-- VIDEO PROGRESS BAR -->
 
@@ -123,10 +127,12 @@
       id="login-page"
       tabindex="-1">
 
+
     <!-- HERO SECTION -->
 
     <section class="hero"
              aria-label="About BMainQuest">
+
 
         <!-- LOGO -->
 
@@ -134,14 +140,13 @@
 
             <span class="brand-icon"
                   aria-hidden="true">
-
                 ↗
-
             </span>
 
             BMAINQUEST<span class="brand-dot">.</span>
 
         </a>
+
 
         <!-- HERO CONTENT -->
 
@@ -170,23 +175,21 @@
 
             </p>
 
+
             <!-- MARATHON DISTANCE -->
 
             <div class="distance-display">
 
                 <span class="distance-number">
-
                     42.195
-
                 </span>
 
                 <span class="distance-unit">
-
                     KM
-
                 </span>
 
             </div>
+
 
             <!-- MARATHON CAPTION -->
 
@@ -197,6 +200,7 @@
                 <span>EVERY STEP COUNTS</span>
 
             </div>
+
 
             <!-- APPLICATION FEATURES -->
 
@@ -211,6 +215,7 @@
             </div>
 
         </div>
+
 
         <!-- HERO FOOTER -->
 
@@ -235,6 +240,7 @@
              aria-label="Account access">
 
         <div class="auth-card">
+
 
             <!-- LOGIN / SIGNUP TABS -->
 
@@ -264,33 +270,30 @@
 
             </div>
 
+
             <!-- FORM HEADER -->
 
             <div class="form-heading">
 
                 <p class="eyebrow">
-
                     LET'S GET MOVING
-
                 </p>
 
                 <h2 id="form-title">
-
                     Welcome back.
-
                 </h2>
 
                 <p id="form-description">
-
                     Log in to continue your running journey.
-
                 </p>
 
             </div>
 
+
             <!-- AUTHENTICATION FORM -->
 
             <form id="auth-form" method="post">
+
 
                 <!-- FULL NAME -->
 
@@ -299,9 +302,7 @@
                      hidden>
 
                     <label for="full-name">
-
                         Full name
-
                     </label>
 
                     <input
@@ -316,14 +317,13 @@
 
                 </div>
 
+
                 <!-- EMAIL -->
 
                 <div class="field">
 
                     <label for="email">
-
                         Email address
-
                     </label>
 
                     <input
@@ -337,14 +337,13 @@
 
                 </div>
 
+
                 <!-- PASSWORD -->
 
                 <div class="field">
 
                     <label for="password">
-
                         Password
-
                     </label>
 
                     <div class="password-wrap">
@@ -372,12 +371,11 @@
                     </div>
 
                     <small id="password-hint" hidden>
-
                         Use at least 8 characters.
-
                     </small>
 
                 </div>
+
 
                 <!-- CONFIRM PASSWORD -->
 
@@ -386,9 +384,7 @@
                      hidden>
 
                     <label for="confirm-password">
-
                         Confirm password
-
                     </label>
 
                     <input
@@ -400,6 +396,7 @@
                     >
 
                 </div>
+
 
                 <!-- SUBMIT BUTTON -->
 
@@ -415,6 +412,7 @@
 
                 </button>
 
+
                 <!-- STATUS MESSAGE -->
 
                 <p
@@ -423,19 +421,17 @@
                     role="status"
                     aria-live="polite"
                     hidden>
-
                 </p>
 
             </form>
+
 
             <!-- SWITCH BETWEEN LOGIN AND SIGNUP -->
 
             <p class="switch-text">
 
                 <span id="switch-label">
-
                     New to BMainQuest?
-
                 </span>
 
                 <button
@@ -449,17 +445,18 @@
 
             </p>
 
+
             <!-- PROTOTYPE NOTICE -->
 
             <p class="privacy-note">
 
                 Development prototype.
-
                 Use a dedicated test account and a unique password.
 
             </p>
 
         </div>
+
 
         <!-- AUTHENTICATION FOOTER -->
 
@@ -484,7 +481,6 @@
 
 <!-- =====================================================
      SCROLL CONTROLLED VIDEO
-     Native JavaScript.
 ====================================================== -->
 
 <script>
@@ -521,9 +517,7 @@
             frameRequested = false;
 
             if (intro.hidden || reducedMotion.matches) {
-
                 return;
-
             }
 
             const scrollDistance =

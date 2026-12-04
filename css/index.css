@@ -1,0 +1,1088 @@
+/* ============================================================
+   BMAINQUEST - LUNAR ECLIPSE
+   INDEX.HTML
+   Cinematic intro, Login and Sign Up
+============================================================ */
+
+
+/* ============================================================
+   02.01 - CINEMATIC SCROLL INTRO
+============================================================ */
+
+.scroll-intro {
+    position: relative;
+    width: 100%;
+    height: 300vh;
+    height: 300svh;
+    background: #080808;
+}
+
+.intro-sticky {
+    position: sticky;
+    top: 0;
+    width: 100%;
+    height: 100vh;
+    height: 100svh;
+    overflow: hidden;
+    isolation: isolate;
+    background: #080808;
+}
+
+.intro-video {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    pointer-events: none;
+}
+
+.intro-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    background:
+        linear-gradient(
+            to top,
+            rgba(8, 8, 8, 0.95) 0%,
+            rgba(8, 8, 8, 0.35) 18%,
+            transparent 40%
+        ),
+        linear-gradient(
+            to bottom,
+            rgba(8, 8, 8, 0.65),
+            transparent 25%
+        );
+
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+}
+
+.intro-brand {
+    position: absolute;
+    z-index: 3;
+    top: 35px;
+    left: 45px;
+}
+
+.skip-intro {
+    position: absolute;
+    z-index: 3;
+    top: 35px;
+    right: 45px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 44px;
+    padding: 12px 20px;
+
+    background: rgba(8, 8, 8, 0.65);
+    border: 1px solid rgba(255, 181, 46, 0.35);
+    border-radius: 30px;
+
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s;
+}
+
+.skip-intro:hover {
+    background: rgba(255, 101, 0, 0.18);
+    border-color: var(--gold);
+}
+
+
+/* ============================================================
+   02.02 - SCROLL INDICATOR
+============================================================ */
+
+.scroll-indicator {
+    position: absolute;
+    z-index: 2;
+    left: 50%;
+    bottom: 40px;
+
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    gap: 12px;
+    width: min(90%, 700px);
+
+    text-align: center;
+    pointer-events: none;
+
+    transition:
+        opacity 0.5s,
+        transform 0.5s;
+}
+
+.intro-eyebrow {
+    color: var(--text);
+    font-size: clamp(15px, 2vw, 25px);
+    font-weight: 900;
+    font-style: italic;
+    letter-spacing: 0.06em;
+
+    text-shadow:
+        0 3px 20px rgba(0, 0, 0, 0.8);
+}
+
+.scroll-label {
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.25em;
+}
+
+.scroll-arrow {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 38px;
+    height: 38px;
+
+    border: 1px solid rgba(255, 181, 46, 0.4);
+    border-radius: 50%;
+
+    color: var(--gold);
+    font-size: 22px;
+
+    animation: scrollBounce 1.8s infinite;
+}
+
+@keyframes scrollBounce {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(7px);
+    }
+}
+
+.scroll-intro.intro-started .scroll-indicator {
+    opacity: 0;
+    transform: translate(-50%, 15px);
+}
+
+.intro-sticky::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    background: #080808;
+    opacity: 0;
+    pointer-events: none;
+
+    transition: opacity 0.4s ease;
+}
+
+.scroll-intro.intro-ending .intro-sticky::after {
+    opacity: 1;
+}
+
+
+/* ============================================================
+   02.03 - VIDEO PROGRESS BAR
+============================================================ */
+
+.intro-progress {
+    position: absolute;
+    z-index: 4;
+    left: 0;
+    bottom: 0;
+
+    width: 100%;
+    height: 3px;
+
+    background: rgba(255, 255, 255, 0.08);
+}
+
+#intro-progress-fill {
+    width: 100%;
+    height: 100%;
+
+    background: var(--gradient);
+
+    transform: scaleX(0);
+    transform-origin: left center;
+
+    box-shadow:
+        0 0 15px rgba(255, 101, 0, 0.7);
+}
+
+
+/* ============================================================
+   02.04 - MAIN AUTHENTICATION LAYOUT
+============================================================ */
+
+.auth-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.3fr)
+        minmax(0, 1fr);
+
+    min-height: 100vh;
+    min-height: 100svh;
+
+    max-width: 1920px;
+    margin: 0 auto;
+
+    background: var(--bg);
+}
+
+
+/* ============================================================
+   02.05 - HERO SECTION
+============================================================ */
+
+.auth-layout .hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    gap: 24px;
+
+    padding: clamp(28px, 4vw, 65px);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 65%,
+            rgba(255, 101, 0, 0.12),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #15100b,
+            #080808 75%
+        );
+
+    border-right: 1px solid var(--line);
+}
+
+.auth-layout .hero::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    top: -220px;
+    right: -220px;
+
+    width: 500px;
+    height: 500px;
+
+    border-radius: 50%;
+    background: #080808;
+
+    border: 1px solid rgba(255, 181, 46, 0.5);
+
+    box-shadow:
+        -10px 15px 70px rgba(255, 101, 0, 0.18),
+        0 0 130px rgba(255, 101, 0, 0.10);
+
+    pointer-events: none;
+}
+
+.auth-layout .hero::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+
+    left: -350px;
+    bottom: -320px;
+
+    width: 850px;
+    height: 480px;
+
+    border: 1px solid rgba(255, 181, 46, 0.12);
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 25px rgba(255, 181, 46, 0.025),
+        0 0 0 50px rgba(255, 181, 46, 0.025),
+        0 0 0 75px rgba(255, 181, 46, 0.025);
+
+    transform: rotate(-25deg);
+    pointer-events: none;
+}
+
+
+/* ============================================================
+   02.06 - HERO CONTENT AND TYPOGRAPHY
+============================================================ */
+
+.auth-layout .hero-copy {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+}
+
+.auth-layout .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--gold);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    line-height: 1.5;
+}
+
+.auth-layout .live-dot {
+    width: 7px;
+    height: 7px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: var(--gold);
+    box-shadow: 0 0 12px var(--accent);
+
+    animation: pulse 3s infinite;
+}
+
+.auth-layout .hero h1 {
+    margin: 18px 0;
+
+    font-size: clamp(48px, 6vw, 96px);
+    font-weight: 900;
+    font-style: italic;
+
+    letter-spacing: -0.065em;
+    line-height: 0.98;
+}
+
+.auth-layout .hero h1 em {
+    font-style: inherit;
+    color: var(--gold);
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-layout .hero-copy > p {
+    max-width: 460px;
+
+    color: var(--muted);
+    font-size: clamp(15px, 1.5vw, 19px);
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   02.07 - MARATHON DISTANCE DISPLAY
+============================================================ */
+
+.auth-layout .distance-display {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    margin-top: 35px;
+}
+
+.auth-layout .distance-number {
+    color: var(--gold);
+
+    font-size: clamp(65px, 9vw, 135px);
+    font-weight: 900;
+    font-style: italic;
+    line-height: 1;
+    letter-spacing: -0.065em;
+
+    background: var(--gradient);
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.auth-layout .distance-unit {
+    color: var(--gold);
+    font-size: 24px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+}
+
+.auth-layout .model-caption {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+
+    gap: 12px;
+    width: 100%;
+    padding: 16px 0;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+
+    border-bottom: 1px solid var(--line);
+}
+
+.auth-layout .model-caption span:first-child {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.auth-layout .model-caption span:first-child::before {
+    content: "";
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+    background: var(--gold);
+
+    box-shadow: 0 0 10px var(--accent);
+}
+
+.auth-layout .model-caption span:last-child {
+    color: var(--gold);
+}
+
+
+/* ============================================================
+   02.08 - FEATURES AND HERO FOOTER
+============================================================ */
+
+.auth-layout .features {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin-top: 22px;
+}
+
+.auth-layout .features span {
+    padding: 9px 12px;
+
+    border: 1px solid rgba(255, 181, 46, 0.14);
+    border-radius: 8px;
+
+    background: rgba(255, 181, 46, 0.035);
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.auth-layout .hero-footer {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 10px;
+    margin: 0;
+
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+}
+
+.auth-layout .hero-footer span {
+    color: var(--gold);
+}
+
+
+/* ============================================================
+   02.09 - AUTHENTICATION PANEL
+============================================================ */
+
+.auth-layout .auth-panel {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    min-width: 0;
+    padding: 45px 40px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 100%,
+            rgba(255, 101, 0, 0.05),
+            transparent 60%
+        ),
+        var(--panel);
+}
+
+.auth-layout .auth-card {
+    width: 100%;
+    max-width: 440px;
+}
+
+
+/* ============================================================
+   02.10 - LOGIN AND SIGNUP TABS
+============================================================ */
+
+.auth-layout .tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+
+    gap: 5px;
+    padding: 6px;
+    margin-bottom: 32px;
+
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+}
+
+.auth-layout .tab {
+    min-height: 46px;
+    padding: 12px 16px;
+
+    border: 1px solid transparent;
+    border-radius: 11px;
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 15px;
+    font-weight: 700;
+
+    transition:
+        background 0.2s,
+        color 0.2s,
+        box-shadow 0.2s;
+}
+
+.auth-layout .tab:hover:not(.active):not(:disabled) {
+    background: var(--surface-hover);
+    color: var(--text);
+}
+
+.auth-layout .tab.active {
+    background: var(--gradient);
+    color: var(--accent-dark);
+
+    box-shadow:
+        0 0 20px rgba(255, 101, 0, 0.15);
+
+    border-color: rgba(255, 215, 128, 0.3);
+}
+
+.auth-layout .tab:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   02.11 - FORM HEADING
+============================================================ */
+
+.auth-layout .form-heading {
+    margin-bottom: 26px;
+}
+
+.auth-layout .form-heading h2 {
+    margin: 9px 0 12px;
+
+    font-size: clamp(30px, 3vw, 42px);
+    font-weight: 800;
+    line-height: 1.1;
+    letter-spacing: -0.045em;
+
+    color: var(--text);
+}
+
+.auth-layout .form-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.5;
+    margin: 0;
+}
+
+
+/* ============================================================
+   02.12 - AUTHENTICATION INPUT FIELDS
+============================================================ */
+
+.auth-layout .field {
+    display: grid;
+    gap: 8px;
+    margin-bottom: 17px;
+}
+
+.auth-layout .field label {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.auth-layout .field input {
+    width: 100%;
+    min-width: 0;
+    min-height: 55px;
+
+    padding: 15px 16px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    font-size: 16px;
+
+    transition:
+        background 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.auth-layout .field input::placeholder {
+    color: #928477;
+}
+
+.auth-layout .field input:hover {
+    border-color: #76502b;
+}
+
+.auth-layout .field input:focus {
+    background: var(--surface-hover);
+    border-color: var(--gold);
+
+    outline: none;
+
+    box-shadow:
+        0 0 0 3px rgba(255, 181, 46, 0.08);
+}
+
+.auth-layout .field small {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+
+/* ============================================================
+   02.13 - PASSWORD VISIBILITY
+============================================================ */
+
+.auth-layout .password-wrap {
+    position: relative;
+}
+
+.auth-layout .password-wrap input {
+    padding-right: 75px;
+}
+
+.auth-layout .show-password {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+
+    transform: translateY(-50%);
+
+    min-height: 44px;
+    padding: 12px;
+
+    border: 0;
+    border-radius: 8px;
+
+    background: transparent;
+    color: var(--gold);
+
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.auth-layout .show-password:hover {
+    background: rgba(255, 181, 46, 0.06);
+    color: var(--gold-light);
+}
+
+
+/* ============================================================
+   02.14 - ACCOUNT MODE SWITCH
+============================================================ */
+
+.auth-layout .switch-text {
+    margin: 26px 0 0;
+
+    text-align: center;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* ============================================================
+   02.15 - PROTOTYPE NOTICE
+============================================================ */
+
+.auth-layout .privacy-note {
+    max-width: 380px;
+    margin: 24px auto 0;
+    padding: 12px 14px;
+
+    text-align: center;
+
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.7;
+
+    background: rgba(255, 181, 46, 0.035);
+    border: 1px solid rgba(255, 181, 46, 0.12);
+    border-radius: 10px;
+}
+
+
+/* ============================================================
+   02.16 - AUTHENTICATION FOOTER
+============================================================ */
+
+.auth-layout .panel-footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+
+    gap: 8px;
+    margin-top: 35px;
+
+    color: var(--muted);
+    font-size: 11px;
+}
+
+.auth-layout .panel-footer span {
+    color: var(--gold);
+}
+
+
+/* ============================================================
+   02.17 - BROWSER AUTOFILL
+============================================================ */
+
+.auth-layout input:-webkit-autofill,
+.auth-layout input:-webkit-autofill:hover,
+.auth-layout input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--text);
+    caret-color: var(--text);
+
+    -webkit-box-shadow:
+        0 0 0 1000px var(--surface) inset;
+}
+
+
+/* ============================================================
+   03.01 - TABLET
+============================================================ */
+
+@media (max-width: 1050px) {
+
+    .intro-brand {
+        top: 25px;
+        left: 30px;
+    }
+
+    .skip-intro {
+        top: 25px;
+        right: 30px;
+    }
+
+    .auth-layout {
+        grid-template-columns:
+            minmax(0, 1fr)
+            minmax(0, 1fr);
+    }
+
+    .auth-layout .hero {
+        padding: 35px 28px;
+    }
+
+    .auth-layout .hero h1 {
+        font-size: clamp(44px, 6vw, 80px);
+    }
+
+    .auth-layout .auth-panel {
+        padding: 35px 28px;
+    }
+
+    .auth-layout .distance-number {
+        font-size: clamp(60px, 8vw, 100px);
+    }
+
+}
+
+
+/* ============================================================
+   03.02 - MOBILE
+============================================================ */
+
+@media (max-width: 780px) {
+
+    .scroll-intro {
+        height: 230vh;
+        height: 230svh;
+    }
+
+    .intro-sticky {
+        height: 100vh;
+        height: 100svh;
+    }
+
+    .intro-video {
+        object-fit: cover;
+        object-position: center;
+    }
+
+    .intro-brand {
+        top: 22px;
+        left: 20px;
+        font-size: 18px;
+    }
+
+    .intro-brand .brand-icon {
+        width: 28px;
+        height: 28px;
+    }
+
+    .intro-brand .brand-icon::after {
+        width: 27px;
+        height: 27px;
+    }
+
+    .skip-intro {
+        top: 18px;
+        right: 20px;
+        padding: 10px 12px;
+        font-size: 10px;
+    }
+
+    .scroll-indicator {
+        bottom: 35px;
+        gap: 10px;
+    }
+
+    .intro-eyebrow {
+        font-size: 15px;
+    }
+
+    .scroll-label {
+        font-size: 9px;
+    }
+
+    .auth-layout {
+        display: flex;
+        flex-direction: column;
+        min-height: 100svh;
+    }
+
+    .auth-layout .hero {
+        padding: 25px 24px 30px;
+        gap: 25px;
+        border: 0;
+
+        background:
+            radial-gradient(
+                ellipse at 50% 65%,
+                rgba(255, 101, 0, 0.12),
+                transparent 65%
+            ),
+            var(--bg);
+    }
+
+    .auth-layout .hero::before {
+        width: 300px;
+        height: 300px;
+        right: -180px;
+        top: -150px;
+    }
+
+    .auth-layout .brand {
+        font-size: 21px;
+    }
+
+    .auth-layout .brand-icon {
+        width: 30px;
+        height: 30px;
+    }
+
+    .auth-layout .brand-icon::after {
+        width: 29px;
+        height: 29px;
+    }
+
+    .auth-layout .hero h1 {
+        margin: 15px 0;
+        font-size: clamp(44px, 10vw, 65px);
+    }
+
+    .auth-layout .hero-copy > p {
+        margin: 12px 0;
+        max-width: 320px;
+        font-size: 14px;
+    }
+
+    .auth-layout .distance-display {
+        margin-top: 20px;
+        gap: 8px;
+    }
+
+    .auth-layout .distance-number {
+        font-size: clamp(60px, 15vw, 100px);
+    }
+
+    .auth-layout .distance-unit {
+        font-size: 18px;
+    }
+
+    .auth-layout .model-caption {
+        padding: 12px 0;
+        font-size: 9px;
+    }
+
+    .auth-layout .features,
+    .auth-layout .hero-footer {
+        display: none;
+    }
+
+    .auth-layout .auth-panel {
+        flex: 1;
+        justify-content: flex-start;
+        padding: 0 24px 30px;
+        background: var(--bg);
+    }
+
+    .auth-layout .auth-card {
+        max-width: 460px;
+    }
+
+    .auth-layout .tabs {
+        margin-bottom: 25px;
+    }
+
+    .auth-layout .form-heading {
+        margin-bottom: 22px;
+    }
+
+    .auth-layout .form-heading h2 {
+        font-size: 32px;
+    }
+
+    .auth-layout .field input {
+        min-height: 54px;
+        font-size: 16px;
+    }
+
+    .auth-layout .primary {
+        min-height: 55px;
+    }
+
+    .auth-layout .switch-text {
+        font-size: 13px;
+    }
+
+    .auth-layout .privacy-note {
+        font-size: 11px;
+        margin-top: 20px;
+    }
+
+    .auth-layout .panel-footer {
+        margin-top: 25px;
+        font-size: 10px;
+    }
+
+}
+
+
+/* ============================================================
+   03.03 - SMALL MOBILE DEVICES
+============================================================ */
+
+@media (max-width: 370px) {
+
+    .intro-brand {
+        font-size: 15px;
+        left: 14px;
+        gap: 8px;
+    }
+
+    .skip-intro {
+        right: 14px;
+        padding: 8px 10px;
+    }
+
+    .intro-eyebrow {
+        font-size: 12px;
+    }
+
+    .auth-layout .hero {
+        padding: 22px 18px 25px;
+    }
+
+    .auth-layout .hero h1 {
+        font-size: 40px;
+    }
+
+    .auth-layout .brand {
+        font-size: 19px;
+    }
+
+    .auth-layout .auth-panel {
+        padding-left: 18px;
+        padding-right: 18px;
+    }
+
+    .auth-layout .distance-number {
+        font-size: 58px;
+    }
+
+    .auth-layout .model-caption {
+        font-size: 8px;
+    }
+
+    .auth-layout .field input {
+        min-height: 52px;
+    }
+
+}
+
+
+/* ============================================================
+   03.04 - REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .scroll-intro {
+        display: none;
+    }
+
+}
+
+
+/* ============================================================
+   END OF INDEX.CSS
+============================================================ */
