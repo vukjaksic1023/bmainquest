@@ -1,1058 +1,590 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMainQuest — Runner Profile &amp; AI Coach Context</title>
-  <link rel="stylesheet" href="css/style.css" />
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>BMainQuest | Profile</title>
+
+    <!-- LOCAL CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/profil.css">
+
+    <!-- SUPABASE JAVASCRIPT SDK -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- LOCAL JAVASCRIPT -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/profil.js"></script>
+
 </head>
-<body class="profile-page">
-  <!-- Top Desktop Navigation -->
-  <header class="profile-topbar" aria-label="Primary navigation">
-    <div class="profile-topbar-inner">
-      <a class="brand" href="home.html" aria-label="BMainQuest Home">
-        <span class="brand-icon" aria-hidden="true"></span>
-        <span>BMainQuest<span class="brand-dot">.</span></span>
-      </a>
 
-      <nav class="profile-desktop-nav" aria-label="Desktop navigation">
-        <a class="profile-nav-link" href="home.html" data-nav="home">Home</a>
-        <a class="profile-nav-link" href="training.html" data-nav="training" data-future-route="training.html" aria-disabled="true">Training</a>
-        <a class="profile-nav-link" href="coach.html" data-nav="coach" data-future-route="coach.html" aria-disabled="true">AI Coach</a>
-        <a class="profile-nav-link" href="marathon.html" data-nav="marathon" data-future-route="marathon.html" aria-disabled="true">Marathon</a>
-        <a class="profile-nav-link is-active" href="profil.html" data-nav="profile" aria-current="page">Profile</a>
-      </nav>
+<body>
 
-      <div class="profile-topbar-actions">
-        <span id="unsaved_badge" class="profile-unsaved-badge" hidden role="status" aria-live="polite">
-          <span class="profile-unsaved-dot" aria-hidden="true"></span>
-          Unsaved changes
-        </span>
-        <a class="profile-brand-mark" href="index.html" title="BMainQuest Start">
-          <img src="Slike/Logo.png" alt="BMainQuest logo" class="profile-logo-img" />
-        </a>
-      </div>
-    </div>
-  </header>
+    <!-- =====================================
+         SHARED NAVIGATION
+    ====================================== -->
+    <header class="app-header">
+        <div class="app-header__inner">
+            <a class="brand" href="home.html">
+                <span class="brand-icon" aria-hidden="true"></span>
+                BMAINQUEST<span class="brand-dot">.</span>
+            </a>
 
-  <main id="profile_main" class="profile-main">
-    <!-- 1. PROFILE HEADER -->
-    <section class="profile-card profile-header-card" aria-labelledby="profile_header_title">
-      <div class="profile-header-top">
-        <div class="profile-avatar-block">
-          <div class="profile-avatar-frame" id="profile_avatar_frame">
-            <img
-              id="profile_avatar_preview"
-              src="Slike/Logo.png"
-              alt="Runner profile picture"
-              class="profile-avatar-img"
-            />
-          </div>
-          <label for="profile_picture_input" class="profile-btn profile-btn-ghost profile-avatar-btn">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
-              <circle cx="12" cy="13" r="4" />
-            </svg>
-            <span>Change Profile Picture</span>
-          </label>
-          <input
-            type="file"
-            id="profile_picture_input"
-            name="profile_picture"
-            accept="image/png,image/jpeg,image/webp"
-            class="profile-sr-only"
-          />
+            <nav class="app-nav" aria-label="Main navigation">
+                <a class="app-nav__link" href="home.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20h14V9.5"></path>
+                    </svg>
+                    <span>Home</span>
+                </a>
+
+                <a class="app-nav__link" href="training.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Training</span>
+                </a>
+
+                <a class="app-nav__link" href="coach.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                    </svg>
+                    <span>AI Coach</span>
+                </a>
+
+                <a class="app-nav__link" href="marathon.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    <span>Marathon</span>
+                </a>
+
+                <a class="app-nav__link active" href="profil.html" aria-current="page">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
         </div>
+    </header>
 
-        <div class="profile-identity-block">
-          <div class="profile-eyebrow-row">
-            <span class="profile-eyebrow">BELGRADE MARATHON AI COACH</span>
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-          </div>
-          <h1 id="profile_header_title" class="profile-display-name">Runner Name</h1>
-          <div class="profile-meta-pills">
-            <span class="profile-meta-pill">
-              <svg class="profile-svg profile-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-              </svg>
-              <span>Experience: <strong id="header_experience_level">Not set</strong></span>
-            </span>
-            <span class="profile-meta-pill">
-              <svg class="profile-svg profile-svg-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <circle cx="12" cy="12" r="10" />
-                <polyline points="12 6 12 12 16 14" />
-              </svg>
-              <span>Target Race: <strong id="header_target_race">Not set</strong></span>
-            </span>
-          </div>
+    <!-- =====================================
+         PROFILE PAGE
+    ====================================== -->
+    <main class="profile-layout">
+        <div class="profile-container">
+
+            <!-- PAGE HEADER -->
+            <div class="profile-head">
+                <div>
+                    <span class="eyebrow">Runner Preferences &amp; Settings</span>
+                    <h1>Your Profile</h1>
+                </div>
+                <span class="badge" id="onboarding-badge">Checking profile…</span>
+            </div>
+
+            <!-- LOADING / FEEDBACK STATUS -->
+            <p id="profile-status"
+               class="status"
+               role="status"
+               aria-live="polite">
+                Checking your session and loading profile…
+            </p>
+
+            <!-- MAIN PROFILE CONTENT -->
+            <form id="profile-form" class="profile-sections" novalidate hidden>
+
+                <!-- 1. BASIC PROFILE -->
+                <section class="profile-card" aria-labelledby="sec-basic">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-basic">Basic Profile</h2>
+                            <p class="card-desc">Your runner identity and account details.</p>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="full-name">Full Name *</label>
+                            <input id="full-name"
+                                   name="full_name"
+                                   type="text"
+                                   maxlength="100"
+                                   required
+                                   placeholder="e.g. Nikola Kacavenda">
+                        </div>
+
+                        <div class="field">
+                            <label for="account-email-input">Email Address</label>
+                            <input id="account-email-input"
+                                   name="email"
+                                   type="email"
+                                   readonly
+                                   disabled>
+                        </div>
+                    </div>
+
+                    <label class="toggle-row">
+                        <span class="toggle-row__info">
+                            <strong>Mark profile onboarding as completed</strong>
+                            <span>Lets the dashboard know your core profile details are ready.</span>
+                        </span>
+                        <input id="onboarding-completed"
+                               name="onboarding_completed"
+                               type="checkbox"
+                               class="toggle-input">
+                    </label>
+                </section>
+
+                <!-- 2. RUNNING EXPERIENCE & PERSONAL RECORDS -->
+                <section class="profile-card" aria-labelledby="sec-experience">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-experience">Running Experience</h2>
+                            <p class="card-desc">Current training baseline and personal bests.</p>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="experience-level">Experience Level</label>
+                            <select id="experience-level" name="experience_level">
+                                <option value="">Not specified</option>
+                                <option value="beginner">Beginner</option>
+                                <option value="intermediate">Intermediate</option>
+                                <option value="advanced">Advanced</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="experience-months">Running Experience (months)</label>
+                            <input id="experience-months"
+                                   name="experience_months"
+                                   type="number"
+                                   min="0"
+                                   max="1200"
+                                   step="1"
+                                   placeholder="e.g. 18">
+                        </div>
+
+                        <div class="field">
+                            <label for="runs-per-week">Runs Per Week (0–21)</label>
+                            <input id="runs-per-week"
+                                   name="runs_per_week"
+                                   type="number"
+                                   min="0"
+                                   max="21"
+                                   step="1"
+                                   placeholder="e.g. 4">
+                        </div>
+
+                        <div class="field">
+                            <label for="weekly-distance-km">Weekly Distance (km)</label>
+                            <input id="weekly-distance-km"
+                                   name="weekly_distance_km"
+                                   type="number"
+                                   min="0"
+                                   max="500"
+                                   step="0.1"
+                                   placeholder="e.g. 35">
+                        </div>
+
+                        <div class="field">
+                            <label for="longest-run-km">Longest Run (km)</label>
+                            <input id="longest-run-km"
+                                   name="longest_run_km"
+                                   type="number"
+                                   min="0"
+                                   max="200"
+                                   step="0.1"
+                                   placeholder="e.g. 21.1">
+                        </div>
+
+                        <div class="field">
+                            <label for="average-pace">Average Pace (mm:ss /km)</label>
+                            <input id="average-pace"
+                                   name="average_pace"
+                                   type="text"
+                                   placeholder="e.g. 05:15">
+                        </div>
+
+                        <div class="field">
+                            <label for="completed-marathons">Completed Marathons</label>
+                            <input id="completed-marathons"
+                                   name="completed_marathons"
+                                   type="number"
+                                   min="0"
+                                   max="200"
+                                   step="1"
+                                   placeholder="e.g. 1">
+                        </div>
+                    </div>
+
+                    <h3 class="subheading">Personal Records (optional, mm:ss or hh:mm:ss)</h3>
+                    <div class="field-grid field-grid--4">
+                        <div class="field">
+                            <label for="pr-5k">5K Best</label>
+                            <input id="pr-5k" name="pr_5k" type="text" placeholder="e.g. 22:30">
+                        </div>
+
+                        <div class="field">
+                            <label for="pr-10k">10K Best</label>
+                            <input id="pr-10k" name="pr_10k" type="text" placeholder="e.g. 47:00">
+                        </div>
+
+                        <div class="field">
+                            <label for="pr-half">Half Marathon</label>
+                            <input id="pr-half" name="pr_half" type="text" placeholder="e.g. 01:45:00">
+                        </div>
+
+                        <div class="field">
+                            <label for="pr-marathon">Marathon Best</label>
+                            <input id="pr-marathon" name="pr_marathon" type="text" placeholder="e.g. 03:45:00">
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 3. RUNNING GOALS -->
+                <section class="profile-card" aria-labelledby="sec-goals">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-goals">Goals &amp; Race Schedule</h2>
+                            <p class="card-desc">Target race, weekly availability, and preferred intensity.</p>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field field--full">
+                            <label for="marathon-preset">Published Marathon Preset (optional)</label>
+                            <select id="marathon-preset" name="marathon_preset">
+                                <option value="">Custom / manual goal</option>
+                            </select>
+                        </div>
+
+                        <div class="field field--full">
+                            <label for="primary-goal">Primary Goal</label>
+                            <input id="primary-goal"
+                                   name="primary_goal"
+                                   type="text"
+                                   maxlength="500"
+                                   placeholder="e.g. Finish Belgrade Marathon under 4 hours">
+                        </div>
+
+                        <div class="field">
+                            <label for="target-distance-km">Target Distance (km)</label>
+                            <input id="target-distance-km"
+                                   name="target_distance_km"
+                                   type="number"
+                                   min="0.1"
+                                   max="200"
+                                   step="0.001"
+                                   placeholder="e.g. 42.195">
+                        </div>
+
+                        <div class="field">
+                            <label for="target-date">Target Race Date</label>
+                            <input id="target-date"
+                                   name="target_date"
+                                   type="date">
+                        </div>
+
+                        <div class="field">
+                            <label for="target-time">Target Finish Time (hh:mm:ss or mm:ss)</label>
+                            <input id="target-time"
+                                   name="target_time"
+                                   type="text"
+                                   placeholder="e.g. 03:55:00">
+                        </div>
+
+                        <div class="field">
+                            <label for="training-minutes">Session Length (minutes, 1–1440)</label>
+                            <input id="training-minutes"
+                                   name="training_minutes"
+                                   type="number"
+                                   min="1"
+                                   max="1440"
+                                   step="1"
+                                   placeholder="e.g. 60">
+                        </div>
+
+                        <div class="field">
+                            <label for="preferred-intensity">Preferred Intensity</label>
+                            <select id="preferred-intensity" name="preferred_intensity">
+                                <option value="">Not specified</option>
+                                <option value="low">Low</option>
+                                <option value="moderate">Moderate</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="field field--days">
+                        <span class="field-label">Available Training Days</span>
+                        <div class="days-group" role="group" aria-label="Available training days">
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="1"><span>Mon</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="2"><span>Tue</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="3"><span>Wed</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="4"><span>Thu</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="5"><span>Fri</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="6"><span>Sat</span></label>
+                            <label class="day-chip"><input type="checkbox" name="training_days" value="7"><span>Sun</span></label>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. AI COACH PREFERENCES -->
+                <section class="profile-card" aria-labelledby="sec-coach">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-coach">AI Coach Settings</h2>
+                            <p class="card-desc">How your AI Coach communicates and adapts guidance.</p>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="coach-personality">Coach Communication Style</label>
+                            <select id="coach-personality" name="coach_personality">
+                                <option value="friendly">Friendly</option>
+                                <option value="motivational">Motivational</option>
+                                <option value="professional">Professional</option>
+                                <option value="direct">Direct</option>
+                            </select>
+                        </div>
+
+                        <div class="field">
+                            <label for="feedback-frequency">Feedback Frequency</label>
+                            <select id="feedback-frequency" name="feedback_frequency">
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toggle-list">
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Voice Instructions</strong>
+                                <span>Spoken guidance cues during workouts.</span>
+                            </span>
+                            <input id="voice-instructions" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Motivational Messages</strong>
+                                <span>Encouragement and milestone check-ins.</span>
+                            </span>
+                            <input id="motivational-messages" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Pace Guidance</strong>
+                                <span>Target pace alerts and split feedback.</span>
+                            </span>
+                            <input id="pace-guidance" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Hydration Reminders</strong>
+                                <span>Reminders to drink water during longer efforts.</span>
+                            </span>
+                            <input id="hydration-reminders" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Personalized Training Plans</strong>
+                                <span>Allow AI Coach to tailor plans to your profile.</span>
+                            </span>
+                            <input id="personalized-training-plans" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Adaptive Training</strong>
+                                <span>Adjust upcoming workouts based on recent progress.</span>
+                            </span>
+                            <input id="adaptive-training" type="checkbox" class="toggle-input">
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 5. MUSIC PREFERENCES -->
+                <section class="profile-card" aria-labelledby="sec-music">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-music">Music Preferences</h2>
+                            <p class="card-desc">Soundtrack preferences for your runs (up to 20 genres and 30 artists).</p>
+                        </div>
+                    </div>
+
+                    <div class="field-grid">
+                        <div class="field">
+                            <label for="music-genres">Favorite Genres (comma-separated)</label>
+                            <input id="music-genres"
+                                   name="genres"
+                                   type="text"
+                                   placeholder="e.g. Electronic, Synthwave, Rock">
+                        </div>
+
+                        <div class="field">
+                            <label for="music-artists">Favorite Artists (comma-separated)</label>
+                            <input id="music-artists"
+                                   name="favorite_artists"
+                                   type="text"
+                                   placeholder="e.g. Daft Punk, Kavinsky">
+                        </div>
+
+                        <div class="field">
+                            <label for="preferred-energy">Preferred Music Energy</label>
+                            <select id="preferred-energy" name="preferred_energy">
+                                <option value="">Not specified</option>
+                                <option value="low">Low</option>
+                                <option value="medium">Medium</option>
+                                <option value="high">High</option>
+                                <option value="mixed">Mixed</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="toggle-list">
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Automatic Selection</strong>
+                                <span>Automatically pick tracks matching your preferences.</span>
+                            </span>
+                            <input id="automatic-selection" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Adapt to Pace</strong>
+                                <span>Match music tempo/energy to your running pace.</span>
+                            </span>
+                            <input id="adapt-to-pace" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Reduce Volume During Voice</strong>
+                                <span>Lower music volume when AI Coach speaks.</span>
+                            </span>
+                            <input id="reduce-volume-during-voice" type="checkbox" class="toggle-input">
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 6. PRIVACY PREFERENCES -->
+                <section class="profile-card" aria-labelledby="sec-privacy">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-privacy">Privacy &amp; Permissions</h2>
+                            <p class="card-desc">Control how your workout, location, and personalization data is used. Enabling <strong>Training Data Collection</strong> is required to save new training sessions.</p>
+                        </div>
+                    </div>
+
+                    <div class="toggle-list">
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Training Data Collection</strong>
+                                <span>Allow recording and storing completed training sessions.</span>
+                            </span>
+                            <input id="training-data-collection" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Location Tracking</strong>
+                                <span>Allow live location access during active runs.</span>
+                            </span>
+                            <input id="location-tracking" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>GPS History Collection</strong>
+                                <span>Save route GPS points for completed sessions.</span>
+                            </span>
+                            <input id="gps-history-collection" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>AI Personalization</strong>
+                                <span>Allow AI Coach to personalize guidance using your data.</span>
+                            </span>
+                            <input id="ai-personalization" type="checkbox" class="toggle-input">
+                        </label>
+
+                        <label class="toggle-row">
+                            <span class="toggle-row__info">
+                                <strong>Music Personalization</strong>
+                                <span>Personalize music recommendations during workouts.</span>
+                            </span>
+                            <input id="music-personalization" type="checkbox" class="toggle-input">
+                        </label>
+                    </div>
+                </section>
+
+                <!-- 7. STATISTICS SNAPSHOT -->
+                <section class="profile-card" aria-labelledby="sec-stats">
+                    <div class="card-top">
+                        <div>
+                            <h2 id="sec-stats">Statistics Summary</h2>
+                            <p class="card-desc">Live summary from your recorded training sessions.</p>
+                        </div>
+                        <a class="text-button" href="home.html">Full dashboard →</a>
+                    </div>
+
+                    <div class="mini-stats">
+                        <div class="mini-stat">
+                            <span>Total Distance</span>
+                            <strong id="prof-stat-distance">0.0 km</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Completed Runs</span>
+                            <strong id="prof-stat-runs">0</strong>
+                        </div>
+                        <div class="mini-stat">
+                            <span>Average Pace</span>
+                            <strong id="prof-stat-pace">--:-- /km</strong>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- SAVE & ACCOUNT ACTIONS -->
+                <div class="profile-actions">
+                    <button id="save-profile" class="primary save-btn" type="submit">
+                        Save Changes
+                        <span aria-hidden="true">→</span>
+                    </button>
+
+                    <button id="logout" class="btn-logout" type="button">
+                        Log out
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </div>
+
+            </form>
+
         </div>
+    </main>
 
-        <div class="profile-header-actions">
-          <button type="button" id="edit_profile_btn" class="profile-btn profile-btn-primary">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7" />
-              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z" />
-            </svg>
-            <span>Edit Profile</span>
-          </button>
-          <button type="button" id="save_profile_btn" class="profile-btn profile-btn-primary" hidden>
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="20 6 9 17 4 12" />
-            </svg>
-            <span>Save Changes</span>
-          </button>
-          <button type="button" id="cancel_profile_btn" class="profile-btn profile-btn-ghost" hidden>
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <line x1="18" y1="6" x2="6" y2="18" />
-              <line x1="6" y1="6" x2="18" y2="18" />
-            </svg>
-            <span>Cancel Changes</span>
-          </button>
-        </div>
-      </div>
+</body>
 
-      <!-- Profile Completion Indicator (core fields only, excludes optional health fields) -->
-      <div class="profile-completion-box" aria-label="Profile completion indicator">
-        <div class="profile-completion-head">
-          <div>
-            <span class="profile-completion-label">Profile Completion</span>
-            <p class="profile-completion-hint">Based on core runner identity, experience, and race goals (optional health fields excluded).</p>
-          </div>
-          <span id="profile_completion_percent" class="profile-completion-value">0%</span>
-        </div>
-        <div class="profile-progress-track" role="progressbar" id="profile_completion_bar_wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="profile_completion_fill" class="profile-progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <div id="profile_session_status" class="status" role="status" aria-live="polite" hidden></div>
-    </section>
-
-    <!-- 2. QUICK STATISTICS (Read-only Running Data from future database) -->
-    <section class="profile-section" aria-labelledby="quick_stats_title">
-      <div class="profile-section-header-bar">
-        <div>
-          <h2 id="quick_stats_title" class="profile-section-title">Quick Statistics</h2>
-          <p class="profile-section-subtitle">Read-only summary synced from training sessions.</p>
-        </div>
-        <span class="profile-data-tag profile-tag-running">Running Data · Read-Only</span>
-      </div>
-
-      <div class="profile-kpi-grid">
-        <article class="profile-kpi-card">
-          <div class="profile-kpi-icon" aria-hidden="true">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M3 17l6-6 4 4 8-8" />
-              <path d="M17 7h4v4" />
-            </svg>
-          </div>
-          <div class="profile-kpi-body">
-            <span class="profile-kpi-label">Total Distance</span>
-            <strong id="quick_total_distance" class="profile-kpi-value">0.0 km</strong>
-          </div>
-        </article>
-
-        <article class="profile-kpi-card">
-          <div class="profile-kpi-icon" aria-hidden="true">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <rect x="3" y="4" width="18" height="18" rx="2" ry="2" />
-              <line x1="16" y1="2" x2="16" y2="6" />
-              <line x1="8" y1="2" x2="8" y2="6" />
-              <line x1="3" y1="10" x2="21" y2="10" />
-            </svg>
-          </div>
-          <div class="profile-kpi-body">
-            <span class="profile-kpi-label">Completed Runs</span>
-            <strong id="quick_completed_runs" class="profile-kpi-value">0</strong>
-          </div>
-        </article>
-
-        <article class="profile-kpi-card">
-          <div class="profile-kpi-icon" aria-hidden="true">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="12" cy="12" r="10" />
-              <polyline points="12 6 12 12 16 14" />
-            </svg>
-          </div>
-          <div class="profile-kpi-body">
-            <span class="profile-kpi-label">Average Pace</span>
-            <strong id="quick_avg_pace" class="profile-kpi-value">--:-- /km</strong>
-          </div>
-        </article>
-
-        <article class="profile-kpi-card">
-          <div class="profile-kpi-icon" aria-hidden="true">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <path d="M12 2v4" />
-              <path d="M12 18v4" />
-              <path d="M4.93 4.93l2.83 2.83" />
-              <path d="M16.24 16.24l2.83 2.83" />
-              <path d="M2 12h4" />
-              <path d="M18 12h4" />
-            </svg>
-          </div>
-          <div class="profile-kpi-body">
-            <span class="profile-kpi-label">Total Running Time</span>
-            <strong id="quick_total_time" class="profile-kpi-value">0h 00m</strong>
-          </div>
-        </article>
-      </div>
-    </section>
-
-    <!-- 3. AI RUNNING PROFILE (Premium Read-Only AI Insights Card) -->
-    <section class="profile-card profile-ai-card" aria-labelledby="ai_profile_title">
-      <div class="profile-ai-top">
-        <div class="profile-ai-brand-row">
-          <div class="profile-ai-badge-icon" aria-hidden="true">
-            <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
-            </svg>
-          </div>
-          <div>
-            <div class="profile-eyebrow-row">
-              <span class="profile-eyebrow">INTELLIGENT CONTEXT ENGINE</span>
-              <span class="profile-data-tag profile-tag-ai">AI Running Profile · Read-Only</span>
-            </div>
-            <h2 id="ai_profile_title" class="profile-section-title">AI Running Profile</h2>
-          </div>
-        </div>
-
-        <button type="button" id="view_ai_analysis_btn" class="profile-btn profile-btn-secondary">
-          <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7z" />
-            <circle cx="12" cy="12" r="3" />
-          </svg>
-          <span>View AI Analysis</span>
-        </button>
-      </div>
-
-      <!-- AI Learning Progress (data completeness & session history, not model training) -->
-      <div class="profile-ai-learning-box">
-        <div class="profile-completion-head">
-          <div>
-            <span class="profile-completion-label">AI Learning Progress</span>
-            <p class="profile-completion-hint">Measures completeness of your profile and training session context available to the AI coach.</p>
-          </div>
-          <span id="ai_learning_percent" class="profile-completion-value">0%</span>
-        </div>
-        <div class="profile-progress-track" role="progressbar" id="ai_learning_bar_wrap" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
-          <div id="ai_learning_fill" class="profile-progress-fill" style="width: 0%;"></div>
-        </div>
-      </div>
-
-      <!-- Empty State when no sessions/data criteria exist -->
-      <div id="ai_empty_state" class="profile-ai-empty">
-        <div class="profile-ai-empty-icon" aria-hidden="true">
-          <svg class="profile-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-            <circle cx="12" cy="12" r="10" />
-            <line x1="12" y1="8" x2="12" y2="12" />
-            <line x1="12" y1="16" x2="12.01" y2="16" />
-          </svg>
-        </div>
-        <p class="profile-ai-empty-text">
-          Your AI coach is still getting to know you. Complete more training sessions to unlock personalized insights.
-        </p>
-      </div>
-
-      <!-- Populated AI Metrics & Attributes (hidden until verified data/criteria exist) -->
-      <div id="ai_populated_content" class="profile-ai-content" hidden>
-        <div class="profile-ai-metrics-grid">
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Endurance</span>
-              <strong id="ai_score_endurance">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_endurance" style="width: 0%;"></span></div>
-          </div>
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Speed</span>
-              <strong id="ai_score_speed">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_speed" style="width: 0%;"></span></div>
-          </div>
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Consistency</span>
-              <strong id="ai_score_consistency">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_consistency" style="width: 0%;"></span></div>
-          </div>
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Recovery</span>
-              <strong id="ai_score_recovery">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_recovery" style="width: 0%;"></span></div>
-          </div>
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Training Readiness</span>
-              <strong id="ai_score_readiness">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_readiness" style="width: 0%;"></span></div>
-          </div>
-          <div class="profile-ai-metric">
-            <div class="profile-ai-metric-head">
-              <span>Goal Progress</span>
-              <strong id="ai_score_goal">--</strong>
-            </div>
-            <div class="profile-mini-bar"><span id="ai_bar_goal" style="width: 0%;"></span></div>
-          </div>
-        </div>
-
-        <div class="profile-ai-details-grid">
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">AI Insights</span>
-            <p id="ai_insights_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Strengths</span>
-            <p id="ai_strengths_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Areas for Improvement</span>
-            <p id="ai_improvements_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Recommended Training Focus</span>
-            <p id="ai_focus_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Preferred Running Conditions</span>
-            <p id="ai_conditions_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Estimated Sustainable Pace</span>
-            <p id="ai_sustainable_pace_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Last AI Analysis</span>
-            <p id="ai_last_analysis_text" class="profile-detail-value">—</p>
-          </div>
-          <div class="profile-detail-box">
-            <span class="profile-detail-label">Analyzed Training Sessions</span>
-            <p id="ai_analyzed_sessions_text" class="profile-detail-value">—</p>
-          </div>
-        </div>
-      </div>
-
-      <!-- Saved AI Conclusions / Memory Management (Inspect, Correct, Delete) -->
-      <div class="profile-ai-memory-panel">
-        <div class="profile-memory-header">
-          <div>
-            <h3 class="profile-subsection-title">Saved AI Conclusions</h3>
-            <p class="profile-section-subtitle">Review, correct, or remove stored AI observations in <code>ai_memory</code>.</p>
-          </div>
-        </div>
-        <div id="ai_conclusions_list" class="profile-conclusions-list">
-          <p class="profile-muted-note">No saved AI conclusions available yet.</p>
-        </div>
-      </div>
-    </section>
-
-    <!-- MAIN PROFILE FORM FOR EDITABLE SECTIONS -->
-    <form id="profile_form" class="profile-form" novalidate>
-      <!-- 4. PERSONAL INFORMATION -->
-      <section class="profile-card profile-collapsible is-open" data-section="personal_info" aria-labelledby="sec_personal_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="true" aria-controls="panel_personal_info">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2" />
-              <circle cx="12" cy="7" r="4" />
-            </svg>
-            <span id="sec_personal_title" class="profile-accordion-title">Personal Information</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_personal_info" class="profile-accordion-panel">
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="first_name" class="profile-label">First Name <span class="profile-req">*</span></label>
-              <input type="text" id="first_name" name="first_name" class="profile-input" autocomplete="given-name" placeholder="e.g. Marko" />
-              <span class="profile-field-error" data-error-for="first_name"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="last_name" class="profile-label">Last Name <span class="profile-req">*</span></label>
-              <input type="text" id="last_name" name="last_name" class="profile-input" autocomplete="family-name" placeholder="e.g. Jovanovic" />
-              <span class="profile-field-error" data-error-for="last_name"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="email" class="profile-label">Email <span class="profile-note-inline">(Managed via Supabase Auth)</span></label>
-              <input type="email" id="email" name="email" class="profile-input" autocomplete="email" placeholder="runner@example.com" readonly />
-              <span class="profile-field-hint">Account email updates require Supabase Authentication flow.</span>
-              <span class="profile-field-error" data-error-for="email"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="age" class="profile-label">Age <span class="profile-unit">(years)</span></label>
-              <input type="number" id="age" name="age" class="profile-input" min="14" max="110" step="1" placeholder="e.g. 29" />
-              <span class="profile-field-error" data-error-for="age"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="gender" class="profile-label">Gender <span class="profile-opt">(Optional)</span></label>
-              <select id="gender" name="gender" class="profile-select">
-                <option value="">Prefer not to say / Not set</option>
-                <option value="female">Female</option>
-                <option value="male">Male</option>
-                <option value="non_binary">Non-binary</option>
-                <option value="other">Other</option>
-              </select>
-              <span class="profile-field-error" data-error-for="gender"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="height_cm" class="profile-label">Height <span class="profile-unit">(cm)</span></label>
-              <input type="number" id="height_cm" name="height_cm" class="profile-input" min="100" max="240" step="1" placeholder="e.g. 180" />
-              <span class="profile-field-error" data-error-for="height_cm"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="weight_kg" class="profile-label">Weight <span class="profile-unit">(kg)</span></label>
-              <input type="number" id="weight_kg" name="weight_kg" class="profile-input" min="35" max="250" step="0.1" placeholder="e.g. 74.5" />
-              <span class="profile-field-error" data-error-for="weight_kg"></span>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. RUNNING EXPERIENCE -->
-      <section class="profile-card profile-collapsible is-open" data-section="running_experience" aria-labelledby="sec_experience_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="true" aria-controls="panel_running_experience">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z" />
-            </svg>
-            <span id="sec_experience_title" class="profile-accordion-title">Running Experience</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_running_experience" class="profile-accordion-panel">
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="experience_level" class="profile-label">Experience Level</label>
-              <select id="experience_level" name="experience_level" class="profile-select">
-                <option value="">Select experience level</option>
-                <option value="Beginner">Beginner</option>
-                <option value="Intermediate">Intermediate</option>
-                <option value="Advanced">Advanced</option>
-              </select>
-              <span class="profile-field-error" data-error-for="experience_level"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="running_experience_duration" class="profile-label">Running Experience Duration</label>
-              <input
-                type="text"
-                id="running_experience_duration"
-                name="running_experience_duration"
-                class="profile-input"
-                placeholder="e.g. 2 years / 6 months"
-              />
-              <span class="profile-field-error" data-error-for="running_experience_duration"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="runs_per_week" class="profile-label">Runs per Week <span class="profile-unit">(sessions)</span></label>
-              <input type="number" id="runs_per_week" name="runs_per_week" class="profile-input" min="0" max="14" step="1" placeholder="e.g. 4" />
-              <span class="profile-field-error" data-error-for="runs_per_week"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="weekly_distance" class="profile-label">Weekly Distance <span class="profile-unit">(km)</span></label>
-              <input type="number" id="weekly_distance" name="weekly_distance" class="profile-input" min="0" max="350" step="0.1" placeholder="e.g. 42.0" />
-              <span class="profile-field-error" data-error-for="weekly_distance"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="longest_run" class="profile-label">Longest Run <span class="profile-unit">(km)</span></label>
-              <input type="number" id="longest_run" name="longest_run" class="profile-input" min="0" max="100" step="0.1" placeholder="e.g. 21.1" />
-              <span class="profile-field-error" data-error-for="longest_run"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="average_running_pace" class="profile-label">Average Running Pace <span class="profile-unit">(min/km)</span></label>
-              <input
-                type="text"
-                id="average_running_pace"
-                name="average_running_pace"
-                class="profile-input"
-                placeholder="e.g. 05:15"
-                inputmode="text"
-              />
-              <span class="profile-field-hint">Format MM:SS (stored in seconds/km in database).</span>
-              <span class="profile-field-error" data-error-for="average_running_pace"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="completed_marathons" class="profile-label">Completed Marathons <span class="profile-unit">(count)</span></label>
-              <input type="number" id="completed_marathons" name="completed_marathons" class="profile-input" min="0" max="200" step="1" placeholder="e.g. 1" />
-              <span class="profile-field-error" data-error-for="completed_marathons"></span>
-            </div>
-          </div>
-
-          <div class="profile-subsection">
-            <h3 class="profile-subsection-title">Personal Records <span class="profile-opt">(Optional)</span></h3>
-            <p class="profile-section-subtitle">Enter times as HH:MM:SS or MM:SS (converted to total seconds for database storage).</p>
-            <div class="profile-field-grid">
-              <div class="profile-field">
-                <label for="pr_5k_time" class="profile-label">5K Personal Best <span class="profile-unit">(MM:SS or HH:MM:SS)</span></label>
-                <input type="text" id="pr_5k_time" name="pr_5k_time" class="profile-input" placeholder="e.g. 22:30" />
-                <span class="profile-field-error" data-error-for="pr_5k_time"></span>
-              </div>
-
-              <div class="profile-field">
-                <label for="pr_10k_time" class="profile-label">10K Personal Best <span class="profile-unit">(MM:SS or HH:MM:SS)</span></label>
-                <input type="text" id="pr_10k_time" name="pr_10k_time" class="profile-input" placeholder="e.g. 47:15" />
-                <span class="profile-field-error" data-error-for="pr_10k_time"></span>
-              </div>
-
-              <div class="profile-field">
-                <label for="pr_half_marathon_time" class="profile-label">Half Marathon Personal Best <span class="profile-unit">(HH:MM:SS)</span></label>
-                <input type="text" id="pr_half_marathon_time" name="pr_half_marathon_time" class="profile-input" placeholder="e.g. 01:44:20" />
-                <span class="profile-field-error" data-error-for="pr_half_marathon_time"></span>
-              </div>
-
-              <div class="profile-field">
-                <label for="pr_marathon_time" class="profile-label">Marathon Personal Best <span class="profile-unit">(HH:MM:SS)</span></label>
-                <input type="text" id="pr_marathon_time" name="pr_marathon_time" class="profile-input" placeholder="e.g. 03:42:00" />
-                <span class="profile-field-error" data-error-for="pr_marathon_time"></span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 6. RUNNING GOALS -->
-      <section class="profile-card profile-collapsible" data-section="running_goals" aria-labelledby="sec_goals_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="false" aria-controls="panel_running_goals">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <circle cx="12" cy="12" r="10" />
-              <circle cx="12" cy="12" r="6" />
-              <circle cx="12" cy="12" r="2" />
-            </svg>
-            <span id="sec_goals_title" class="profile-accordion-title">Running Goals</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_running_goals" class="profile-accordion-panel" hidden>
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="target_race" class="profile-label">Target Race</label>
-              <select id="target_race" name="target_race" class="profile-select">
-                <option value="">Select target race</option>
-                <option value="5K">5K</option>
-                <option value="10K">10K</option>
-                <option value="Half Marathon">Half Marathon</option>
-                <option value="Marathon">Marathon</option>
-              </select>
-              <span class="profile-field-error" data-error-for="target_race"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="race_date" class="profile-label">Race Date</label>
-              <input type="date" id="race_date" name="race_date" class="profile-input" />
-              <span class="profile-field-error" data-error-for="race_date"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="target_finish_time" class="profile-label">Target Finish Time <span class="profile-unit">(HH:MM:SS or MM:SS)</span></label>
-              <input type="text" id="target_finish_time" name="target_finish_time" class="profile-input" placeholder="e.g. 03:30:00" />
-              <span class="profile-field-hint">Stored in seconds for training pace modeling.</span>
-              <span class="profile-field-error" data-error-for="target_finish_time"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="primary_goal" class="profile-label">Primary Goal</label>
-              <select id="primary_goal" name="primary_goal" class="profile-select">
-                <option value="">Select primary goal</option>
-                <option value="Finish the Race">Finish the Race</option>
-                <option value="Improve Personal Best">Improve Personal Best</option>
-                <option value="Improve Fitness">Improve Fitness</option>
-                <option value="Build Endurance">Build Endurance</option>
-                <option value="Increase Running Speed">Increase Running Speed</option>
-              </select>
-              <span class="profile-field-error" data-error-for="primary_goal"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="available_training_time_per_day" class="profile-label">Available Training Time per Day <span class="profile-unit">(minutes)</span></label>
-              <input
-                type="number"
-                id="available_training_time_per_day"
-                name="available_training_time_per_day"
-                class="profile-input"
-                min="10"
-                max="360"
-                step="5"
-                placeholder="e.g. 60"
-              />
-              <span class="profile-field-error" data-error-for="available_training_time_per_day"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="preferred_training_intensity" class="profile-label">Preferred Training Intensity</label>
-              <select id="preferred_training_intensity" name="preferred_training_intensity" class="profile-select">
-                <option value="">Select intensity</option>
-                <option value="Low">Low</option>
-                <option value="Moderate">Moderate</option>
-                <option value="High">High</option>
-              </select>
-              <span class="profile-field-error" data-error-for="preferred_training_intensity"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="preferred_training_time" class="profile-label">Preferred Training Time</label>
-              <select id="preferred_training_time" name="preferred_training_time" class="profile-select">
-                <option value="">Select time of day</option>
-                <option value="Morning">Morning</option>
-                <option value="Afternoon">Afternoon</option>
-                <option value="Evening">Evening</option>
-              </select>
-              <span class="profile-field-error" data-error-for="preferred_training_time"></span>
-            </div>
-          </div>
-
-          <div class="profile-subsection">
-            <span class="profile-label">Available Training Days</span>
-            <p class="profile-section-subtitle">Select one or more days available for scheduled training.</p>
-            <div id="training_days_group" class="profile-chip-group" role="group" aria-label="Available Training Days">
-              <button type="button" class="profile-chip" data-day="Mon" aria-pressed="false">Mon</button>
-              <button type="button" class="profile-chip" data-day="Tue" aria-pressed="false">Tue</button>
-              <button type="button" class="profile-chip" data-day="Wed" aria-pressed="false">Wed</button>
-              <button type="button" class="profile-chip" data-day="Thu" aria-pressed="false">Thu</button>
-              <button type="button" class="profile-chip" data-day="Fri" aria-pressed="false">Fri</button>
-              <button type="button" class="profile-chip" data-day="Sat" aria-pressed="false">Sat</button>
-              <button type="button" class="profile-chip" data-day="Sun" aria-pressed="false">Sun</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 7. PHYSICAL CONDITION & RECOVERY (All optional, no localStorage for health data) -->
-      <section class="profile-card profile-collapsible" data-section="physical_recovery" aria-labelledby="sec_recovery_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="false" aria-controls="panel_physical_recovery">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
-            </svg>
-            <span id="sec_recovery_title" class="profile-accordion-title">Physical Condition &amp; Recovery</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-health">Optional Health Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_physical_recovery" class="profile-accordion-panel" hidden>
-          <p class="profile-medical-disclaimer" role="note">
-            BMainQuest provides training guidance and is not a substitute for professional medical advice.
-          </p>
-
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="current_fitness_level" class="profile-label">Current Fitness Level <span class="profile-opt">(Optional)</span></label>
-              <select id="current_fitness_level" name="current_fitness_level" class="profile-select">
-                <option value="">Not set</option>
-                <option value="Low">Low</option>
-                <option value="Moderate">Moderate</option>
-                <option value="Good">Good</option>
-                <option value="Excellent">Excellent</option>
-              </select>
-              <span class="profile-field-error" data-error-for="current_fitness_level"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="average_sleep_duration" class="profile-label">
-                Average Sleep Duration <span class="profile-opt">(Optional)</span> — <strong id="sleep_duration_readout">Not set</strong>
-              </label>
-              <input
-                type="range"
-                id="average_sleep_duration"
-                name="average_sleep_duration"
-                class="profile-range"
-                min="3"
-                max="12"
-                step="0.5"
-                value="7.5"
-                data-unset="true"
-              />
-              <div class="profile-range-scale">
-                <span>3.0h</span>
-                <span>7.5h</span>
-                <span>12.0h</span>
-              </div>
-              <span class="profile-field-error" data-error-for="average_sleep_duration"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="resting_heart_rate" class="profile-label">Resting Heart Rate <span class="profile-opt">(Optional)</span> <span class="profile-unit">(BPM)</span></label>
-              <input
-                type="number"
-                id="resting_heart_rate"
-                name="resting_heart_rate"
-                class="profile-input"
-                min="30"
-                max="140"
-                step="1"
-                placeholder="e.g. 58"
-              />
-              <span class="profile-field-error" data-error-for="resting_heart_rate"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="current_fatigue_level" class="profile-label">
-                Current Fatigue Level <span class="profile-opt">(Optional, 1–10)</span> — <strong id="fatigue_level_readout">5 / 10</strong>
-              </label>
-              <input
-                type="range"
-                id="current_fatigue_level"
-                name="current_fatigue_level"
-                class="profile-range"
-                min="1"
-                max="10"
-                step="1"
-                value="5"
-              />
-              <div class="profile-range-scale">
-                <span>1 (Fresh)</span>
-                <span>5 (Moderate)</span>
-                <span>10 (Exhausted)</span>
-              </div>
-              <span class="profile-field-error" data-error-for="current_fatigue_level"></span>
-            </div>
-
-            <div class="profile-field profile-field-full">
-              <label for="previous_injuries" class="profile-label">Previous Injuries <span class="profile-opt">(Optional)</span></label>
-              <textarea
-                id="previous_injuries"
-                name="previous_injuries"
-                class="profile-textarea"
-                rows="3"
-                placeholder="Optional description of past running or orthopedic injuries..."
-              ></textarea>
-              <span class="profile-field-error" data-error-for="previous_injuries"></span>
-            </div>
-
-            <div class="profile-field profile-field-full">
-              <label for="physical_limitations" class="profile-label">Physical Limitations <span class="profile-opt">(Optional)</span></label>
-              <textarea
-                id="physical_limitations"
-                name="physical_limitations"
-                class="profile-textarea"
-                rows="3"
-                placeholder="Optional physical limitations to keep in mind..."
-              ></textarea>
-              <span class="profile-field-error" data-error-for="physical_limitations"></span>
-            </div>
-
-            <div class="profile-field profile-field-full">
-              <label for="medical_training_restrictions" class="profile-label">Medical Training Restrictions <span class="profile-opt">(Optional)</span></label>
-              <textarea
-                id="medical_training_restrictions"
-                name="medical_training_restrictions"
-                class="profile-textarea"
-                rows="3"
-                placeholder="Optional restrictions advised by a medical professional (never ignored by AI guidance)..."
-              ></textarea>
-              <span class="profile-field-error" data-error-for="medical_training_restrictions"></span>
-            </div>
-
-            <div class="profile-field profile-field-full">
-              <label class="profile-checkbox-row" for="health_data_consent">
-                <input
-                  type="checkbox"
-                  id="health_data_consent"
-                  name="health_data_consent"
-                  class="profile-checkbox"
-                />
-                <span>
-                  I give explicit consent to use my optional health and recovery data for training personalization. Health fields are never stored in browser <code>localStorage</code>.
-                </span>
-              </label>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 8. AI COACH PREFERENCES -->
-      <section class="profile-card profile-collapsible" data-section="coach_preferences" aria-labelledby="sec_coach_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="false" aria-controls="panel_coach_preferences">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
-            </svg>
-            <span id="sec_coach_title" class="profile-accordion-title">AI Coach Preferences</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_coach_preferences" class="profile-accordion-panel" hidden>
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="coach_personality" class="profile-label">Coach Personality</label>
-              <select id="coach_personality" name="coach_personality" class="profile-select">
-                <option value="Friendly">Friendly</option>
-                <option value="Motivational">Motivational</option>
-                <option value="Professional">Professional</option>
-              </select>
-              <span class="profile-field-error" data-error-for="coach_personality"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="feedback_frequency" class="profile-label">Feedback Frequency</label>
-              <select id="feedback_frequency" name="feedback_frequency" class="profile-select">
-                <option value="Low">Low</option>
-                <option value="Medium">Medium</option>
-                <option value="High">High</option>
-              </select>
-              <span class="profile-field-error" data-error-for="feedback_frequency"></span>
-            </div>
-          </div>
-
-          <div class="profile-toggle-list">
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Voice Instructions</span>
-                <span class="profile-toggle-desc">Receive spoken coaching cues during active runs.</span>
-              </div>
-              <button type="button" role="switch" id="voice_instructions" name="voice_instructions" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Motivational Messages</span>
-                <span class="profile-toggle-desc">Get encouragement during tough intervals and late marathon kilometers.</span>
-              </div>
-              <button type="button" role="switch" id="motivational_messages" name="motivational_messages" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Pace Guidance</span>
-                <span class="profile-toggle-desc">Alerts when your live pace drifts outside target training zones.</span>
-              </div>
-              <button type="button" role="switch" id="pace_guidance" name="pace_guidance" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Hydration Reminders</span>
-                <span class="profile-toggle-desc">Timed prompts to drink water or electrolyte fluids during runs.</span>
-              </div>
-              <button type="button" role="switch" id="hydration_reminders" name="hydration_reminders" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Personalized Training Plans</span>
-                <span class="profile-toggle-desc">Build weekly schedules tailored to your race goal and availability.</span>
-              </div>
-              <button type="button" role="switch" id="personalized_training_plans" name="personalized_training_plans" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Adaptive Training Intensity</span>
-                <span class="profile-toggle-desc">Adjust upcoming session load based on recent effort and recovery.</span>
-              </div>
-              <button type="button" role="switch" id="adaptive_training_intensity" name="adaptive_training_intensity" class="profile-switch" aria-checked="true"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">AI Personalization</span>
-                <span class="profile-toggle-desc">Allow the AI coach to tailor recommendations using your runner profile.</span>
-              </div>
-              <button type="button" role="switch" id="ai_personalization" name="ai_personalization" class="profile-switch" aria-checked="true"></button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- 9. MUSIC PREFERENCES -->
-      <section class="profile-card profile-collapsible" data-section="music_preferences" aria-labelledby="sec_music_title">
-        <button type="button" class="profile-accordion-trigger" aria-expanded="false" aria-controls="panel_music_preferences">
-          <span class="profile-accordion-left">
-            <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <path d="M9 18V5l12-2v13" />
-              <circle cx="6" cy="18" r="3" />
-              <circle cx="18" cy="16" r="3" />
-            </svg>
-            <span id="sec_music_title" class="profile-accordion-title">Music Preferences</span>
-          </span>
-          <span class="profile-accordion-right">
-            <span class="profile-data-tag profile-tag-user">User Data</span>
-            <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-              <polyline points="6 9 12 15 18 9" />
-            </svg>
-          </span>
-        </button>
-
-        <div id="panel_music_preferences" class="profile-accordion-panel" hidden>
-          <div class="profile-subsection">
-            <span class="profile-label">Preferred Music Genres</span>
-            <p class="profile-section-subtitle">Select one or more genres for future run and marathon playlists.</p>
-            <div id="music_genres_group" class="profile-chip-group" role="group" aria-label="Music Genres">
-              <button type="button" class="profile-chip" data-genre="Pop" aria-pressed="false">Pop</button>
-              <button type="button" class="profile-chip" data-genre="Rock" aria-pressed="false">Rock</button>
-              <button type="button" class="profile-chip" data-genre="Hip-Hop" aria-pressed="false">Hip-Hop</button>
-              <button type="button" class="profile-chip" data-genre="Electronic" aria-pressed="false">Electronic</button>
-              <button type="button" class="profile-chip" data-genre="House" aria-pressed="false">House</button>
-              <button type="button" class="profile-chip" data-genre="Techno" aria-pressed="false">Techno</button>
-              <button type="button" class="profile-chip" data-genre="Classical" aria-pressed="false">Classical</button>
-              <button type="button" class="profile-chip" data-genre="Metal" aria-pressed="false">Metal</button>
-              <button type="button" class="profile-chip" data-genre="Indie" aria-pressed="false">Indie</button>
-              <button type="button" class="profile-chip" data-genre="Jazz" aria-pressed="false">Jazz</button>
-              <button type="button" class="profile-chip" data-genre="Other" aria-pressed="false">Other</button>
-            </div>
-          </div>
-
-          <div class="profile-field-grid">
-            <div class="profile-field">
-              <label for="favorite_artists" class="profile-label">Favorite Artists</label>
-              <input
-                type="text"
-                id="favorite_artists"
-                name="favorite_artists"
-                class="profile-input"
-                placeholder="e.g. The Prodigy, Daft Punk, Foo Fighters"
-              />
-              <span class="profile-field-error" data-error-for="favorite_artists"></span>
-            </div>
-
-            <div class="profile-field">
-              <label for="preferred_music_energy" class="profile-label">Preferred Music Energy</label>
-              <select id="preferred_music_energy" name="preferred_music_energy" class="profile-select">
-                <option value="">Select energy level</option>
-                <option value="Calm">Calm</option>
-                <option value="Moderate">Moderate</option>
-                <option value="Energetic">Energetic</option>
-              </select>
-              <span class="profile-field-error" data-error-for="preferred_music_energy"></span>
-            </div>
-          </div>
-
-          <div class="profile-toggle-list">
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Automatic Music Selection</span>
-                <span class="profile-toggle-desc">Let BMainQuest pick tracks aligned with your session type and mood.</span>
-              </div>
-              <button type="button" role="switch" id="automatic_music_selection" name="automatic_music_selection" class="profile-switch" aria-checked="false"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Adapt Music to Running Pace</span>
-                <span class="profile-toggle-desc">Match tempo and beat intensity to your cadence and target pace.</span>
-              </div>
-              <button type="button" role="switch" id="adapt_music_to_running_pace" name="adapt_music_to_running_pace" class="profile-switch" aria-checked="false"></button>
-            </div>
-
-            <div class="profile-toggle-item">
-              <div class="profile-toggle-copy">
-                <span class="profile-toggle-name">Reduce Music Volume During Coach Instructions</span>
-                <span class="profile-toggle-desc">Automatically duck audio volume when voice cues play.</span>
-              </div>
-              <button type="button" role="switch" id="reduce_music_volume_during_coach_instructions" name="reduce_music_volume_during_coach_instructions" class="profile-switch" aria-checked="true"></button>
-            </div>
-          </div>
-        </div>
-      </section>
-    </form>
-
-    <!-- 10. RUNNING STATISTICS (Read-only Running Data + Charts + View Full Statistics) -->
-    <section class="profile-card profile-collapsible" data-section="running_statistics" aria-labelledby="sec_stats_title">
-      <button type="button" class="profile-accordion-trigger" aria-expanded="false" aria-controls="panel_running_statistics">
-        <span class="profile-accordion-left">
-          <svg class="profile-svg profile-sec-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <line x1="18" y1="20" x2="18" y2="10" />
-            <line x1="12" y1="20" x2="12" y2="4" />
-            <line x1="6" y1="20" x2="6" y2="14" />
-          </svg>
-          <span id="sec_stats_title" class="profile-accordion-title">Running Statistics</span>
-        </span>
-        <span class="profile-accordion-right">
-          <span class="profile-data-tag profile-tag-running">Running Data · Read-Only</span>
-          <svg class="profile-svg profile-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-            <polyline points="6 9 12 15 18 9" />
-          </svg>
-        </span>
-      </button>
-
-      <div id="panel_running_statistics" class="profile-accordion-panel" hidden>
-        <div class="profile-stats-grid">
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Total Distance</span>
-            <strong id="stat_total_distance" class="profile-stat-val">0.0 km</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Total Running Time</span>
-            <strong id="stat_total_running_time" class="profile-stat-val">00:00:00</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Completed Training Sessions</span>
-            <strong id="stat_completed_sessions" class="profile-stat-val">0</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Average Pace</span>
-            <strong id="stat_average_pace" class="profile-stat-val">No data yet</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Best Pace</span>
-            <strong id="stat_best_pace" class="profile-stat-val">No data yet</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Longest Run</span>
-            <strong id="stat_longest_run" class="profile-stat-val">0.0 km</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Training Consistency</span>
-            <strong id="stat_training_consistency" class="profile-stat-val">0%</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Training Plan Completion</span>
-            <strong id="stat_plan_completion" class="profile-stat-val">0%</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Weekly Distance</span>
-            <strong id="stat_weekly_distance" class="profile-stat-val">0.0 km</strong>
-          </div>
-          <div class="profile-stat-row-card">
-            <span class="profile-stat-key">Monthly Distance</span>
-            <strong id="stat_monthly_distance" class="profile-stat-val">0.0 km</strong>
-          </div>
-        </div>
-
-        <!-- Simple SVG Progress Charts -->
-        <div class="profile-charts-grid">
+</html>
