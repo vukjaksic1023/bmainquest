@@ -1,1256 +1,858 @@
-/* ============================================================
-   BMAINQUEST — PROFILE PAGE CONTROLLER (js/profil.js)
-   Prepared for future Supabase & AI Coach backend integration.
-   Do NOT hardcode API keys, user IDs, or credentials here.
-   ============================================================ */
+"use strict";
 
-(function () {
-  "use strict";
+const $ = (id) => document.getElementById(id);
 
-  const TRAINING_DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
-  const MUSIC_GENRES = [
-    "Pop",
-    "Rock",
-    "Hip-Hop",
-    "Electronic",
-    "House",
-    "Techno",
-    "Classical",
-    "Metal",
-    "Indie",
-    "Jazz",
-    "Other"
-  ];
+const statusEl = $("profile-status");
+const formEl = $("profile-form");
+const saveButton = $("save-profile");
+const logoutButton = $("logout");
 
-  // Health fields are intentionally excluded from session/local persistence
-  // unless explicitly persisted via an authenticated Supabase backend.
-  const HEALTH_FIELD_IDS = new Set([
-    "current_fitness_level",
-    "previous_injuries",
-    "physical_limitations",
-    "average_sleep_duration",
-    "resting_heart_rate",
-    "current_fatigue_level",
-    "medical_training_restrictions",
-    "health_data_consent"
-  ]);
+let currentUser = null;
+let existingGoalId = null;
+let publishedMarathons = [];
 
-  const TOGGLE_IDS = [
-    "voice_instructions",
-    "motivational_messages",
-    "pace_guidance",
-    "hydration_reminders",
-    "personalized_training_plans",
-    "adaptive_training_intensity",
-    "ai_personalization",
-    "automatic_music_selection",
-    "adapt_music_to_running_pace",
-    "reduce_music_volume_during_coach_instructions",
-    "privacy_ai_data_personalization",
-    "privacy_training_data_collection",
-    "privacy_location_data_permission",
-    "privacy_health_data_permission",
-    "privacy_music_preferences_collection"
-  ];
+// ============================================================
+// STATUS & BUSY HELPERS
+// ============================================================
 
-  const DEFAULT_PROFILE_STATE = {
-    // profiles table
-    first_name: "",
-    last_name: "",
-    email: "",
-    age: "",
-    gender: "",
-    height_cm: "",
-    weight_kg: "",
-    profile_picture_url: "Slike/Logo.png",
+function showStatus(message, type = "") {
+    statusEl.textContent = message;
+    statusEl.className = type ? `status ${type}` : "status";
+    statusEl.hidden = !message;
+}
 
-    // running_profiles table
-    experience_level: "",
-    running_experience_duration: "",
-    runs_per_week: "",
-    weekly_distance: "",
-    longest_run: "",
-    average_running_pace: "",
-    completed_marathons: "",
-    pr_5k_time: "",
-    pr_10k_time: "",
-    pr_half_marathon_time: "",
-    pr_marathon_time: "",
+function setBusy(busy) {
+    saveButton.disabled = busy;
+    logoutButton.disabled = busy;
+    formEl.setAttribute("aria-busy", String(busy));
+    saveButton.textContent = busy ? "Saving changes…" : "Save Changes →";
+}
 
-    // running_goals table
-    target_race: "",
-    race_date: "",
-    target_finish_time: "",
-    primary_goal: "",
-    available_training_days: [],
-    available_training_time_per_day: "",
-    preferred_training_intensity: "",
-    preferred_training_time: "",
+// ============================================================
+// FORMATTERS & PARSERS
+// ============================================================
 
-    // health_profiles table (optional, never stored in localStorage)
-    current_fitness_level: "",
-    previous_injuries: "",
-    physical_limitations: "",
-    average_sleep_duration: "",
-    resting_heart_rate: "",
-    current_fatigue_level: "5",
-    medical_training_restrictions: "",
-    health_data_consent: false,
+function parseNullableInt(rawValue) {
+    const trimmed = String(rawValue ?? "").trim();
+    if (trimmed === "") return null;
+    const num = Number(trimmed);
+    if (!Number.isInteger(num)) return NaN;
+    return num;
+}
 
-    // coach_preferences table
-    coach_personality: "Friendly",
-    feedback_frequency: "Medium",
-    voice_instructions: true,
-    motivational_messages: true,
-    pace_guidance: true,
-    hydration_reminders: true,
-    personalized_training_plans: true,
-    adaptive_training_intensity: true,
-    ai_personalization: true,
+function parseNullableKmToMeters(rawValue) {
+    const trimmed = String(rawValue ?? "").trim();
+    if (trimmed === "") return null;
+    const km = Number(trimmed);
+    if (!Number.isFinite(km) || km < 0) return NaN;
+    return Math.round(km * 1000);
+}
 
-    // music_preferences table
-    music_genres: [],
-    favorite_artists: "",
-    preferred_music_energy: "",
-    automatic_music_selection: false,
-    adapt_music_to_running_pace: false,
-    reduce_music_volume_during_coach_instructions: true,
+function metersToKmInput(meters) {
+    if (!Number.isFinite(meters) || meters === null) return "";
+    const km = meters / 1000;
+    return Number.isInteger(km) ? String(km) : String(Number(km.toFixed(3)));
+}
 
-    // privacy & security toggles
-    privacy_ai_data_personalization: true,
-    privacy_training_data_collection: true,
-    privacy_location_data_permission: false,
-    privacy_health_data_permission: false,
-    privacy_music_preferences_collection: true
-  };
+function parseNullableDateIso(rawValue) {
+    const trimmed = String(rawValue ?? "").trim();
+    if (trimmed === "") return null;
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(trimmed)) return NaN;
 
-  const DEFAULT_STATISTICS_STATE = {
-    hasData: false,
-    totalDistanceKm: 0,
-    completedRuns: 0,
-    averagePaceSecPerKm: null,
-    bestPaceSecPerKm: null,
-    totalRunningTimeSec: 0,
-    longestRunKm: 0,
-    trainingConsistencyPct: 0,
-    trainingPlanCompletionPct: 0,
-    weeklyDistanceKm: 0,
-    monthlyDistanceKm: 0,
-    weeklySeriesKm: [0, 0, 0, 0, 0, 0],
-    paceSeriesSecPerKm: []
-  };
+    const [y, m, d] = trimmed.split("-").map(Number);
+    if (y < 1900 || y > 2100 || m < 1 || m > 12 || d < 1 || d > 31) return NaN;
 
-  const DEFAULT_AI_PROFILE_STATE = {
-    hasInsights: false,
-    learningProgressPct: 0,
-    scores: {
-      endurance: null,
-      speed: null,
-      consistency: null,
-      recovery: null,
-      readiness: null,
-      goalProgress: null
-    },
-    insights: "",
-    strengths: "",
-    areasForImprovement: "",
-    recommendedFocus: "",
-    preferredConditions: "",
-    estimatedSustainablePace: "",
-    lastAnalysisAt: "",
-    analyzedSessionsCount: 0,
-    conclusions: []
-  };
+    const check = new Date(Date.UTC(y, m - 1, d));
+    if (
+        check.getUTCFullYear() !== y ||
+        check.getUTCMonth() !== m - 1 ||
+        check.getUTCDate() !== d
+    ) {
+        return NaN;
+    }
 
-  let currentProfile = structuredClone(DEFAULT_PROFILE_STATE);
-  let snapshotBeforeEdit = structuredClone(DEFAULT_PROFILE_STATE);
-  let isEditing = false;
-  let hasUnsavedChanges = false;
-  let pendingConfirmAction = null;
-  let pendingAvatarPreviewUrl = null;
-  let pendingAvatarFile = null;
+    return trimmed;
+}
 
-  const dom = {};
-
-  function cacheDom() {
-    dom.form = document.getElementById("profile_form");
-    dom.editBtn = document.getElementById("edit_profile_btn");
-    dom.saveBtn = document.getElementById("save_profile_btn");
-    dom.cancelBtn = document.getElementById("cancel_profile_btn");
-    dom.unsavedBadge = document.getElementById("unsaved_badge");
-    dom.sessionStatus = document.getElementById("profile_session_status");
-
-    dom.avatarPreview = document.getElementById("profile_avatar_preview");
-    dom.avatarFrame = document.getElementById("profile_avatar_frame");
-    dom.avatarInput = document.getElementById("profile_picture_input");
-
-    dom.headerName = document.getElementById("profile_header_title");
-    dom.headerExp = document.getElementById("header_experience_level");
-    dom.headerRace = document.getElementById("header_target_race");
-
-    dom.completionPct = document.getElementById("profile_completion_percent");
-    dom.completionFill = document.getElementById("profile_completion_fill");
-    dom.completionBarWrap = document.getElementById("profile_completion_bar_wrap");
-
-    dom.quickDistance = document.getElementById("quick_total_distance");
-    dom.quickRuns = document.getElementById("quick_completed_runs");
-    dom.quickPace = document.getElementById("quick_avg_pace");
-    dom.quickTime = document.getElementById("quick_total_time");
-
-    dom.aiLearningPct = document.getElementById("ai_learning_percent");
-    dom.aiLearningFill = document.getElementById("ai_learning_fill");
-    dom.aiLearningBarWrap = document.getElementById("ai_learning_bar_wrap");
-    dom.aiEmptyState = document.getElementById("ai_empty_state");
-    dom.aiPopulatedContent = document.getElementById("ai_populated_content");
-    dom.aiConclusionsList = document.getElementById("ai_conclusions_list");
-    dom.viewAiAnalysisBtn = document.getElementById("view_ai_analysis_btn");
-
-    dom.sleepInput = document.getElementById("average_sleep_duration");
-    dom.sleepReadout = document.getElementById("sleep_duration_readout");
-    dom.fatigueInput = document.getElementById("current_fatigue_level");
-    dom.fatigueReadout = document.getElementById("fatigue_level_readout");
-
-    dom.trainingDaysGroup = document.getElementById("training_days_group");
-    dom.musicGenresGroup = document.getElementById("music_genres_group");
-
-    dom.viewFullStatsBtn = document.getElementById("view_full_statistics_btn");
-    dom.changePasswordBtn = document.getElementById("change_password_btn");
-    dom.exportDataBtn = document.getElementById("export_data_btn");
-    dom.clearAiMemoryBtn = document.getElementById("clear_ai_memory_btn");
-    dom.deleteAccountBtn = document.getElementById("delete_account_btn");
-    dom.logoutBtn = document.getElementById("logout_btn");
-
-    dom.confirmModal = document.getElementById("profile_confirm_modal");
-    dom.confirmModalTitle = document.getElementById("confirm_modal_title");
-    dom.confirmModalMessage = document.getElementById("confirm_modal_message");
-    dom.confirmModalClose = document.getElementById("confirm_modal_close");
-    dom.confirmModalCancel = document.getElementById("confirm_modal_cancel");
-    dom.confirmModalAccept = document.getElementById("confirm_modal_accept");
-
-    dom.aiModal = document.getElementById("ai_analysis_modal");
-    dom.aiModalBody = document.getElementById("ai_modal_body");
-    dom.aiModalClose = document.getElementById("ai_modal_close");
-    dom.aiModalDone = document.getElementById("ai_modal_done");
-  }
-
-  /**
-   * Parses MM:SS or HH:MM:SS into total seconds, or returns null if empty.
-   * Returns NaN if non-empty string does not match valid time format.
-   */
-  function parseTimeToSeconds(rawValue) {
-    const trimmed = String(rawValue || "").trim();
-    if (!trimmed) return null;
+/**
+ * Parses optional time string:
+ * - Empty, "-", "none", "n/a", "0", "00:00", "00:00:00" -> null (not set / not run)
+ * - "mm:ss" (e.g. "5:15", "24:30") -> total seconds
+ * - "hh:mm:ss" (e.g. "1:45:00", "03:50:12") -> total seconds
+ * - Invalid format -> NaN
+ */
+function parseOptionalTimeToSeconds(rawValue) {
+    const trimmed = String(rawValue ?? "").trim().toLowerCase();
+    if (
+        trimmed === "" ||
+        trimmed === "-" ||
+        trimmed === "none" ||
+        trimmed === "n/a" ||
+        trimmed === "0" ||
+        trimmed === "00:00" ||
+        trimmed === "0:00" ||
+        trimmed === "00:00:00" ||
+        trimmed === "0:00:00"
+    ) {
+        return null;
+    }
 
     const parts = trimmed.split(":").map((p) => p.trim());
-    if (parts.length !== 2 && parts.length !== 3) return Number.NaN;
-    if (!parts.every((p) => /^\d{1,2}$/.test(p))) return Number.NaN;
+    if (parts.length !== 2 && parts.length !== 3) return NaN;
+    if (parts.some((p) => !/^\d{1,3}$/.test(p))) return NaN;
 
-    const nums = parts.map((p) => Number.parseInt(p, 10));
+    const nums = parts.map(Number);
+
     if (parts.length === 2) {
-      const [minutes, seconds] = nums;
-      if (seconds >= 60) return Number.NaN;
-      return minutes * 60 + seconds;
+        const [mins, secs] = nums;
+        if (secs >= 60) return NaN;
+        const total = mins * 60 + secs;
+        return total > 0 ? total : null;
     }
 
-    const [hours, minutes, seconds] = nums;
-    if (minutes >= 60 || seconds >= 60) return Number.NaN;
-    return hours * 3600 + minutes * 60 + seconds;
-  }
+    const [hours, mins, secs] = nums;
+    if (mins >= 60 || secs >= 60) return NaN;
+    const total = hours * 3600 + mins * 60 + secs;
+    return total > 0 ? total : null;
+}
 
-  function formatSecondsToClock(totalSec) {
-    if (typeof totalSec !== "number" || !Number.isFinite(totalSec) || totalSec < 0) {
-      return "00:00:00";
+function formatPaceFromSec(sec) {
+    if (!Number.isFinite(sec) || sec <= 0) return "";
+    const total = Math.round(sec);
+    const mins = Math.floor(total / 60);
+    const secs = String(total % 60).padStart(2, "0");
+    return `${mins}:${secs}`;
+}
+
+function formatDurationFromSec(sec) {
+    if (!Number.isFinite(sec) || sec <= 0) return "";
+    const total = Math.round(sec);
+    const hours = Math.floor(total / 3600);
+    const mins = Math.floor((total % 3600) / 60);
+    const secs = String(total % 60).padStart(2, "0");
+
+    if (hours > 0) {
+        return `${String(hours).padStart(2, "0")}:${String(mins).padStart(2, "0")}:${secs}`;
     }
-    const sec = Math.floor(totalSec);
-    const h = Math.floor(sec / 3600);
-    const m = Math.floor((sec % 3600) / 60);
-    const s = sec % 60;
-    return [h, m, s].map((v) => String(v).padStart(2, "0")).join(":");
-  }
+    return `${String(mins).padStart(2, "0")}:${secs}`;
+}
 
-  function formatPaceFromSeconds(secPerKm) {
-    if (typeof secPerKm !== "number" || !Number.isFinite(secPerKm) || secPerKm <= 0) {
-      return "--:-- /km";
+function formatPaceDisplay(secondsPerKm) {
+    if (!Number.isFinite(secondsPerKm) || secondsPerKm <= 0) return "--:-- /km";
+    const total = Math.round(secondsPerKm);
+    const mins = Math.floor(total / 60);
+    const secs = String(total % 60).padStart(2, "0");
+    return `${mins}:${secs} /km`;
+}
+
+function formatDistanceDisplay(meters) {
+    if (!Number.isFinite(meters) || meters <= 0) return "0.0 km";
+    const km = meters / 1000;
+    return `${km >= 100 ? km.toFixed(1) : km.toFixed(2).replace(/\.00$/, ".0")} km`;
+}
+
+function parseListInput(rawValue) {
+    const raw = String(rawValue ?? "");
+    if (!raw.trim()) return [];
+    const items = raw
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    return [...new Set(items)];
+}
+
+function getSelectedTrainingDays() {
+    const checked = [...formEl.querySelectorAll('input[name="training_days"]:checked')];
+    return checked
+        .map((el) => Number(el.value))
+        .filter((n) => Number.isInteger(n) && n >= 1 && n <= 7)
+        .sort((a, b) => a - b);
+}
+
+function setSelectedTrainingDays(days) {
+    const daySet = new Set(Array.isArray(days) ? days.map(Number) : []);
+    const inputs = formEl.querySelectorAll('input[name="training_days"]');
+    inputs.forEach((input) => {
+        input.checked = daySet.has(Number(input.value));
+    });
+}
+
+// ============================================================
+// POPULATE MARATHON PRESETS (SAFE DOM APIs)
+// ============================================================
+
+function populateMarathonPresets(marathons) {
+    const select = $("marathon-preset");
+    select.replaceChildren();
+
+    const defaultOpt = document.createElement("option");
+    defaultOpt.value = "";
+    defaultOpt.textContent = "Custom / manual goal";
+    select.append(defaultOpt);
+
+    for (const m of marathons) {
+        const opt = document.createElement("option");
+        opt.value = m.id;
+        const kmText = m.distance_m ? ` (${(m.distance_m / 1000).toFixed(1)} km)` : "";
+        const dateText = m.event_date ? ` — ${m.event_date}` : "";
+        opt.textContent = `${m.name}${kmText}${dateText}`;
+        select.append(opt);
     }
-    const rounded = Math.round(secPerKm);
-    const mins = Math.floor(rounded / 60);
-    const secs = rounded % 60;
-    return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")} /km`;
-  }
+}
 
-  function formatDurationHoursMinutes(totalSec) {
-    if (typeof totalSec !== "number" || !Number.isFinite(totalSec) || totalSec <= 0) {
-      return "0h 00m";
+$("marathon-preset").addEventListener("change", (e) => {
+    const selectedId = e.target.value;
+    if (!selectedId) return;
+    const marathon = publishedMarathons.find((m) => m.id === selectedId);
+    if (!marathon) return;
+
+    if (!$("primary-goal").value.trim()) {
+        $("primary-goal").value = marathon.name;
     }
-    const totalMinutes = Math.round(totalSec / 60);
-    const hours = Math.floor(totalMinutes / 60);
-    const minutes = totalMinutes % 60;
-    return `${hours}h ${String(minutes).padStart(2, "0")}m`;
-  }
-
-  function setStatusMessage(message, type) {
-    if (!dom.sessionStatus) return;
-    if (!message) {
-      dom.sessionStatus.hidden = true;
-      dom.sessionStatus.textContent = "";
-      dom.sessionStatus.className = "status";
-      return;
+    if (marathon.distance_m) {
+        $("target-distance-km").value = metersToKmInput(marathon.distance_m);
     }
-    dom.sessionStatus.hidden = false;
-    dom.sessionStatus.textContent = message;
-    dom.sessionStatus.className = type ? `status ${type}` : "status";
-  }
-
-  function markUnsaved(dirty) {
-    hasUnsavedChanges = Boolean(dirty);
-    if (dom.unsavedBadge) {
-      dom.unsavedBadge.hidden = !hasUnsavedChanges;
+    if (marathon.event_date) {
+        $("target-date").value = marathon.event_date;
     }
-  }
+});
 
-  function setEditableMode(editing) {
-    isEditing = Boolean(editing);
+// ============================================================
+// POPULATE FORM & STATS
+// ============================================================
 
-    if (dom.editBtn) dom.editBtn.hidden = isEditing;
-    if (dom.saveBtn) dom.saveBtn.hidden = !isEditing;
-    if (dom.cancelBtn) dom.cancelBtn.hidden = !isEditing;
-    if (dom.avatarFrame) dom.avatarFrame.classList.toggle("is-editing", isEditing);
+function updateOnboardingBadge(completed) {
+    const badge = $("onboarding-badge");
+    badge.textContent = completed ? "Profile Completed" : "Setup Pending";
+    badge.classList.toggle("is-ready", Boolean(completed));
+}
 
-    if (!dom.form) return;
-    const controls = dom.form.querySelectorAll("input, select, textarea, button.profile-chip, button.profile-switch");
-    controls.forEach((el) => {
-      // Email is controlled by Supabase Authentication flow
-      if (el.id === "email") {
-        el.readOnly = true;
+function populateStats(sessions) {
+    const list = Array.isArray(sessions) ? sessions : [];
+    if (list.length === 0) {
+        $("prof-stat-distance").textContent = "0.0 km";
+        $("prof-stat-runs").textContent = "0";
+        $("prof-stat-pace").textContent = "--:-- /km";
         return;
-      }
-      if (el.type === "file") {
-        el.disabled = !isEditing;
-        return;
-      }
-      if (el.classList.contains("profile-chip") || el.classList.contains("profile-switch")) {
-        el.disabled = !isEditing;
-        return;
-      }
-      if (el.type === "range") {
-        el.disabled = !isEditing;
-        return;
-      }
-      el.disabled = !isEditing;
-    });
-  }
-
-  function clearAllFieldErrors() {
-    if (!dom.form) return;
-    dom.form.querySelectorAll(".profile-field-error").forEach((el) => {
-      el.textContent = "";
-    });
-    dom.form.querySelectorAll(".is-invalid").forEach((el) => {
-      el.classList.remove("is-invalid");
-    });
-  }
-
-  function setFieldError(fieldId, message) {
-    const input = document.getElementById(fieldId);
-    const errorEl = dom.form ? dom.form.querySelector(`[data-error-for="${fieldId}"]`) : null;
-    if (input) input.classList.add("is-invalid");
-    if (errorEl) errorEl.textContent = message;
-  }
-
-  /**
-   * Loads profile data from session / future Supabase tables:
-   * profiles, running_profiles, running_goals, health_profiles, coach_preferences, music_preferences.
-   */
-  async function loadProfile() {
-    // TODO [Supabase Integration]:
-    // 1. Check active session via js/auth.js / Supabase client (do not hardcode keys or user_id).
-    // 2. Fetch rows by user_id from: profiles, running_profiles, running_goals,
-    //    health_profiles (only if consented), coach_preferences, music_preferences.
-    // 3. Map returned database records into profile state and call populateProfileForm(data).
-    currentProfile = structuredClone(DEFAULT_PROFILE_STATE);
-    populateProfileForm(currentProfile);
-    setEditableMode(false);
-    markUnsaved(false);
-    updateProfileCompletion(currentProfile);
-  }
-
-  /**
-   * Populates DOM form controls, selectable chips, toggles, and header summary from data object.
-   */
-  function populateProfileForm(data) {
-    const merged = { ...DEFAULT_PROFILE_STATE, ...(data || {}) };
-
-    const textOrNumberIds = [
-      "first_name",
-      "last_name",
-      "email",
-      "age",
-      "gender",
-      "height_cm",
-      "weight_kg",
-      "experience_level",
-      "running_experience_duration",
-      "runs_per_week",
-      "weekly_distance",
-      "longest_run",
-      "average_running_pace",
-      "completed_marathons",
-      "pr_5k_time",
-      "pr_10k_time",
-      "pr_half_marathon_time",
-      "pr_marathon_time",
-      "target_race",
-      "race_date",
-      "target_finish_time",
-      "primary_goal",
-      "available_training_time_per_day",
-      "preferred_training_intensity",
-      "preferred_training_time",
-      "current_fitness_level",
-      "previous_injuries",
-      "physical_limitations",
-      "resting_heart_rate",
-      "medical_training_restrictions",
-      "coach_personality",
-      "feedback_frequency",
-      "favorite_artists",
-      "preferred_music_energy"
-    ];
-
-    textOrNumberIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      el.value = merged[id] !== undefined && merged[id] !== null ? String(merged[id]) : "";
-    });
-
-    // Sleep slider (optional, shows "Not set" until interacted or populated)
-    if (dom.sleepInput && dom.sleepReadout) {
-      if (merged.average_sleep_duration !== "" && merged.average_sleep_duration !== null && merged.average_sleep_duration !== undefined) {
-        dom.sleepInput.value = String(merged.average_sleep_duration);
-        dom.sleepInput.dataset.unset = "false";
-        dom.sleepReadout.textContent = `${Number(merged.average_sleep_duration).toFixed(1)}h`;
-      } else {
-        dom.sleepInput.value = "7.5";
-        dom.sleepInput.dataset.unset = "true";
-        dom.sleepReadout.textContent = "Not set";
-      }
     }
 
-    // Fatigue slider (1..10)
-    if (dom.fatigueInput && dom.fatigueReadout) {
-      const fatigueVal = merged.current_fatigue_level !== "" ? String(merged.current_fatigue_level) : "5";
-      dom.fatigueInput.value = fatigueVal;
-      dom.fatigueReadout.textContent = `${fatigueVal} / 10`;
+    let totalDistM = 0;
+    let totalDurSec = 0;
+    for (const s of list) {
+        totalDistM += Number(s.distance_m) || 0;
+        totalDurSec += Number(s.duration_sec) || 0;
     }
 
-    // Consent checkbox
-    const consentCheckbox = document.getElementById("health_data_consent");
-    if (consentCheckbox) {
-      consentCheckbox.checked = Boolean(merged.health_data_consent);
+    const avgPace = totalDistM > 0 ? totalDurSec / (totalDistM / 1000) : null;
+    $("prof-stat-distance").textContent = formatDistanceDisplay(totalDistM);
+    $("prof-stat-runs").textContent = String(list.length);
+    $("prof-stat-pace").textContent = formatPaceDisplay(avgPace);
+}
+
+function populateForm({
+    user,
+    profile,
+    runningProfile,
+    goal,
+    coachPref,
+    musicPref,
+    privacyPref,
+    sessions
+}) {
+    $("account-email-input").value = user.email || "";
+
+    const fullNameValue =
+        profile?.full_name ||
+        user.user_metadata?.full_name ||
+        "";
+    $("full-name").value = fullNameValue;
+
+    const isOnboarded = Boolean(profile?.onboarding_completed);
+    $("onboarding-completed").checked = isOnboarded;
+    updateOnboardingBadge(isOnboarded);
+
+    // Running profile
+    $("experience-level").value = runningProfile?.experience_level || "";
+    $("experience-months").value = runningProfile?.experience_months ?? "";
+    $("runs-per-week").value = runningProfile?.runs_per_week ?? "";
+    $("weekly-distance-km").value = metersToKmInput(runningProfile?.weekly_distance_m);
+    $("longest-run-km").value = metersToKmInput(runningProfile?.longest_run_m);
+    $("average-pace").value = formatPaceFromSec(runningProfile?.average_pace_sec);
+    $("completed-marathons").value = runningProfile?.completed_marathons ?? "";
+
+    $("pr-5k").value = formatDurationFromSec(runningProfile?.pr_5k_sec);
+    $("pr-10k").value = formatDurationFromSec(runningProfile?.pr_10k_sec);
+    $("pr-half").value = formatDurationFromSec(runningProfile?.pr_half_marathon_sec);
+    $("pr-marathon").value = formatDurationFromSec(runningProfile?.pr_marathon_sec);
+
+    // Active goal
+    existingGoalId = goal?.id || null;
+    $("primary-goal").value = goal?.primary_goal || "";
+    $("target-distance-km").value = goal?.target_distance_m ? metersToKmInput(goal.target_distance_m) : "";
+    $("target-date").value = goal?.target_date || "";
+    $("target-time").value = formatDurationFromSec(goal?.target_time_sec);
+    $("training-minutes").value = goal?.training_minutes ?? "";
+    $("preferred-intensity").value = goal?.preferred_intensity || "";
+    setSelectedTrainingDays(goal?.training_days);
+
+    // Coach preferences
+    $("coach-personality").value = coachPref?.coach_personality || "friendly";
+    $("feedback-frequency").value = coachPref?.feedback_frequency || "medium";
+    $("voice-instructions").checked = coachPref?.voice_instructions ?? true;
+    $("motivational-messages").checked = coachPref?.motivational_messages ?? true;
+    $("pace-guidance").checked = coachPref?.pace_guidance ?? true;
+    $("hydration-reminders").checked = coachPref?.hydration_reminders ?? true;
+    $("personalized-training-plans").checked = coachPref?.personalized_training_plans ?? true;
+    $("adaptive-training").checked = coachPref?.adaptive_training ?? false;
+
+    // Music preferences (optional)
+    $("music-genres").value = Array.isArray(musicPref?.genres) ? musicPref.genres.join(", ") : "";
+    $("music-artists").value = Array.isArray(musicPref?.favorite_artists) ? musicPref.favorite_artists.join(", ") : "";
+    $("preferred-energy").value = musicPref?.preferred_energy || "";
+    $("automatic-selection").checked = Boolean(musicPref?.automatic_selection);
+    $("adapt-to-pace").checked = Boolean(musicPref?.adapt_to_pace);
+    $("reduce-volume-during-voice").checked = musicPref?.reduce_volume_during_voice ?? true;
+
+    // Privacy preferences
+    $("training-data-collection").checked = Boolean(privacyPref?.training_data_collection);
+    $("location-tracking").checked = Boolean(privacyPref?.location_tracking);
+    $("gps-history-collection").checked = Boolean(privacyPref?.gps_history_collection);
+    $("ai-personalization").checked = Boolean(privacyPref?.ai_personalization);
+    $("music-personalization").checked = Boolean(privacyPref?.music_personalization);
+
+    populateStats(sessions);
+}
+
+// ============================================================
+// VALIDATION
+// ============================================================
+
+function collectAndValidate() {
+    const errors = [];
+
+    const fullName = $("full-name").value.trim();
+    if (!fullName || fullName.length > 100) {
+        errors.push("Full name is required (1 to 100 characters).");
     }
 
-    // Avatar
-    if (dom.avatarPreview) {
-      dom.avatarPreview.src = merged.profile_picture_url || "Slike/Logo.png";
+    const experienceLevel = $("experience-level").value || null;
+    const experienceMonths = parseNullableInt($("experience-months").value);
+    if (Number.isNaN(experienceMonths) || (experienceMonths !== null && experienceMonths < 0)) {
+        errors.push("Running experience (months) must be 0 or greater.");
     }
 
-    // Selectable training days
-    const selectedDays = Array.isArray(merged.available_training_days) ? merged.available_training_days : [];
-    if (dom.trainingDaysGroup) {
-      dom.trainingDaysGroup.querySelectorAll(".profile-chip").forEach((chip) => {
-        const active = selectedDays.includes(chip.dataset.day);
-        chip.setAttribute("aria-pressed", String(active));
-        chip.classList.toggle("is-selected", active);
-      });
+    const runsPerWeek = parseNullableInt($("runs-per-week").value);
+    if (Number.isNaN(runsPerWeek) || (runsPerWeek !== null && (runsPerWeek < 0 || runsPerWeek > 21))) {
+        errors.push("Runs per week must be between 0 and 21.");
     }
 
-    // Selectable music genres
-    const selectedGenres = Array.isArray(merged.music_genres) ? merged.music_genres : [];
-    if (dom.musicGenresGroup) {
-      dom.musicGenresGroup.querySelectorAll(".profile-chip").forEach((chip) => {
-        const active = selectedGenres.includes(chip.dataset.genre);
-        chip.setAttribute("aria-pressed", String(active));
-        chip.classList.toggle("is-selected", active);
-      });
+    const weeklyDistanceM = parseNullableKmToMeters($("weekly-distance-km").value);
+    if (Number.isNaN(weeklyDistanceM)) {
+        errors.push("Weekly distance must be a valid non-negative number in km.");
     }
 
-    // Switch controls
-    TOGGLE_IDS.forEach((id) => {
-      const sw = document.getElementById(id);
-      if (!sw) return;
-      sw.setAttribute("aria-checked", String(Boolean(merged[id])));
-    });
+    const longestRunM = parseNullableKmToMeters($("longest-run-km").value);
+    if (Number.isNaN(longestRunM)) {
+        errors.push("Longest run must be a valid non-negative number in km.");
+    }
 
-    updateHeaderSummary(merged);
-    updateProfileCompletion(merged);
-  }
+    const averagePaceSec = parseOptionalTimeToSeconds($("average-pace").value);
+    if (Number.isNaN(averagePaceSec)) {
+        errors.push("Average pace must be in mm:ss format (e.g. 5:15 or 05:15), or left blank.");
+    }
 
-  /**
-   * Collects current form values and serializes time fields both for UI and seconds representation.
-   */
-  function getProfileData() {
-    const readVal = (id) => {
-      const el = document.getElementById(id);
-      return el ? String(el.value || "").trim() : "";
+    const completedMarathons = parseNullableInt($("completed-marathons").value);
+    if (Number.isNaN(completedMarathons) || (completedMarathons !== null && completedMarathons < 0)) {
+        errors.push("Completed marathons must be 0 or greater.");
+    }
+
+    const pr5kSec = parseOptionalTimeToSeconds($("pr-5k").value);
+    const pr10kSec = parseOptionalTimeToSeconds($("pr-10k").value);
+    const prHalfSec = parseOptionalTimeToSeconds($("pr-half").value);
+    const prMarathonSec = parseOptionalTimeToSeconds($("pr-marathon").value);
+
+    if (
+        Number.isNaN(pr5kSec) ||
+        Number.isNaN(pr10kSec) ||
+        Number.isNaN(prHalfSec) ||
+        Number.isNaN(prMarathonSec)
+    ) {
+        errors.push("Personal records must be valid times (mm:ss or hh:mm:ss) or left blank / 0 if not run yet.");
+    }
+
+    // Goal validation
+    const primaryGoal = $("primary-goal").value.trim();
+    const targetDistanceM = parseNullableKmToMeters($("target-distance-km").value);
+    const targetDate = parseNullableDateIso($("target-date").value);
+    const targetTimeSec = parseOptionalTimeToSeconds($("target-time").value);
+    const trainingMinutes = parseNullableInt($("training-minutes").value);
+    const preferredIntensity = $("preferred-intensity").value || null;
+    const trainingDays = getSelectedTrainingDays();
+
+    if (Number.isNaN(targetDate)) {
+        errors.push("Target race date is invalid. Please pick a valid calendar date.");
+    }
+
+    if (Number.isNaN(targetDistanceM) || (targetDistanceM !== null && targetDistanceM <= 0)) {
+        errors.push("Target distance must be greater than 0 km.");
+    }
+
+    if (Number.isNaN(targetTimeSec)) {
+        errors.push("Target finish time must be in mm:ss or hh:mm:ss format, or left blank.");
+    }
+
+    if (Number.isNaN(trainingMinutes) || (trainingMinutes !== null && (trainingMinutes < 1 || trainingMinutes > 1440))) {
+        errors.push("Session length must be between 1 and 1440 minutes.");
+    }
+
+    const hasGoalData = Boolean(
+        primaryGoal ||
+        targetDistanceM !== null ||
+        (!Number.isNaN(targetDate) && targetDate !== null) ||
+        targetTimeSec !== null ||
+        trainingMinutes !== null ||
+        preferredIntensity ||
+        trainingDays.length > 0
+    );
+
+    if (hasGoalData) {
+        if (!primaryGoal || primaryGoal.length > 500) {
+            errors.push("Please enter a primary goal (1 to 500 characters) when setting a goal.");
+        }
+        if (targetDistanceM === null || targetDistanceM <= 0) {
+            errors.push("Please enter a target distance in km when setting a goal.");
+        }
+    }
+
+    // Music validation (optional)
+    const genres = parseListInput($("music-genres").value);
+    const favoriteArtists = parseListInput($("music-artists").value);
+    const preferredEnergy = $("preferred-energy").value || null;
+
+    if (genres.length > 20) {
+        errors.push("You can enter up to 20 music genres.");
+    }
+    if (favoriteArtists.length > 30) {
+        errors.push("You can enter up to 30 favorite artists.");
+    }
+
+    if (errors.length > 0) {
+        return { error: errors.join(" ") };
+    }
+
+    const runningProfileFields = {
+        experience_level: experienceLevel,
+        experience_months: experienceMonths,
+        runs_per_week: runsPerWeek,
+        weekly_distance_m: weeklyDistanceM,
+        longest_run_m: longestRunM,
+        average_pace_sec: averagePaceSec,
+        completed_marathons: completedMarathons,
+        pr_5k_sec: pr5kSec,
+        pr_10k_sec: pr10kSec,
+        pr_half_marathon_sec: prHalfSec,
+        pr_marathon_sec: prMarathonSec
     };
 
-    const readSwitch = (id) => {
-      const el = document.getElementById(id);
-      return el ? el.getAttribute("aria-checked") === "true" : false;
+    const coachPrefFields = {
+        coach_personality: $("coach-personality").value,
+        feedback_frequency: $("feedback-frequency").value,
+        voice_instructions: $("voice-instructions").checked,
+        motivational_messages: $("motivational-messages").checked,
+        pace_guidance: $("pace-guidance").checked,
+        hydration_reminders: $("hydration-reminders").checked,
+        personalized_training_plans: $("personalized-training-plans").checked,
+        adaptive_training: $("adaptive-training").checked
     };
 
-    const selectedDays = [];
-    if (dom.trainingDaysGroup) {
-      dom.trainingDaysGroup.querySelectorAll('.profile-chip[aria-pressed="true"]').forEach((chip) => {
-        if (chip.dataset.day) selectedDays.push(chip.dataset.day);
-      });
-    }
-
-    const selectedGenres = [];
-    if (dom.musicGenresGroup) {
-      dom.musicGenresGroup.querySelectorAll('.profile-chip[aria-pressed="true"]').forEach((chip) => {
-        if (chip.dataset.genre) selectedGenres.push(chip.dataset.genre);
-      });
-    }
-
-    const sleepValue =
-      dom.sleepInput && dom.sleepInput.dataset.unset !== "true" ? String(dom.sleepInput.value) : "";
-
-    const fatigueValue = dom.fatigueInput ? String(dom.fatigueInput.value) : "5";
-    const consentChecked = Boolean(document.getElementById("health_data_consent")?.checked);
-
-    const formData = {
-      first_name: readVal("first_name"),
-      last_name: readVal("last_name"),
-      email: readVal("email"),
-      age: readVal("age"),
-      gender: readVal("gender"),
-      height_cm: readVal("height_cm"),
-      weight_kg: readVal("weight_kg"),
-      profile_picture_url: pendingAvatarPreviewUrl || currentProfile.profile_picture_url || "Slike/Logo.png",
-
-      experience_level: readVal("experience_level"),
-      running_experience_duration: readVal("running_experience_duration"),
-      runs_per_week: readVal("runs_per_week"),
-      weekly_distance: readVal("weekly_distance"),
-      longest_run: readVal("longest_run"),
-      average_running_pace: readVal("average_running_pace"),
-      completed_marathons: readVal("completed_marathons"),
-      pr_5k_time: readVal("pr_5k_time"),
-      pr_10k_time: readVal("pr_10k_time"),
-      pr_half_marathon_time: readVal("pr_half_marathon_time"),
-      pr_marathon_time: readVal("pr_marathon_time"),
-
-      target_race: readVal("target_race"),
-      race_date: readVal("race_date"),
-      target_finish_time: readVal("target_finish_time"),
-      primary_goal: readVal("primary_goal"),
-      available_training_days: selectedDays,
-      available_training_time_per_day: readVal("available_training_time_per_day"),
-      preferred_training_intensity: readVal("preferred_training_intensity"),
-      preferred_training_time: readVal("preferred_training_time"),
-
-      current_fitness_level: readVal("current_fitness_level"),
-      previous_injuries: readVal("previous_injuries"),
-      physical_limitations: readVal("physical_limitations"),
-      average_sleep_duration: sleepValue,
-      resting_heart_rate: readVal("resting_heart_rate"),
-      current_fatigue_level: fatigueValue,
-      medical_training_restrictions: readVal("medical_training_restrictions"),
-      health_data_consent: consentChecked,
-
-      coach_personality: readVal("coach_personality") || "Friendly",
-      feedback_frequency: readVal("feedback_frequency") || "Medium",
-      voice_instructions: readSwitch("voice_instructions"),
-      motivational_messages: readSwitch("motivational_messages"),
-      pace_guidance: readSwitch("pace_guidance"),
-      hydration_reminders: readSwitch("hydration_reminders"),
-      personalized_training_plans: readSwitch("personalized_training_plans"),
-      adaptive_training_intensity: readSwitch("adaptive_training_intensity"),
-      ai_personalization: readSwitch("ai_personalization"),
-
-      music_genres: selectedGenres,
-      favorite_artists: readVal("favorite_artists"),
-      preferred_music_energy: readVal("preferred_music_energy"),
-      automatic_music_selection: readSwitch("automatic_music_selection"),
-      adapt_music_to_running_pace: readSwitch("adapt_music_to_running_pace"),
-      reduce_music_volume_during_coach_instructions: readSwitch("reduce_music_volume_during_coach_instructions"),
-
-      privacy_ai_data_personalization: readSwitch("privacy_ai_data_personalization"),
-      privacy_training_data_collection: readSwitch("privacy_training_data_collection"),
-      privacy_location_data_permission: readSwitch("privacy_location_data_permission"),
-      privacy_health_data_permission: readSwitch("privacy_health_data_permission"),
-      privacy_music_preferences_collection: readSwitch("privacy_music_preferences_collection"),
-
-      // Normalized seconds payload for Supabase columns (*_seconds)
-      durations_in_seconds: {
-        average_running_pace_sec_per_km: parseTimeToSeconds(readVal("average_running_pace")),
-        pr_5k_seconds: parseTimeToSeconds(readVal("pr_5k_time")),
-        pr_10k_seconds: parseTimeToSeconds(readVal("pr_10k_time")),
-        pr_half_marathon_seconds: parseTimeToSeconds(readVal("pr_half_marathon_time")),
-        pr_marathon_seconds: parseTimeToSeconds(readVal("pr_marathon_time")),
-        target_finish_time_seconds: parseTimeToSeconds(readVal("target_finish_time"))
-      }
+    const musicPrefFields = {
+        genres,
+        favorite_artists: favoriteArtists,
+        preferred_energy: preferredEnergy,
+        automatic_selection: $("automatic-selection").checked,
+        adapt_to_pace: $("adapt-to-pace").checked,
+        reduce_volume_during_voice: $("reduce-volume-during-voice").checked
     };
 
-    return formData;
-  }
-
-  /**
-   * Validates profile form values and returns { valid: boolean, errors: Record<string, string> }.
-   */
-  function validateProfile(data) {
-    clearAllFieldErrors();
-    const errors = {};
-
-    const checkNumberRange = (fieldId, rawVal, min, max, label) => {
-      if (!rawVal) return;
-      const num = Number(rawVal);
-      if (!Number.isFinite(num) || num < min || num > max) {
-        errors[fieldId] = `${label} must be between ${min} and ${max}.`;
-      }
+    const privacyPrefFields = {
+        training_data_collection: $("training-data-collection").checked,
+        location_tracking: $("location-tracking").checked,
+        gps_history_collection: $("gps-history-collection").checked,
+        ai_personalization: $("ai-personalization").checked,
+        music_personalization: $("music-personalization").checked
     };
 
-    const checkTimeField = (fieldId, rawVal, label) => {
-      if (!rawVal) return;
-      const parsed = parseTimeToSeconds(rawVal);
-      if (Number.isNaN(parsed) || parsed === null || parsed <= 0) {
-        errors[fieldId] = `${label} must use valid MM:SS or HH:MM:SS format.`;
-      }
+    const goalFields = {
+        primary_goal: primaryGoal,
+        target_distance_m: targetDistanceM,
+        target_date: Number.isNaN(targetDate) ? null : targetDate,
+        target_time_sec: targetTimeSec,
+        training_days: trainingDays,
+        training_minutes: trainingMinutes,
+        preferred_intensity: preferredIntensity,
+        is_active: true
     };
-
-    if (isEditing && !data.first_name) {
-      errors.first_name = "First name is required.";
-    }
-    if (isEditing && !data.last_name) {
-      errors.last_name = "Last name is required.";
-    }
-
-    if (data.email && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email)) {
-      errors.email = "Enter a valid email address.";
-    }
-
-    checkNumberRange("age", data.age, 14, 110, "Age");
-    checkNumberRange("height_cm", data.height_cm, 100, 240, "Height");
-    checkNumberRange("weight_kg", data.weight_kg, 35, 250, "Weight");
-
-    checkNumberRange("runs_per_week", data.runs_per_week, 0, 14, "Runs per week");
-    checkNumberRange("weekly_distance", data.weekly_distance, 0, 350, "Weekly distance");
-    checkNumberRange("longest_run", data.longest_run, 0, 100, "Longest run");
-    checkNumberRange("completed_marathons", data.completed_marathons, 0, 200, "Completed marathons");
-    checkNumberRange("available_training_time_per_day", data.available_training_time_per_day, 10, 360, "Training time per day");
-
-    checkTimeField("average_running_pace", data.average_running_pace, "Average running pace");
-    checkTimeField("pr_5k_time", data.pr_5k_time, "5K personal best");
-    checkTimeField("pr_10k_time", data.pr_10k_time, "10K personal best");
-    checkTimeField("pr_half_marathon_time", data.pr_half_marathon_time, "Half marathon personal best");
-    checkTimeField("pr_marathon_time", data.pr_marathon_time, "Marathon personal best");
-    checkTimeField("target_finish_time", data.target_finish_time, "Target finish time");
-
-    checkNumberRange("resting_heart_rate", data.resting_heart_rate, 30, 140, "Resting heart rate");
-
-    if (data.average_sleep_duration) {
-      checkNumberRange("average_sleep_duration", data.average_sleep_duration, 3, 12, "Average sleep duration");
-    }
-
-    if (data.current_fatigue_level) {
-      checkNumberRange("current_fatigue_level", data.current_fatigue_level, 1, 10, "Current fatigue level");
-    }
-
-    Object.entries(errors).forEach(([fieldId, msg]) => setFieldError(fieldId, msg));
 
     return {
-      valid: Object.keys(errors).length === 0,
-      errors
+        payload: {
+            profile: {
+                insert: {
+                    id: currentUser.id,
+                    full_name: fullName,
+                    onboarding_completed: $("onboarding-completed").checked
+                },
+                update: {
+                    full_name: fullName,
+                    onboarding_completed: $("onboarding-completed").checked
+                }
+            },
+            runningProfile: {
+                insert: {
+                    user_id: currentUser.id,
+                    ...runningProfileFields
+                },
+                update: runningProfileFields
+            },
+            goal: hasGoalData
+                ? {
+                    id: existingGoalId || null,
+                    insert: {
+                        user_id: currentUser.id,
+                        ...goalFields
+                    },
+                    update: goalFields
+                }
+                : null,
+            coachPref: {
+                insert: {
+                    user_id: currentUser.id,
+                    ...coachPrefFields
+                },
+                update: coachPrefFields
+            },
+            musicPref: {
+                insert: {
+                    user_id: currentUser.id,
+                    ...musicPrefFields
+                },
+                update: musicPrefFields
+            },
+            privacyPref: {
+                insert: {
+                    user_id: currentUser.id,
+                    ...privacyPrefFields
+                },
+                update: privacyPrefFields
+            }
+        }
     };
-  }
+}
 
-  /**
-   * Saves changes in current session state and exposes hook points for Supabase persistence.
-   * Explicitly clarifies that data is NOT yet permanently persisted in Supabase until backend is wired.
-   */
-  async function saveProfile() {
-    const candidate = getProfileData();
-    const result = validateProfile(candidate);
+// ============================================================
+// SAVE PROFILE TO SUPABASE (EXPLICIT SELECT / INSERT / UPDATE)
+// ============================================================
 
-    if (!result.valid) {
-      setStatusMessage("Please fix the highlighted form fields before saving.", "error");
-      return false;
+async function saveUserScopedRow({ table, userId, insertPayload, updatePayload }) {
+    const { data: existingRow, error: selectError } = await db
+        .from(table)
+        .select("user_id")
+        .eq("user_id", userId)
+        .maybeSingle();
+
+    if (selectError) throw selectError;
+
+    if (!existingRow) {
+        const { error: insertError } = await db
+            .from(table)
+            .insert(insertPayload);
+        if (insertError) throw insertError;
+        return;
     }
 
-    // TODO [Supabase Integration]:
-    // Persist candidate fields into Supabase tables using authenticated user_id:
-    // - profiles (first_name, last_name, age, gender, height_cm, weight_kg, profile_picture_url)
-    // - running_profiles (experience_level, running_experience_duration, runs_per_week, weekly_distance, longest_run, average_running_pace_sec, completed_marathons, pr_*_seconds)
-    // - running_goals (target_race, race_date, target_finish_time_seconds, primary_goal, available_training_days, available_training_time_per_day, preferred_training_intensity, preferred_training_time)
-    // - health_profiles (only when health_data_consent is true; never write to localStorage)
-    // - coach_preferences & music_preferences
-    // TODO [AI Context Pipeline]:
-    // Trigger server-side context refresh so the AI coach has updated user profile & preferences.
+    // updatePayload intentionally omits user_id and updated_at
+    const { error: updateError } = await db
+        .from(table)
+        .update(updatePayload)
+        .eq("user_id", userId);
 
-    currentProfile = structuredClone(candidate);
-    pendingAvatarFile = null;
-    pendingAvatarPreviewUrl = null;
-    snapshotBeforeEdit = structuredClone(currentProfile);
+    if (updateError) throw updateError;
+}
 
-    updateHeaderSummary(currentProfile);
-    updateProfileCompletion(currentProfile);
-    setEditableMode(false);
-    markUnsaved(false);
+async function saveProfileRow({ userId, insertPayload, updatePayload }) {
+    const { data: existingProfile, error: checkProfileErr } = await db
+        .from("profiles")
+        .select("id")
+        .eq("id", userId)
+        .maybeSingle();
 
-    setStatusMessage(
-      "Changes updated for the current session only — not yet permanently saved to Supabase until backend integration is connected.",
-      "success"
-    );
-    return true;
-  }
+    if (checkProfileErr) throw checkProfileErr;
 
-  function cancelProfileChanges() {
-    if (pendingAvatarPreviewUrl && pendingAvatarPreviewUrl.startsWith("blob:")) {
-      URL.revokeObjectURL(pendingAvatarPreviewUrl);
-    }
-    pendingAvatarPreviewUrl = null;
-    pendingAvatarFile = null;
-
-    currentProfile = structuredClone(snapshotBeforeEdit);
-    clearAllFieldErrors();
-    populateProfileForm(currentProfile);
-    setEditableMode(false);
-    markUnsaved(false);
-    setStatusMessage("Editing cancelled. Reverted to last session state.", "");
-  }
-
-  function updateHeaderSummary(data) {
-    const fullName = [data.first_name, data.last_name].filter(Boolean).join(" ").trim();
-    if (dom.headerName) {
-      dom.headerName.textContent = fullName || "Runner Name";
-    }
-    if (dom.headerExp) {
-      dom.headerExp.textContent = data.experience_level || "Not set";
-    }
-    if (dom.headerRace) {
-      dom.headerRace.textContent = data.target_race || "Not set";
-    }
-  }
-
-  /**
-   * Calculates completion percentage across core non-health profile fields only.
-   */
-  function updateProfileCompletion(data = currentProfile) {
-    const coreChecks = [
-      Boolean(data.first_name),
-      Boolean(data.last_name),
-      Boolean(data.age),
-      Boolean(data.height_cm),
-      Boolean(data.weight_kg),
-      Boolean(data.experience_level),
-      Boolean(data.runs_per_week),
-      Boolean(data.weekly_distance),
-      Boolean(data.target_race),
-      Boolean(data.primary_goal),
-      Array.isArray(data.available_training_days) && data.available_training_days.length > 0
-    ];
-
-    const completedCount = coreChecks.filter(Boolean).length;
-    const pct = Math.round((completedCount / coreChecks.length) * 100);
-
-    if (dom.completionPct) dom.completionPct.textContent = `${pct}%`;
-    if (dom.completionFill) dom.completionFill.style.width = `${pct}%`;
-    if (dom.completionBarWrap) dom.completionBarWrap.setAttribute("aria-valuenow", String(pct));
-    return pct;
-  }
-
-  /**
-   * Loads Running Statistics from training_sessions / aggregated stats (read-only).
-   */
-  async function loadStatistics(statsOverride) {
-    // TODO [Supabase Integration]:
-    // Query training_sessions and aggregated metrics for the authenticated user_id.
-    const stats = { ...DEFAULT_STATISTICS_STATE, ...(statsOverride || {}) };
-
-    if (dom.quickDistance) dom.quickDistance.textContent = `${Number(stats.totalDistanceKm || 0).toFixed(1)} km`;
-    if (dom.quickRuns) dom.quickRuns.textContent = String(stats.completedRuns || 0);
-    if (dom.quickPace) dom.quickPace.textContent = stats.hasData ? formatPaceFromSeconds(stats.averagePaceSecPerKm) : "--:-- /km";
-    if (dom.quickTime) dom.quickTime.textContent = formatDurationHoursMinutes(stats.totalRunningTimeSec || 0);
-
-    const setStat = (id, val) => {
-      const el = document.getElementById(id);
-      if (el) el.textContent = val;
-    };
-
-    setStat("stat_total_distance", `${Number(stats.totalDistanceKm || 0).toFixed(1)} km`);
-    setStat("stat_total_running_time", formatSecondsToClock(stats.totalRunningTimeSec || 0));
-    setStat("stat_completed_sessions", String(stats.completedRuns || 0));
-    setStat("stat_average_pace", stats.hasData ? formatPaceFromSeconds(stats.averagePaceSecPerKm) : "No data yet");
-    setStat("stat_best_pace", stats.hasData ? formatPaceFromSeconds(stats.bestPaceSecPerKm) : "No data yet");
-    setStat("stat_longest_run", `${Number(stats.longestRunKm || 0).toFixed(1)} km`);
-    setStat("stat_training_consistency", `${Number(stats.trainingConsistencyPct || 0)}%`);
-    setStat("stat_plan_completion", `${Number(stats.trainingPlanCompletionPct || 0)}%`);
-    setStat("stat_weekly_distance", `${Number(stats.weeklyDistanceKm || 0).toFixed(1)} km`);
-    setStat("stat_monthly_distance", `${Number(stats.monthlyDistanceKm || 0).toFixed(1)} km`);
-
-    renderSimpleCharts(stats);
-  }
-
-  function renderSimpleCharts(stats) {
-    const weeklySvg = document.getElementById("weekly_distance_chart");
-    if (weeklySvg) {
-      const series = Array.isArray(stats.weeklySeriesKm) && stats.weeklySeriesKm.length > 0
-        ? stats.weeklySeriesKm
-        : [0, 0, 0, 0, 0, 0];
-      const maxVal = Math.max(10, ...series.map((n) => Number(n) || 0));
-      const barWidth = 36;
-      const gap = 18;
-      const startX = 28;
-      const baseY = 122;
-      const chartHeight = 90;
-
-      const bars = series
-        .map((val, idx) => {
-          const num = Number(val) || 0;
-          const h = Math.max(3, Math.round((num / maxVal) * chartHeight));
-          const x = startX + idx * (barWidth + gap);
-          const y = baseY - h;
-          return `
-            <rect x="${x}" y="${y}" width="${barWidth}" height="${h}" rx="6" fill="#ff6500" opacity="0.88" />
-            <text x="${x + barWidth / 2}" y="140" text-anchor="middle" fill="#aa9c8e" font-size="11">W${idx + 1}</text>
-          `;
-        })
-        .join("");
-
-      weeklySvg.innerHTML = `
-        <line x1="20" y1="${baseY}" x2="345" y2="${baseY}" stroke="#382a1e" stroke-width="1.5" />
-        ${bars}
-      `;
+    if (!existingProfile) {
+        const { error: insProfErr } = await db
+            .from("profiles")
+            .insert(insertPayload);
+        if (insProfErr) throw insProfErr;
+        return;
     }
 
-    const paceSvg = document.getElementById("pace_consistency_chart");
-    if (paceSvg) {
-      if (!stats.hasData || !Array.isArray(stats.paceSeriesSecPerKm) || stats.paceSeriesSecPerKm.length < 2) {
-        paceSvg.innerHTML = `
-          <line x1="20" y1="118" x2="345" y2="118" stroke="#382a1e" stroke-width="1.5" />
-          <text x="180" y="76" text-anchor="middle" fill="#aa9c8e" font-size="12">No training session pace series yet</text>
-        `;
-      } else {
-        const pts = stats.paceSeriesSecPerKm;
-        const minP = Math.min(...pts);
-        const maxP = Math.max(...pts);
-        const span = Math.max(1, maxP - minP);
-        const coords = pts.map((p, i) => {
-          const x = 30 + (i / (pts.length - 1)) * 300;
-          const y = 26 + ((p - minP) / span) * 84;
-          return `${x.toFixed(1)},${y.toFixed(1)}`;
-        });
-        paceSvg.innerHTML = `
-          <line x1="20" y1="122" x2="345" y2="122" stroke="#382a1e" stroke-width="1.5" />
-          <polyline fill="none" stroke="#ffb52e" stroke-width="2.5" points="${coords.join(" ")}" />
-        `;
-      }
+    // updatePayload intentionally omits id and updated_at
+    const { error: updProfErr } = await db
+        .from("profiles")
+        .update(updatePayload)
+        .eq("id", userId);
+
+    if (updProfErr) throw updProfErr;
+}
+
+async function saveGoalSafe(goalPayload) {
+    if (!goalPayload) return;
+
+    let activeGoalId = goalPayload.id;
+
+    if (activeGoalId) {
+        const { error: updateError } = await db
+            .from("running_goals")
+            .update(goalPayload.update)
+            .eq("id", activeGoalId)
+            .eq("user_id", currentUser.id);
+
+        if (updateError) throw updateError;
+    } else {
+        const { data: insertedGoal, error: insertError } = await db
+            .from("running_goals")
+            .insert(goalPayload.insert)
+            .select("id")
+            .single();
+
+        if (insertError) throw insertError;
+        activeGoalId = insertedGoal?.id || null;
+        existingGoalId = activeGoalId;
     }
-  }
 
-  /**
-   * Loads AI Running Profile & AI Learning Progress (read-only).
-   * Never fabricates metrics when no verified session/criteria data exists.
-   */
-  async function loadAIProfile(aiOverride) {
-    // TODO [Supabase Integration & AI Backend]:
-    // Fetch AI profile summary and stored conclusions from Supabase (ai_memory / running_profiles).
-    // AI model calls happen exclusively through a secure backend, never directly from browser JS.
-    const ai = { ...DEFAULT_AI_PROFILE_STATE, ...(aiOverride || {}) };
+    if (activeGoalId) {
+        const { error: deactivateOthersError } = await db
+            .from("running_goals")
+            .update({ is_active: false })
+            .eq("user_id", currentUser.id)
+            .eq("is_active", true)
+            .neq("id", activeGoalId);
 
-    const learningPct = Math.max(0, Math.min(100, Number(ai.learningProgressPct || 0)));
-    if (dom.aiLearningPct) dom.aiLearningPct.textContent = `${learningPct}%`;
-    if (dom.aiLearningFill) dom.aiLearningFill.style.width = `${learningPct}%`;
-    if (dom.aiLearningBarWrap) dom.aiLearningBarWrap.setAttribute("aria-valuenow", String(learningPct));
-
-    const showInsights = Boolean(ai.hasInsights);
-    if (dom.aiEmptyState) dom.aiEmptyState.hidden = showInsights;
-    if (dom.aiPopulatedContent) dom.aiPopulatedContent.hidden = !showInsights;
-
-    if (showInsights) {
-      const scoreKeys = [
-        ["endurance", "ai_score_endurance", "ai_bar_endurance"],
-        ["speed", "ai_score_speed", "ai_bar_speed"],
-        ["consistency", "ai_score_consistency", "ai_bar_consistency"],
-        ["recovery", "ai_score_recovery", "ai_bar_recovery"],
-        ["readiness", "ai_score_readiness", "ai_bar_readiness"],
-        ["goalProgress", "ai_score_goal", "ai_bar_goal"]
-      ];
-
-      scoreKeys.forEach(([key, textId, barId]) => {
-        const raw = ai.scores ? ai.scores[key] : null;
-        const scoreEl = document.getElementById(textId);
-        const barEl = document.getElementById(barId);
-        if (typeof raw === "number" && Number.isFinite(raw)) {
-          const clamped = Math.max(0, Math.min(100, Math.round(raw)));
-          if (scoreEl) scoreEl.textContent = `${clamped}/100`;
-          if (barEl) barEl.style.width = `${clamped}%`;
-        } else {
-          if (scoreEl) scoreEl.textContent = "--";
-          if (barEl) barEl.style.width = "0%";
+        if (deactivateOthersError) {
+            throw deactivateOthersError;
         }
-      });
+    }
+}
 
-      const setDetail = (id, val) => {
-        const el = document.getElementById(id);
-        if (el) el.textContent = val || "—";
-      };
+formEl.addEventListener("submit", async (event) => {
+    event.preventDefault();
+    if (!currentUser || !db) return;
 
-      setDetail("ai_insights_text", ai.insights);
-      setDetail("ai_strengths_text", ai.strengths);
-      setDetail("ai_improvements_text", ai.areasForImprovement);
-      setDetail("ai_focus_text", ai.recommendedFocus);
-      setDetail("ai_conditions_text", ai.preferredConditions);
-      setDetail("ai_sustainable_pace_text", ai.estimatedSustainablePace);
-      setDetail("ai_last_analysis_text", ai.lastAnalysisAt);
-      setDetail("ai_analyzed_sessions_text", String(ai.analyzedSessionsCount || 0));
+    showStatus("");
+    const { error: validationError, payload } = collectAndValidate();
+
+    if (validationError) {
+        showStatus(validationError, "error");
+        statusEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        return;
     }
 
-    renderAIConclusions(Array.isArray(ai.conclusions) ? ai.conclusions : []);
-  }
+    setBusy(true);
 
-  function renderAIConclusions(conclusions) {
-    if (!dom.aiConclusionsList) return;
-    dom.aiConclusionsList.innerHTML = "";
-
-    if (!conclusions.length) {
-      const note = document.createElement("p");
-      note.className = "profile-muted-note";
-      note.textContent = "No saved AI conclusions available yet.";
-      dom.aiConclusionsList.appendChild(note);
-      return;
-    }
-
-    conclusions.forEach((item) => {
-      const row = document.createElement("div");
-      row.className = "profile-conclusion-item";
-
-      const p = document.createElement("p");
-      p.className = "profile-conclusion-text";
-      p.textContent = item.text || "";
-
-      const actions = document.createElement("div");
-      actions.className = "profile-conclusion-actions";
-
-      const editBtn = document.createElement("button");
-      editBtn.type = "button";
-      editBtn.className = "profile-btn profile-btn-ghost";
-      editBtn.textContent = "Correct";
-      editBtn.addEventListener("click", () => {
-        // TODO [Supabase Integration]: Update corrected conclusion in ai_memory table.
-        setStatusMessage("AI conclusion correction will sync once Supabase ai_memory is connected.", "");
-      });
-
-      const delBtn = document.createElement("button");
-      delBtn.type = "button";
-      delBtn.className = "profile-btn profile-btn-danger-outline";
-      delBtn.textContent = "Delete";
-      delBtn.addEventListener("click", () => {
-        openConfirmModal({
-          title: "Delete AI Conclusion",
-          message: "Remove this stored AI observation? This action requires backend confirmation once connected.",
-          actionKey: "delete_ai_conclusion"
+    try {
+        await saveProfileRow({
+            userId: currentUser.id,
+            insertPayload: payload.profile.insert,
+            updatePayload: payload.profile.update
         });
-      });
 
-      actions.appendChild(editBtn);
-      actions.appendChild(delBtn);
-      row.appendChild(p);
-      row.appendChild(actions);
-      dom.aiConclusionsList.appendChild(row);
-    });
-  }
+        await Promise.all([
+            saveUserScopedRow({
+                table: "running_profiles",
+                userId: currentUser.id,
+                insertPayload: payload.runningProfile.insert,
+                updatePayload: payload.runningProfile.update
+            }),
+            saveUserScopedRow({
+                table: "coach_preferences",
+                userId: currentUser.id,
+                insertPayload: payload.coachPref.insert,
+                updatePayload: payload.coachPref.update
+            }),
+            saveUserScopedRow({
+                table: "music_preferences",
+                userId: currentUser.id,
+                insertPayload: payload.musicPref.insert,
+                updatePayload: payload.musicPref.update
+            }),
+            saveUserScopedRow({
+                table: "privacy_preferences",
+                userId: currentUser.id,
+                insertPayload: payload.privacyPref.insert,
+                updatePayload: payload.privacyPref.update
+            })
+        ]);
 
-  function setupAccordions() {
-    document.querySelectorAll(".profile-accordion-trigger").forEach((trigger) => {
-      trigger.addEventListener("click", () => {
-        const expanded = trigger.getAttribute("aria-expanded") === "true";
-        const panelId = trigger.getAttribute("aria-controls");
-        const panel = panelId ? document.getElementById(panelId) : null;
-        const card = trigger.closest(".profile-collapsible");
+        await saveGoalSafe(payload.goal);
 
-        trigger.setAttribute("aria-expanded", String(!expanded));
-        if (panel) panel.hidden = expanded;
-        if (card) card.classList.toggle("is-open", !expanded);
-      });
-    });
-  }
-
-  function setupChips() {
-    if (dom.trainingDaysGroup) {
-      dom.trainingDaysGroup.querySelectorAll(".profile-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          if (!isEditing) return;
-          const pressed = chip.getAttribute("aria-pressed") === "true";
-          chip.setAttribute("aria-pressed", String(!pressed));
-          chip.classList.toggle("is-selected", !pressed);
-          markUnsaved(true);
-          updateProfileCompletion(getProfileData());
-        });
-      });
+        updateOnboardingBadge(payload.profile.update.onboarding_completed);
+        showStatus("Your profile and preferences have been saved.", "success");
+        statusEl.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    } catch (err) {
+        console.error("[Profile] Save error:", err);
+        const detail = err?.message ? ` (${err.message})` : "";
+        showStatus(
+            `Unable to save your profile right now${detail}. Please check your inputs and try again.`,
+            "error"
+        );
+    } finally {
+        setBusy(false);
     }
+});
 
-    if (dom.musicGenresGroup) {
-      dom.musicGenresGroup.querySelectorAll(".profile-chip").forEach((chip) => {
-        chip.addEventListener("click", () => {
-          if (!isEditing) return;
-          const pressed = chip.getAttribute("aria-pressed") === "true";
-          chip.setAttribute("aria-pressed", String(!pressed));
-          chip.classList.toggle("is-selected", !pressed);
-          markUnsaved(true);
-        });
-      });
-    }
-  }
+// ============================================================
+// INITIAL LOAD
+// ============================================================
 
-  function setupSwitches() {
-    TOGGLE_IDS.forEach((id) => {
-      const sw = document.getElementById(id);
-      if (!sw) return;
-      sw.addEventListener("click", () => {
-        if (!isEditing) return;
-        const current = sw.getAttribute("aria-checked") === "true";
-        sw.setAttribute("aria-checked", String(!current));
-        markUnsaved(true);
-      });
-    });
-  }
-
-  function setupSlidersAndInputs() {
-    if (dom.sleepInput && dom.sleepReadout) {
-      dom.sleepInput.addEventListener("input", () => {
-        dom.sleepInput.dataset.unset = "false";
-        dom.sleepReadout.textContent = `${Number(dom.sleepInput.value).toFixed(1)}h`;
-        markUnsaved(true);
-      });
-    }
-
-    if (dom.fatigueInput && dom.fatigueReadout) {
-      dom.fatigueInput.addEventListener("input", () => {
-        dom.fatigueReadout.textContent = `${dom.fatigueInput.value} / 10`;
-        markUnsaved(true);
-      });
-    }
-
-    if (dom.avatarInput) {
-      dom.avatarInput.addEventListener("change", (event) => {
-        const file = event.target.files && event.target.files[0];
-        if (!file) return;
-
-        if (!["image/png", "image/jpeg", "image/webp"].includes(file.type)) {
-          setStatusMessage("Please select a PNG, JPG, or WEBP image for your profile picture.", "error");
-          return;
+async function safeQuery(label, promise, fallbackValue) {
+    try {
+        const { data, error } = await promise;
+        if (error) {
+            console.error(`[Profile] ${label} query error:`, error);
+            return fallbackValue;
         }
-        if (file.size > 5 * 1024 * 1024) {
-          setStatusMessage("Profile picture must be 5 MB or smaller.", "error");
-          return;
+        return data ?? fallbackValue;
+    } catch (err) {
+        console.error(`[Profile] ${label} unexpected error:`, err);
+        return fallbackValue;
+    }
+}
+
+async function initProfilePage() {
+    if (!db) {
+        location.replace("index.html");
+        return;
+    }
+
+    try {
+        const { data: authData, error: authError } = await db.auth.getUser();
+        if (authError || !authData?.user) {
+            location.replace("index.html");
+            return;
         }
 
-        if (pendingAvatarPreviewUrl && pendingAvatarPreviewUrl.startsWith("blob:")) {
-          URL.revokeObjectURL(pendingAvatarPreviewUrl);
-        }
+        currentUser = authData.user;
 
-        pendingAvatarFile = file;
-        pendingAvatarPreviewUrl = URL.createObjectURL(file);
-        if (dom.avatarPreview) {
-          dom.avatarPreview.src = pendingAvatarPreviewUrl;
-        }
-        markUnsaved(true);
-        setStatusMessage("Profile picture preview updated. Click Save Changes to apply in this session.", "");
-      });
-    }
+        const [
+            profile,
+            runningProfile,
+            goal,
+            coachPref,
+            musicPref,
+            privacyPref,
+            sessions,
+            marathons
+        ] = await Promise.all([
+            safeQuery(
+                "profiles",
+                db.from("profiles").select("id, full_name, onboarding_completed").eq("id", currentUser.id).maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "running_profiles",
+                db
+                    .from("running_profiles")
+                    .select(
+                        "experience_level, experience_months, runs_per_week, weekly_distance_m, longest_run_m, average_pace_sec, completed_marathons, pr_5k_sec, pr_10k_sec, pr_half_marathon_sec, pr_marathon_sec"
+                    )
+                    .eq("user_id", currentUser.id)
+                    .maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "running_goals",
+                db
+                    .from("running_goals")
+                    .select("id, target_distance_m, target_date, target_time_sec, primary_goal, training_days, training_minutes, preferred_intensity")
+                    .eq("user_id", currentUser.id)
+                    .eq("is_active", true)
+                    .maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "coach_preferences",
+                db
+                    .from("coach_preferences")
+                    .select("coach_personality, feedback_frequency, voice_instructions, motivational_messages, pace_guidance, hydration_reminders, personalized_training_plans, adaptive_training")
+                    .eq("user_id", currentUser.id)
+                    .maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "music_preferences",
+                db
+                    .from("music_preferences")
+                    .select("genres, favorite_artists, preferred_energy, automatic_selection, adapt_to_pace, reduce_volume_during_voice")
+                    .eq("user_id", currentUser.id)
+                    .maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "privacy_preferences",
+                db
+                    .from("privacy_preferences")
+                    .select("ai_personalization, training_data_collection, location_tracking, gps_history_collection, music_personalization")
+                    .eq("user_id", currentUser.id)
+                    .maybeSingle(),
+                null
+            ),
+            safeQuery(
+                "training_sessions",
+                db.from("training_sessions").select("distance_m, duration_sec").eq("user_id", currentUser.id),
+                []
+            ),
+            safeQuery(
+                "marathons",
+                db.from("marathons").select("id, name, event_date, distance_m").eq("is_published", true).order("event_date", { ascending: true }),
+                []
+            )
+        ]);
 
-    if (dom.form) {
-      dom.form.addEventListener("input", (event) => {
-        if (!isEditing) return;
-        const target = event.target;
-        if (!target || !target.id) return;
-        if (!HEALTH_FIELD_IDS.has(target.id)) {
-          updateProfileCompletion(getProfileData());
-        }
-        markUnsaved(true);
-      });
+        publishedMarathons = Array.isArray(marathons) ? marathons : [];
+        populateMarathonPresets(publishedMarathons);
 
-      dom.form.addEventListener("change", () => {
-        if (!isEditing) return;
-        markUnsaved(true);
-      });
-    }
-  }
-
-  function openConfirmModal({ title, message, actionKey }) {
-    pendingConfirmAction = actionKey;
-    if (dom.confirmModalTitle) dom.confirmModalTitle.textContent = title;
-    if (dom.confirmModalMessage) dom.confirmModalMessage.textContent = message;
-    if (dom.confirmModal) dom.confirmModal.hidden = false;
-  }
-
-  function closeConfirmModal() {
-    pendingConfirmAction = null;
-    if (dom.confirmModal) dom.confirmModal.hidden = true;
-  }
-
-  function handleConfirmedAction(actionKey) {
-    // Do NOT simulate successful deletion, export, or AI memory wipe before backend is connected.
-    // TODO [Supabase / Auth Integration]: Wire real backend endpoints for each action.
-    if (actionKey === "clear_ai_memory") {
-      setStatusMessage(
-        "AI Memory wipe is not active yet — Supabase backend connection is required before clearing stored AI memory.",
-        "error"
-      );
-    } else if (actionKey === "delete_account") {
-      setStatusMessage(
-        "Account deletion is not active yet — Supabase Auth and backend deletion policies must be connected first.",
-        "error"
-      );
-    } else if (actionKey === "logout") {
-      setStatusMessage(
-        "Logout is pending Supabase Auth session integration (see js/auth.js).",
-        ""
-      );
-    } else if (actionKey === "delete_ai_conclusion") {
-      setStatusMessage(
-        "Deleting AI conclusions is not active yet until Supabase ai_memory is connected.",
-        "error"
-      );
-    }
-  }
-
-  function setupModalsAndActions() {
-    if (dom.editBtn) {
-      dom.editBtn.addEventListener("click", () => {
-        snapshotBeforeEdit = structuredClone(currentProfile);
-        setEditableMode(true);
-        setStatusMessage("Editing enabled for User Data fields.", "");
-      });
-    }
-
-    if (dom.saveBtn) {
-      dom.saveBtn.addEventListener("click", () => {
-        saveProfile();
-      });
-    }
-
-    if (dom.cancelBtn) {
-      dom.cancelBtn.addEventListener("click", () => {
-        cancelProfileChanges();
-      });
-    }
-
-    if (dom.viewAiAnalysisBtn) {
-      dom.viewAiAnalysisBtn.addEventListener("click", () => {
-        if (dom.aiModalBody) {
-          dom.aiModalBody.innerHTML =
-            "<p>Your AI coach is still getting to know you. Complete more training sessions to unlock personalized insights.</p><p>Once connected to Supabase and the backend AI service, detailed session analyses, pacing guidance, and marathon readiness notes will appear here.</p>";
-        }
-        if (dom.aiModal) dom.aiModal.hidden = false;
-      });
-    }
-
-    if (dom.aiModalClose) dom.aiModalClose.addEventListener("click", () => { if (dom.aiModal) dom.aiModal.hidden = true; });
-    if (dom.aiModalDone) dom.aiModalDone.addEventListener("click", () => { if (dom.aiModal) dom.aiModal.hidden = true; });
-
-    if (dom.viewFullStatsBtn) {
-      dom.viewFullStatsBtn.addEventListener("click", () => {
-        setStatusMessage("Full Statistics (statistics.html) will be available in a future update.", "");
-      });
-    }
-
-    if (dom.changePasswordBtn) {
-      dom.changePasswordBtn.addEventListener("click", () => {
-        setStatusMessage("Password changes require Supabase Authentication integration and are not simulated here.", "");
-      });
-    }
-
-    if (dom.exportDataBtn) {
-      dom.exportDataBtn.addEventListener("click", () => {
-        setStatusMessage("Data export is not yet active — backend export from Supabase will be connected later.", "");
-      });
-    }
-
-    if (dom.clearAiMemoryBtn) {
-      dom.clearAiMemoryBtn.addEventListener("click", () => {
-        openConfirmModal({
-          title: "Clear AI Memory",
-          message: "Are you sure you want to request clearing your AI coach memory? No data will be altered until backend integration is connected.",
-          actionKey: "clear_ai_memory"
+        populateForm({
+            user: currentUser,
+            profile,
+            runningProfile,
+            goal,
+            coachPref,
+            musicPref,
+            privacyPref,
+            sessions: Array.isArray(sessions) ? sessions : []
         });
-      });
+
+        statusEl.hidden = true;
+        formEl.hidden = false;
+    } catch (err) {
+        console.error("[Profile] Init error:", err);
+        showStatus("Unable to load your profile right now. Please reload the page.", "error");
     }
+}
 
-    if (dom.deleteAccountBtn) {
-      dom.deleteAccountBtn.addEventListener("click", () => {
-        openConfirmModal({
-          title: "Delete Account",
-          message: "Are you sure you want to request permanent account deletion? This action is not active until Supabase backend integration is connected.",
-          actionKey: "delete_account"
-        });
-      });
+// ============================================================
+// LOG OUT
+// ============================================================
+
+logoutButton.addEventListener("click", async () => {
+    logoutButton.disabled = true;
+    try {
+        const { error } = await db.auth.signOut();
+        if (error) throw error;
+        location.replace("index.html");
+    } catch {
+        showStatus("Unable to log out. Please try again.", "error");
+        logoutButton.disabled = false;
     }
+});
 
-    if (dom.logoutBtn) {
-      dom.logoutBtn.addEventListener("click", () => {
-        openConfirmModal({
-          title: "Logout",
-          message: "Do you want to log out of your current session?",
-          actionKey: "logout"
-        });
-      });
-    }
-
-    if (dom.confirmModalClose) dom.confirmModalClose.addEventListener("click", closeConfirmModal);
-    if (dom.confirmModalCancel) dom.confirmModalCancel.addEventListener("click", closeConfirmModal);
-    if (dom.confirmModalAccept) {
-      dom.confirmModalAccept.addEventListener("click", () => {
-        const action = pendingConfirmAction;
-        closeConfirmModal();
-        if (action) handleConfirmedAction(action);
-      });
-    }
-
-    // Prevent navigation to unimplemented future routes while keeping links/buttons present
-    document.querySelectorAll("[data-future-route]").forEach((el) => {
-      el.addEventListener("click", (event) => {
-        event.preventDefault();
-        const route = el.getAttribute("data-future-route") || "upcoming page";
-        setStatusMessage(`"${route}" is planned as a future page and is not available yet.`, "");
-      });
-    });
-
-    window.addEventListener("beforeunload", (event) => {
-      if (!hasUnsavedChanges) return;
-      event.preventDefault();
-      event.returnValue = "";
-    });
-  }
-
-  async function initProfilePage() {
-    cacheDom();
-    setupAccordions();
-    setupChips();
-    setupSwitches();
-    setupSlidersAndInputs();
-    setupModalsAndActions();
-
-    await loadProfile();
-    await loadStatistics();
-    await loadAIProfile();
-  }
-
-  // Expose required functions on window for modular integration
-  window.loadProfile = loadProfile;
-  window.saveProfile = saveProfile;
-  window.loadStatistics = loadStatistics;
-  window.loadAIProfile = loadAIProfile;
-  window.updateProfileCompletion = updateProfileCompletion;
-  window.getProfileData = getProfileData;
-  window.populateProfileForm = populateProfileForm;
-  window.validateProfile = validateProfile;
-
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", initProfilePage);
-  } else {
-    initProfilePage();
-  }
-})();
+initProfilePage();
