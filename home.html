@@ -12,20 +12,14 @@
 
     <title>BMainQuest | Home</title>
 
-
     <!-- LOCAL CSS -->
-
     <link rel="stylesheet" href="css/style.css">
     <link rel="stylesheet" href="css/home.css">
 
-
     <!-- SUPABASE JAVASCRIPT SDK -->
-
     <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-
     <!-- LOCAL JAVASCRIPT -->
-
     <script defer src="js/config.js"></script>
     <script defer src="js/home.js"></script>
 
@@ -33,91 +27,282 @@
 
 <body>
 
-
     <!-- =====================================
-         HOME PAGE
+         SHARED NAVIGATION
     ====================================== -->
-
-    <main class="home-layout">
-
-
-        <!-- USER DASHBOARD -->
-
-        <section class="home-card">
-
-
-            <!-- LOGO -->
-
+    <header class="app-header">
+        <div class="app-header__inner">
             <a class="brand" href="home.html">
-
-                <span class="brand-icon" aria-hidden="true">
-
-                    ↗
-
-                </span>
-
+                <span class="brand-icon" aria-hidden="true"></span>
                 BMAINQUEST<span class="brand-dot">.</span>
-
             </a>
 
+            <nav class="app-nav" aria-label="Main navigation">
+                <a class="app-nav__link active" href="home.html" aria-current="page">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20h14V9.5"></path>
+                    </svg>
+                    <span>Home</span>
+                </a>
 
-            <!-- SESSION STATUS -->
+                <a class="app-nav__link" href="training.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Training</span>
+                </a>
 
+                <a class="app-nav__link" href="coach.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                    </svg>
+                    <span>AI Coach</span>
+                </a>
+
+                <a class="app-nav__link" href="marathon.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    <span>Marathon</span>
+                </a>
+
+                <a class="app-nav__link" href="profil.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================
+         HOME DASHBOARD
+    ====================================== -->
+    <main class="home-layout">
+        <div class="dashboard">
+
+            <!-- SESSION / ERROR STATUS -->
             <p id="home-status"
+               class="status"
                role="status"
                aria-live="polite">
-
                 Checking your session…
-
             </p>
 
-
-            <!-- =====================================
-                 AUTHENTICATED USER CONTENT
-            ====================================== -->
-
+            <!-- AUTHENTICATED DASHBOARD CONTENT -->
             <div id="home-content" hidden>
 
+                <!-- ONBOARDING / PROFILE COMPLETION BANNER -->
+                <div id="profile-banner" class="dashboard-banner" hidden>
+                    <div class="dashboard-banner__text">
+                        <strong>Complete your runner profile</strong>
+                        <span>Add your running experience, target race, and preferences so your AI Coach can personalize your plan.</span>
+                    </div>
+                    <a class="btn-secondary" href="profil.html">Set up profile →</a>
+                </div>
 
-                <!-- WELCOME MESSAGE -->
+                <!-- HERO WELCOME + MARATHON COUNTDOWN -->
+                <section class="hero-grid" aria-label="Runner overview">
+                    <article class="dash-card hero-card">
+                        <span class="eyebrow" id="today-date">Runner Dashboard</span>
+                        <h1 id="welcome">Welcome, runner.</h1>
+                        <p class="hero-subtitle" id="hero-subtitle">
+                            Track your mileage, monitor goal progress, and stay ready for race day.
+                        </p>
 
-                <h1 id="welcome">
+                        <div class="quick-actions">
+                            <a class="primary action-primary" href="training.html">
+                                Start Training
+                                <span aria-hidden="true">→</span>
+                            </a>
+                            <a class="btn-secondary" href="coach.html">
+                                Open AI Coach
+                            </a>
+                            <a class="btn-secondary" href="profil.html">
+                                Edit Profile
+                            </a>
+                        </div>
+                    </article>
 
-                    Welcome, runner.
+                    <article class="dash-card countdown-card" aria-labelledby="countdown-heading">
+                        <div class="card-header">
+                            <span class="card-kicker">Target Race</span>
+                            <span class="badge" id="countdown-badge">No date set</span>
+                        </div>
 
-                </h1>
+                        <h2 id="countdown-heading" class="goal-title">
+                            <span id="goal-title">No active goal yet</span>
+                        </h2>
+                        <p class="goal-meta" id="goal-meta">
+                            Set your target marathon and race date in your profile to start the countdown.
+                        </p>
 
+                        <div class="countdown-box" id="countdown-box" hidden>
+                            <span class="countdown-number" id="countdown-days">--</span>
+                            <span class="countdown-unit" id="countdown-label">days remaining</span>
+                        </div>
 
-                <!-- DESCRIPTION -->
+                        <a class="text-button card-link" href="profil.html" id="goal-action-link">
+                            Configure goal in Profile →
+                        </a>
+                    </article>
+                </section>
 
-                <p>
+                <!-- OVERALL TRAINING STATS -->
+                <section class="dash-section" aria-labelledby="stats-heading">
+                    <div class="section-head">
+                        <h2 id="stats-heading">Training Overview</h2>
+                        <span class="section-note" id="stats-source-note">All recorded sessions</span>
+                    </div>
 
-                    You are logged in.
+                    <div class="stats-grid">
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Total Distance</span>
+                            <strong class="stat-value" id="stat-total-distance">0.0 km</strong>
+                            <span class="stat-sub" id="stat-total-distance-sub">No runs logged yet</span>
+                        </article>
 
-                    The personalized onboarding and dashboard
-                    will be built in the next phase.
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Completed Runs</span>
+                            <strong class="stat-value" id="stat-total-runs">0</strong>
+                            <span class="stat-sub" id="stat-total-runs-sub">Start a session to track progress</span>
+                        </article>
 
-                </p>
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Average Pace</span>
+                            <strong class="stat-value" id="stat-avg-pace">--:-- /km</strong>
+                            <span class="stat-sub" id="stat-avg-pace-sub">Calculated from logged runs</span>
+                        </article>
 
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">This Week</span>
+                            <strong class="stat-value" id="stat-week-distance">0.0 km</strong>
+                            <span class="stat-sub" id="stat-week-runs">0 runs since Monday</span>
+                        </article>
+                    </div>
+                </section>
 
-                <!-- LOGOUT BUTTON -->
+                <!-- GOAL PROGRESS + NEXT PLANNED WORKOUT -->
+                <section class="split-grid" aria-label="Goal progress and next workout">
 
-                <button
+                    <!-- GOAL PROGRESS CARD -->
+                    <article class="dash-card" aria-labelledby="progress-heading">
+                        <div class="card-header">
+                            <h2 id="progress-heading">Goal Progress</h2>
+                            <span class="badge" id="goal-distance-badge">—</span>
+                        </div>
 
-                    class="primary"
+                        <div id="goal-progress-empty" class="empty-state">
+                            <p>You haven't set a running goal yet. Choose a target distance, race date, and weekly schedule in your profile.</p>
+                            <a class="btn-secondary" href="profil.html">Set running goal</a>
+                        </div>
 
-                    id="logout"
+                        <div id="goal-progress-content" hidden>
+                            <div class="progress-summary">
+                                <span id="progress-caption">Longest run vs. target distance</span>
+                                <strong id="progress-percent">0%</strong>
+                            </div>
 
-                    type="button">
+                            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="goal-progressbar">
+                                <div class="progress-fill" id="goal-progress-fill"></div>
+                            </div>
 
-                    Log out
+                            <dl class="detail-list">
+                                <div class="detail-row">
+                                    <dt>Longest Recorded Run</dt>
+                                    <dd id="detail-longest-run">0.0 km</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Target Finish Time</dt>
+                                    <dd id="detail-target-time">Not set</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Weekly Schedule</dt>
+                                    <dd id="detail-training-days">Not set</dd>
+                                </div>
+                                <div class="detail-row">
+                                    <dt>Preferred Intensity</dt>
+                                    <dd id="detail-intensity">Not set</dd>
+                                </div>
+                            </dl>
+                        </div>
+                    </article>
 
-                    <span aria-hidden="true">→</span>
+                    <!-- NEXT PLANNED WORKOUT CARD -->
+                    <article class="dash-card" aria-labelledby="workout-heading">
+                        <div class="card-header">
+                            <h2 id="workout-heading">Next Planned Workout</h2>
+                            <span class="badge" id="workout-date-badge">No schedule</span>
+                        </div>
 
-                </button>
+                        <div id="workout-empty" class="empty-state">
+                            <p id="workout-empty-text">No upcoming workout is scheduled yet. Ask your AI Coach to generate a personalized training plan.</p>
+                            <a class="btn-secondary" href="coach.html">Generate plan with AI Coach</a>
+                        </div>
+
+                        <div id="workout-content" hidden>
+                            <div class="workout-hero">
+                                <span class="workout-type" id="workout-type">Easy Run</span>
+                                <span class="workout-plan-name" id="workout-plan-name">Active Training Plan</span>
+                            </div>
+
+                            <div class="workout-metrics">
+                                <div class="mini-metric">
+                                    <span>Distance</span>
+                                    <strong id="workout-distance">—</strong>
+                                </div>
+                                <div class="mini-metric">
+                                    <span>Duration</span>
+                                    <strong id="workout-duration">—</strong>
+                                </div>
+                                <div class="mini-metric">
+                                    <span>Target Pace</span>
+                                    <strong id="workout-pace">—</strong>
+                                </div>
+                            </div>
+
+                            <p class="workout-instructions" id="workout-instructions" hidden></p>
+
+                            <div class="workout-actions">
+                                <a class="btn-secondary" href="training.html">Go to Training →</a>
+                            </div>
+                        </div>
+                    </article>
+
+                </section>
+
+                <!-- RECENT SESSIONS + ACCOUNT FOOTER -->
+                <section class="dash-section" aria-labelledby="recent-heading">
+                    <div class="section-head">
+                        <h2 id="recent-heading">Recent Sessions</h2>
+                        <a class="text-button" href="training.html">View training log →</a>
+                    </div>
+
+                    <div class="dash-card">
+                        <div id="recent-empty" class="empty-state">
+                            <p>No training sessions recorded yet. Complete a GPS or manual run on the Training page to see your history here.</p>
+                        </div>
+
+                        <ul class="session-list" id="recent-list" hidden></ul>
+                    </div>
+                </section>
+
+                <!-- ACCOUNT BAR -->
+                <footer class="account-bar">
+                    <span class="account-email" id="account-email">Signed in</span>
+                    <button class="btn-logout" id="logout" type="button">
+                        Log out
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </footer>
 
             </div>
-        </section>
+
+        </div>
     </main>
 
 </body>
