@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 
@@ -17,6 +16,10 @@
 
     <link rel="stylesheet" href="css/style.css">
 
+    <!-- SUPABASE JAVASCRIPT SDK -->
+
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
     <!-- LOCAL JAVASCRIPT -->
 
     <script defer src="js/config.js"></script>
@@ -25,7 +28,6 @@
 </head>
 
 <body>
-
 
 <!-- =====================================================
      CINEMATIC SCROLL INTRO
@@ -40,28 +42,18 @@
         <!-- LOCAL VIDEO -->
 
         <video
-
             id="intro-video"
-
             class="intro-video"
-
             src="Videi/Step.mp4"
-
             preload="auto"
-
             muted
-
             playsinline
-
             aria-hidden="true"
-
         ></video>
-
 
         <!-- CINEMATIC OVERLAY -->
 
         <div class="intro-overlay"></div>
-
 
         <!-- INTRO LOGO -->
 
@@ -75,7 +67,6 @@
 
         </a>
 
-
         <!-- SKIP INTRO -->
 
         <a class="skip-intro"
@@ -84,7 +75,6 @@
             Skip intro →
 
         </a>
-
 
         <!-- SCROLL INDICATOR -->
 
@@ -111,7 +101,6 @@
 
         </div>
 
-
         <!-- VIDEO PROGRESS BAR -->
 
         <div class="intro-progress"
@@ -126,8 +115,6 @@
 </section>
 
 
-
-
 <!-- =====================================================
      MAIN LOGIN PAGE
 ====================================================== -->
@@ -136,12 +123,10 @@
       id="login-page"
       tabindex="-1">
 
-
     <!-- HERO SECTION -->
 
     <section class="hero"
              aria-label="About BMainQuest">
-
 
         <!-- LOGO -->
 
@@ -158,7 +143,6 @@
 
         </a>
 
-
         <!-- HERO CONTENT -->
 
         <div class="hero-copy">
@@ -171,7 +155,6 @@
 
             </span>
 
-
             <h1>
 
                 Your race.<br>
@@ -180,14 +163,12 @@
 
             </h1>
 
-
             <p>
 
                 Train smarter, find your rhythm and make
                 every kilometer count.
 
             </p>
-
 
             <!-- MARATHON DISTANCE -->
 
@@ -207,7 +188,6 @@
 
             </div>
 
-
             <!-- MARATHON CAPTION -->
 
             <div class="model-caption">
@@ -217,7 +197,6 @@
                 <span>EVERY STEP COUNTS</span>
 
             </div>
-
 
             <!-- APPLICATION FEATURES -->
 
@@ -232,7 +211,6 @@
             </div>
 
         </div>
-
 
         <!-- HERO FOOTER -->
 
@@ -249,8 +227,6 @@
     </section>
 
 
-
-
     <!-- =================================================
          AUTHENTICATION SECTION
     ================================================== -->
@@ -260,7 +236,6 @@
 
         <div class="auth-card">
 
-
             <!-- LOGIN / SIGNUP TABS -->
 
             <div class="tabs"
@@ -268,28 +243,19 @@
                  aria-label="Account action">
 
                 <button
-
                     type="button"
-
                     class="tab active"
-
                     id="login-tab"
-
                     aria-pressed="true">
 
                     Log in
 
                 </button>
 
-
                 <button
-
                     type="button"
-
                     class="tab"
-
                     id="signup-tab"
-
                     aria-pressed="false">
 
                     Sign up
@@ -297,8 +263,6 @@
                 </button>
 
             </div>
-
-
 
             <!-- FORM HEADER -->
 
@@ -310,13 +274,11 @@
 
                 </p>
 
-
                 <h2 id="form-title">
 
                     Welcome back.
 
                 </h2>
-
 
                 <p id="form-description">
 
@@ -326,12 +288,9 @@
 
             </div>
 
-
-
             <!-- AUTHENTICATION FORM -->
 
             <form id="auth-form" method="post">
-
 
                 <!-- FULL NAME -->
 
@@ -346,26 +305,16 @@
                     </label>
 
                     <input
-
                         id="full-name"
-
                         name="name"
-
                         type="text"
-
                         autocomplete="name"
-
                         placeholder="Alex Runner"
-
                         maxlength="100"
-
                         disabled
-
                     >
 
                 </div>
-
-
 
                 <!-- EMAIL -->
 
@@ -378,24 +327,15 @@
                     </label>
 
                     <input
-
                         id="email"
-
                         name="email"
-
                         type="email"
-
                         autocomplete="email"
-
                         placeholder="you@example.com"
-
                         required
-
                     >
 
                 </div>
-
-
 
                 <!-- PASSWORD -->
 
@@ -410,31 +350,19 @@
                     <div class="password-wrap">
 
                         <input
-
                             id="password"
-
                             name="password"
-
                             type="password"
-
                             autocomplete="current-password"
-
                             placeholder="Enter your password"
-
                             required
-
                         >
 
                         <button
-
                             type="button"
-
                             class="show-password"
-
                             id="toggle-password"
-
                             aria-label="Show password"
-
                             aria-pressed="false">
 
                             Show
@@ -443,7 +371,6 @@
 
                     </div>
 
-
                     <small id="password-hint" hidden>
 
                         Use at least 8 characters.
@@ -451,8 +378,6 @@
                     </small>
 
                 </div>
-
-
 
                 <!-- CONFIRM PASSWORD -->
 
@@ -467,33 +392,21 @@
                     </label>
 
                     <input
-
                         id="confirm-password"
-
                         type="password"
-
                         autocomplete="new-password"
-
                         placeholder="Repeat your password"
-
                         disabled
-
                     >
 
                 </div>
 
-
-
                 <!-- SUBMIT BUTTON -->
 
                 <button
-
                     id="submit-button"
-
                     type="submit"
-
                     class="primary"
-
                     disabled>
 
                     Log in
@@ -502,27 +415,18 @@
 
                 </button>
 
-
-
                 <!-- STATUS MESSAGE -->
 
                 <p
-
                     id="status"
-
                     class="status"
-
                     role="status"
-
                     aria-live="polite"
-
                     hidden>
 
                 </p>
 
             </form>
-
-
 
             <!-- SWITCH BETWEEN LOGIN AND SIGNUP -->
 
@@ -535,11 +439,8 @@
                 </span>
 
                 <button
-
                     id="switch-mode"
-
                     class="text-button"
-
                     type="button">
 
                     Create an account
@@ -548,23 +449,17 @@
 
             </p>
 
-
-
             <!-- PROTOTYPE NOTICE -->
 
             <p class="privacy-note">
 
                 Development prototype.
 
-                Authentication is currently disabled.
-
-                Please do not enter real credentials.
+                Use a dedicated test account and a unique password.
 
             </p>
 
         </div>
-
-
 
         <!-- AUTHENTICATION FOOTER -->
 
@@ -587,13 +482,9 @@
 </main>
 
 
-
-
 <!-- =====================================================
      SCROLL CONTROLLED VIDEO
-
      Native JavaScript.
-     No external libraries.
 ====================================================== -->
 
 <script>

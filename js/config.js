@@ -1,33 +1,30 @@
-
 // Supabase configuration
 
-const SUPABASE_URL =
-    "https://YOUR_PROJECT_REF.supabase.co";
+const SUPABASE_URL = "https://iqrcbhqwkvuozuuawecj.supabase.co";
 
-const SUPABASE_PUBLISHABLE_KEY =
-    "YOUR_PUBLISHABLE_KEY";
+const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_uaqETDQRh9LBvTRE8u6IWA_caZMiTPI";
 
 let db = null;
 
 if (
     window.supabase &&
-    !SUPABASE_URL.includes("YOUR_PROJECT_REF") &&
-    !SUPABASE_PUBLISHABLE_KEY.includes("YOUR_PUBLISHABLE_KEY")
+    SUPABASE_URL.startsWith("https://") &&
+    SUPABASE_PUBLISHABLE_KEY.startsWith("sb_publishable_")
 ) {
-
     try {
-
         db = window.supabase.createClient(
             SUPABASE_URL,
             SUPABASE_PUBLISHABLE_KEY
         );
 
-    } catch (error) {
+        console.log("Supabase client initialized.");
 
+    } catch (error) {
         console.error(
             "Supabase configuration failed:",
             error.message
         );
-
     }
+} else {
+    console.error("Supabase configuration is missing or invalid.");
 }
