@@ -1,0 +1,2498 @@
+
+/* ============================================================
+   BMAINQUEST - LUNAR ECLIPSE
+   AI COACH PAGE
+============================================================ */
+
+.coach-layout,
+.coach-layout *,
+.coach-layout *::before,
+.coach-layout *::after,
+.app-header,
+.app-header *,
+.app-header *::before,
+.app-header *::after {
+    box-sizing: border-box;
+}
+
+.coach-layout [hidden] {
+    display: none !important;
+}
+
+/* ============================================================
+   01. SHARED NAVIGATION
+============================================================ */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    background: rgba(14, 13, 12, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.app-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+}
+
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    white-space: nowrap;
+    transition: color 0.2s,
+                background-color 0.2s,
+                border-color 0.2s;
+}
+
+.app-nav__icon {
+    display: block;
+    flex: 0 0 18px;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+}
+
+.app-nav__link:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.app-nav__link.active,
+.app-nav__link[aria-current="page"] {
+    color: var(--gold-light);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.16),
+        rgba(255, 181, 46, 0.08)
+    );
+    border-color: rgba(255, 181, 46, 0.35);
+    box-shadow: 0 0 20px rgba(255, 101, 0, 0.12);
+}
+
+.app-nav__link.active .app-nav__icon,
+.app-nav__link[aria-current="page"] .app-nav__icon {
+    color: var(--accent);
+}
+
+/* ============================================================
+   02. MAIN PAGE LAYOUT
+============================================================ */
+
+.coach-layout {
+    width: 100%;
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+    padding: 28px 24px 40px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 101, 0, 0.11),
+            transparent 55%
+        ),
+        var(--bg);
+}
+
+.coach-container {
+    width: 100%;
+    max-width: 1120px;
+    min-width: 0;
+    margin: 0 auto;
+}
+
+.coach-page-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-bottom: 22px;
+}
+
+.coach-page-header > div {
+    min-width: 0;
+}
+
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.coach-page-header h1 {
+    margin: 8px 0;
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.coach-page-header p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.coach-grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    gap: 20px;
+    min-width: 0;
+    animation: coachAppear 0.3s ease-out;
+}
+
+@keyframes coachAppear {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================================
+   03. CONNECTION STATUS
+============================================================ */
+
+.coach-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.connection-dot {
+    display: block;
+    flex: 0 0 8px;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--muted);
+}
+
+.coach-status.is-online {
+    color: var(--success, #91dfad);
+    border-color: rgba(145, 223, 173, 0.25);
+    background: rgba(145, 223, 173, 0.06);
+}
+
+.coach-status.is-online .connection-dot {
+    background: #91dfad;
+    box-shadow: 0 0 10px rgba(145, 223, 173, 0.5);
+}
+
+.coach-status.is-offline {
+    color: var(--error, #ff8585);
+    border-color: rgba(255, 133, 133, 0.25);
+    background: rgba(255, 80, 80, 0.06);
+}
+
+.coach-status.is-offline .connection-dot {
+    background: var(--error, #ff8585);
+}
+
+.coach-status.is-busy .connection-dot {
+    background: var(--gold);
+    animation: connectionPulse 1.4s infinite;
+}
+
+@keyframes connectionPulse {
+    0%, 100% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0.4;
+    }
+}
+
+/* ============================================================
+   04. SIDEBAR
+============================================================ */
+
+.coach-sidebar {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    min-width: 0;
+}
+
+.coach-card {
+    min-width: 0;
+    padding: 19px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+
+    background: linear-gradient(
+        155deg,
+        #181410,
+        #0e0d0c
+    );
+
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.23);
+}
+
+.coach-card h2 {
+    margin: 0 0 10px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.4;
+    letter-spacing: -0.02em;
+    overflow-wrap: anywhere;
+}
+
+.coach-card p {
+    margin: 0;
+    padding: 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   05. AI IDENTITY
+============================================================ */
+
+.coach-identity {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    padding: 24px 18px;
+    text-align: center;
+    border-color: rgba(255, 181, 46, 0.24);
+
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 101, 0, 0.16),
+            transparent 70%
+        ),
+        linear-gradient(
+            155deg,
+            #181410,
+            #0e0d0c
+        );
+}
+
+.coach-identity h2 {
+    margin: 0;
+    font-size: 21px;
+}
+
+.coach-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    height: 44px;
+    border: 1px solid rgba(255, 181, 46, 0.35);
+    border-radius: 13px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 101, 0, 0.23),
+        rgba(255, 181, 46, 0.08)
+    );
+
+    color: var(--gold-light);
+}
+
+.coach-avatar--large {
+    flex: 0 0 68px;
+    width: 68px;
+    height: 68px;
+    margin-bottom: 4px;
+    border-radius: 22px;
+
+    box-shadow:
+        0 0 25px rgba(255, 101, 0, 0.15),
+        inset 0 0 20px rgba(255, 181, 46, 0.05);
+}
+
+/* ============================================================
+   06. CAPABILITIES
+============================================================ */
+
+.coach-capabilities {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    margin: 14px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.coach-capabilities li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+}
+
+.coach-capabilities li > div {
+    min-width: 0;
+}
+
+.capability-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border: 1px solid rgba(255, 181, 46, 0.20);
+    border-radius: 9px;
+    background: rgba(255, 101, 0, 0.08);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.coach-capabilities strong {
+    display: block;
+    margin-bottom: 4px;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+.coach-capabilities p {
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* ============================================================
+   07. PROFILE CARD
+============================================================ */
+
+.coach-profile-card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.coach-profile-card h2 {
+    margin: 0;
+}
+
+.coach-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-height: 42px;
+    margin-top: 4px;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--gold-light);
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: border-color 0.2s,
+                background-color 0.2s;
+}
+
+.coach-secondary-button:hover {
+    border-color: rgba(255, 181, 46, 0.4);
+    background: var(--surface-hover, #231b14);
+}
+
+/* ============================================================
+   08. CHAT PANEL
+============================================================ */
+
+.chat-panel {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: 100%;
+    min-width: 0;
+    min-height: 560px;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 22px;
+    background: #100e0c;
+    box-shadow: 0 16px 45px rgba(0, 0, 0, 0.3);
+    text-align: left;
+}
+
+/* ============================================================
+   09. CHAT HEADER
+============================================================ */
+
+.chat-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    flex-shrink: 0;
+    gap: 14px;
+    margin: 0;
+    padding: 16px 20px;
+    border-bottom: 1px solid var(--line);
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.06),
+        transparent
+    );
+}
+
+.chat-header__identity {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+}
+
+.chat-header__identity > div:last-child {
+    min-width: 0;
+}
+
+.chat-header h2 {
+    margin: 0 0 4px;
+    color: var(--text);
+    font-size: 17px;
+    font-weight: 800;
+    line-height: 1.2;
+}
+
+.chat-header__identity span {
+    display: block;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.new-chat-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    width: auto;
+    min-height: 38px;
+    margin: 0;
+    padding: 8px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--gold-light);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s,
+                border-color 0.2s;
+}
+
+.new-chat-button:hover:not(:disabled) {
+    background: rgba(255, 101, 0, 0.08);
+    border-color: rgba(255, 181, 46, 0.4);
+}
+
+.new-chat-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   10. CHAT MESSAGES CONTAINER
+============================================================ */
+
+.chat-messages {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    gap: 20px;
+    width: 100%;
+    min-width: 0;
+    min-height: 280px;
+    height: clamp(280px, 46vh, 620px);
+    max-height: 620px;
+    margin: 0;
+    padding: 24px 20px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #493322 transparent;
+    text-align: left;
+}
+
+.chat-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.chat-messages::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.chat-messages::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #493322;
+}
+
+/* ============================================================
+   11. INDIVIDUAL MESSAGES
+============================================================ */
+
+.chat-messages .message {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: flex-start;
+    flex: 0 0 auto;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    border: none;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+    animation: messageAppear 0.2s ease-out;
+}
+
+@keyframes messageAppear {
+    from {
+        opacity: 0;
+        transform: translateY(4px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.message-avatar {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    min-width: 32px;
+    margin: 1px 0 0;
+    padding: 0;
+    border: 1px solid rgba(255, 181, 46, 0.3);
+    border-radius: 10px;
+    background: rgba(255, 101, 0, 0.1);
+    color: var(--gold-light);
+    font-size: 11px;
+    font-weight: 900;
+    line-height: 1;
+}
+
+.message-content {
+    display: flex;
+    flex: 0 1 auto;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: 5px;
+    width: fit-content;
+    min-width: 0;
+    max-width: min(85%, calc(100% - 42px));
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 0;
+    text-align: left;
+}
+
+.message-author {
+    display: block;
+    margin: 0;
+    padding: 0 3px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   12. MESSAGE BUBBLES
+============================================================ */
+
+.message-content .message-bubble {
+    display: block;
+    width: fit-content;
+    min-width: 0;
+    max-width: 100%;
+    height: auto;
+    min-height: 0;
+    margin: 0;
+    padding: 13px 16px;
+    border: 1px solid var(--line);
+    border-radius: 4px 15px 15px 15px;
+    background: #1b1713;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.65;
+    text-align: left;
+    text-indent: 0;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+/* Initial static HTML message:
+   Ignore source-code indentation and extra spaces. */
+
+.message-content .message-bubble--welcome {
+    white-space: normal;
+}
+
+.message-content .message-bubble p {
+    display: block;
+    width: auto;
+    height: auto;
+    min-height: 0;
+    margin: 0 0 10px;
+    padding: 0;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    text-align: left;
+    text-indent: 0;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.message-content .message-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.message-bubble strong {
+    font-weight: 800;
+    color: var(--gold-light);
+}
+
+/* USER MESSAGES */
+
+.chat-messages .message--user {
+    flex-direction: row-reverse;
+    justify-content: flex-start;
+}
+
+.message--user .message-content {
+    align-items: flex-end;
+}
+
+.message--user .message-author {
+    text-align: right;
+}
+
+.message--user .message-avatar {
+    border-color: rgba(255, 181, 46, 0.35);
+    background: var(--gradient);
+    color: #180d04;
+}
+
+.message--user .message-bubble {
+    border-color: rgba(255, 181, 46, 0.28);
+    border-radius: 15px 4px 15px 15px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.2),
+        rgba(255, 181, 46, 0.08)
+    );
+
+    color: var(--text);
+}
+
+/* ============================================================
+   13. SUGGESTED QUESTIONS
+============================================================ */
+
+.suggested-prompts {
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    padding: 14px 20px 18px;
+    border-top: 1px solid rgba(56, 42, 30, 0.5);
+}
+
+.suggested-prompts__title {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--muted);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: left;
+}
+
+.prompt-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+}
+
+.prompt-button {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    width: 100%;
+    min-width: 0;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--muted);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.45;
+    text-align: left;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+
+    transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.prompt-button > span:first-child {
+    min-width: 0;
+}
+
+.prompt-button > span:last-child {
+    flex-shrink: 0;
+    color: var(--gold);
+    font-size: 16px;
+}
+
+.prompt-button:hover:not(:disabled) {
+    color: var(--gold-light);
+    background: rgba(255, 101, 0, 0.08);
+    border-color: rgba(255, 181, 46, 0.35);
+}
+
+.prompt-button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   14. TYPING INDICATOR
+============================================================ */
+
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 10px;
+    margin: 0;
+    padding: 12px 20px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: left;
+}
+
+.typing-dots {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-shrink: 0;
+}
+
+.typing-dots span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--gold);
+    animation: typingBounce 1.2s infinite;
+}
+
+.typing-dots span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-dots span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+    0%, 60%, 100% {
+        opacity: 0.35;
+        transform: translateY(0);
+    }
+
+    30% {
+        opacity: 1;
+        transform: translateY(-4px);
+    }
+}
+
+/* ============================================================
+   15. ERROR MESSAGE
+============================================================ */
+
+.chat-error {
+    flex-shrink: 0;
+    margin: 8px 20px 12px;
+    padding: 12px 14px;
+    border: 1px solid rgba(255, 133, 133, 0.3);
+    border-radius: 12px;
+    background: rgba(255, 80, 80, 0.07);
+    color: var(--error, #ff8585);
+    font-size: 13px;
+    line-height: 1.6;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+/* ============================================================
+   16. INPUT FORM
+============================================================ */
+
+.chat-panel .chat-form {
+    display: flex;
+    flex: 0 0 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 9px;
+    width: 100%;
+    min-width: 0;
+    max-width: none;
+    margin: 0;
+    padding: 16px 20px 8px;
+    border: none;
+    border-top: 1px solid var(--line);
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+    text-align: left;
+}
+
+.chat-input-wrapper {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    padding: 7px;
+    border: 1px solid var(--line);
+    border-radius: 15px;
+    background: #1a1510;
+
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.chat-input-wrapper:focus-within {
+    border-color: rgba(255, 181, 46, 0.55);
+    box-shadow: 0 0 0 3px rgba(255, 181, 46, 0.08);
+}
+
+#chat-input {
+    display: block;
+    flex: 1 1 auto;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    max-height: 160px;
+    margin: 0;
+    padding: 11px 9px;
+    border: none;
+    border-radius: 8px;
+    outline: none;
+    box-shadow: none;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    text-align: left;
+    resize: none;
+    overflow-y: auto;
+}
+
+#chat-input:focus {
+    outline: none;
+    border: none;
+    box-shadow: none;
+    background: transparent;
+}
+
+#chat-input::placeholder {
+    color: var(--muted);
+    opacity: 0.8;
+}
+
+#chat-input:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   17. SEND BUTTON
+============================================================ */
+
+.send-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 44px;
+    width: 44px;
+    min-width: 44px;
+    max-width: 44px;
+    height: 44px;
+    min-height: 44px;
+    margin: 0;
+    padding: 0;
+    border: none;
+    border-radius: 11px;
+    background: var(--gradient);
+    color: #180d04;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(255, 101, 0, 0.2);
+    transition: opacity 0.2s,
+                transform 0.2s,
+                box-shadow 0.2s;
+}
+
+.send-button:hover:not(:disabled) {
+    transform: translateY(-1px);
+    box-shadow: 0 6px 20px rgba(255, 101, 0, 0.3);
+}
+
+.send-button:active:not(:disabled) {
+    transform: scale(0.96);
+}
+
+.send-button:disabled {
+    opacity: 0.35;
+    box-shadow: none;
+    cursor: not-allowed;
+}
+
+.send-button svg {
+    display: block;
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   18. INPUT FOOTER
+============================================================ */
+
+.chat-input-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+#character-count {
+    flex-shrink: 0;
+    font-variant-numeric: tabular-nums;
+}
+
+#character-count.is-limit {
+    color: var(--error, #ff8585);
+}
+
+.chat-panel .coach-disclaimer {
+    flex-shrink: 0;
+    width: 100%;
+    margin: 0;
+    padding: 4px 20px 14px;
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 1.6;
+    text-align: center;
+}
+
+/* ============================================================
+   19. ACCESSIBILITY
+============================================================ */
+
+.coach-layout button:focus-visible,
+.coach-layout a:focus-visible,
+.app-nav__link:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+/* ============================================================
+   20. RESPONSIVE - TABLET
+============================================================ */
+
+@media (max-width: 1050px) {
+
+    .coach-grid {
+        grid-template-columns: 225px minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .coach-card {
+        padding: 16px;
+    }
+
+    .coach-page-header h1 {
+        font-size: 30px;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .coach-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .chat-panel {
+        grid-row: 1;
+    }
+
+    .coach-sidebar {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        align-items: stretch;
+    }
+
+}
+
+/* ============================================================
+   21. RESPONSIVE - MOBILE
+============================================================ */
+
+@media (max-width: 780px) {
+
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    .app-header {
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: #0e0d0c;
+    }
+
+    .app-header__inner {
+        padding: 12px 16px;
+    }
+
+    .app-header .brand {
+        font-size: 20px;
+    }
+
+    .app-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 120;
+        display: grid;
+        grid-template-columns: repeat(5, minmax(0, 1fr));
+        gap: 4px;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(14, 13, 12, 0.97);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-nav__link {
+        flex-direction: column;
+        gap: 4px;
+        min-width: 0;
+        min-height: 52px;
+        padding: 6px 4px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 700;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .app-nav__icon {
+        flex: 0 0 20px;
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+    }
+
+    .app-nav__link.active::before,
+    .app-nav__link[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 22px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--gradient);
+    }
+
+    .coach-layout {
+        padding: 16px 14px 28px;
+    }
+
+    .coach-page-header {
+        align-items: flex-start;
+        gap: 12px;
+        margin-bottom: 16px;
+    }
+
+    .coach-page-header h1 {
+        font-size: 27px;
+    }
+
+    .coach-page-header p {
+        font-size: 13px;
+    }
+
+    .coach-status {
+        padding: 7px 11px;
+        font-size: 11px;
+    }
+
+    .coach-sidebar {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .coach-identity {
+        display: none;
+    }
+
+    .chat-panel {
+        min-height: 0;
+        border-radius: 18px;
+    }
+
+    .chat-header {
+        padding: 13px;
+    }
+
+    .chat-header h2 {
+        font-size: 16px;
+    }
+
+    .chat-messages {
+        min-height: 240px;
+        height: clamp(240px, 42vh, 460px);
+        max-height: 460px;
+        gap: 17px;
+        padding: 16px 12px;
+    }
+
+    .chat-messages .message {
+        gap: 8px;
+    }
+
+    .message-avatar {
+        flex: 0 0 28px;
+        width: 28px;
+        height: 28px;
+        min-width: 28px;
+        border-radius: 8px;
+    }
+
+    .message-content {
+        max-width: calc(100% - 36px);
+    }
+
+    .message-content .message-bubble {
+        padding: 11px 13px;
+        font-size: 13px;
+        line-height: 1.65;
+    }
+
+    .suggested-prompts {
+        padding: 12px 13px;
+    }
+
+    .prompt-button {
+        min-height: 44px;
+    }
+
+    .chat-panel .chat-form {
+        padding: 12px 13px 8px;
+    }
+
+    #chat-input {
+        font-size: 16px;
+    }
+
+    .typing-indicator {
+        padding: 10px 13px;
+    }
+
+    .chat-error {
+        margin-inline: 13px;
+    }
+
+    .chat-panel .coach-disclaimer {
+        padding: 4px 13px 13px;
+        font-size: 10px;
+    }
+
+    .chat-input-footer > span:first-child {
+        display: none;
+    }
+
+    .chat-input-footer {
+        justify-content: flex-end;
+    }
+
+}
+
+/* ============================================================
+   22. SMALL MOBILE SCREENS
+============================================================ */
+
+@media (max-width: 480px) {
+
+    .coach-page-header h1 {
+        font-size: 25px;
+    }
+
+    .chat-header {
+        gap: 9px;
+    }
+
+    .chat-header__identity {
+        gap: 9px;
+    }
+
+    .chat-header .coach-avatar {
+        flex: 0 0 36px;
+        width: 36px;
+        height: 36px;
+        border-radius: 11px;
+    }
+
+    .chat-header__identity span {
+        font-size: 11px;
+    }
+
+    .new-chat-button {
+        flex: 0 0 38px;
+        width: 38px;
+        height: 38px;
+        padding: 0;
+    }
+
+    .new-chat-button span {
+        display: none;
+    }
+
+    .prompt-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6px;
+    }
+
+    .prompt-button {
+        padding: 9px 11px;
+    }
+
+    .chat-input-wrapper {
+        gap: 6px;
+        padding: 6px;
+    }
+
+    .send-button {
+        flex: 0 0 42px;
+        width: 42px;
+        min-width: 42px;
+        height: 44px;
+    }
+
+}
+
+@media (max-width: 370px) {
+
+    .coach-layout {
+        padding: 14px 10px 26px;
+    }
+
+    .app-nav {
+        gap: 2px;
+        padding-inline: 4px;
+    }
+
+    .app-nav__link {
+        font-size: 10px;
+    }
+
+    .coach-page-header h1 {
+        font-size: 23px;
+    }
+
+    .chat-messages {
+        padding-inline: 10px;
+    }
+
+    .message-content .message-bubble {
+        padding: 10px 11px;
+    }
+
+}
+
+/* ============================================================
+   23. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .coach-layout *,
+    .coach-layout *::before,
+    .coach-layout *::after,
+    .app-header *,
+    .app-header *::before,
+    .app-header *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+}
+
+/* ============================================================
+   END OF AI COACH STYLESHEET
+   BMAINQUEST - PEACE N LOVE
+============================================================ */
+
+
+
+
+
+/* ============================================================
+   24. CONVERSATION HISTORY
+   BMAINQUEST - LUNAR ECLIPSE
+============================================================ */
+
+.coach-history-card {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-color: rgba(255, 181, 46, 0.24);
+}
+
+/* HISTORY SUMMARY */
+
+.history-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.history-summary::-webkit-details-marker {
+    display: none;
+}
+
+.history-summary::marker {
+    content: "";
+}
+
+.history-summary:hover {
+    color: var(--gold-light);
+    background: rgba(255, 101, 0, 0.06);
+}
+
+.history-summary > svg:first-child {
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+.history-summary > span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.history-chevron {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.2s;
+}
+
+.coach-history-card[open] .history-chevron {
+    transform: rotate(180deg);
+}
+
+.history-summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -4px;
+    border-radius: 16px;
+}
+
+/* HISTORY CONTENT */
+
+.history-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+}
+
+/* HISTORY TOOLBAR */
+
+.history-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.history-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* REFRESH BUTTON */
+
+.history-refresh-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid var(--line);
+    border-radius: 9px;
+    background: var(--surface);
+    color: var(--gold-light);
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.history-refresh-button:hover:not(:disabled) {
+    background: rgba(255, 101, 0, 0.1);
+    border-color: rgba(255, 181, 46, 0.4);
+}
+
+.history-refresh-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* HISTORY STATUS */
+
+.coach-history-card .history-status {
+    margin: 0;
+    padding: 10px 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.coach-history-card .history-status.is-error {
+    color: var(--error, #ff8585);
+}
+
+/* ============================================================
+   25. CONVERSATION LIST
+============================================================ */
+
+.conversation-list {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    width: 100%;
+    min-width: 0;
+    max-height: 340px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #493322 transparent;
+}
+
+.conversation-list:empty {
+    display: none;
+}
+
+.conversation-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.conversation-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.conversation-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #493322;
+}
+
+/* INDIVIDUAL CONVERSATION */
+
+.conversation-item {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 3px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: rgba(255, 255, 255, 0.015);
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.conversation-item:hover {
+    background: rgba(255, 101, 0, 0.045);
+    border-color: rgba(255, 181, 46, 0.22);
+}
+
+/* ACTIVE CONVERSATION */
+
+.conversation-item.is-active {
+    border-color: rgba(255, 181, 46, 0.45);
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.16),
+        rgba(255, 181, 46, 0.05)
+    );
+}
+
+/* OPEN CONVERSATION BUTTON */
+
+.conversation-open-button {
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1 1 auto;
+    gap: 9px;
+    width: auto;
+    min-width: 0;
+    min-height: 44px;
+    margin: 0;
+    padding: 7px;
+    border: none;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    font: inherit;
+    text-align: left;
+    box-shadow: none;
+    cursor: pointer;
+}
+
+.conversation-open-button:hover:not(:disabled) {
+    background: rgba(255, 181, 46, 0.06);
+    color: var(--gold-light);
+}
+
+.conversation-open-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.conversation-open-button:focus-visible {
+    outline-offset: -2px;
+}
+
+.conversation-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 17px;
+    width: 17px;
+    height: 17px;
+    color: var(--muted);
+}
+
+.conversation-icon svg {
+    display: block;
+    width: 17px;
+    height: 17px;
+}
+
+.conversation-item.is-active .conversation-icon {
+    color: var(--gold);
+}
+
+/* CONVERSATION TEXT */
+
+.conversation-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 5px;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.conversation-title {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.4;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.conversation-item.is-active .conversation-title {
+    color: var(--gold-light);
+}
+
+.conversation-date {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.3;
+}
+
+/* ============================================================
+   26. DELETE CONVERSATION BUTTON
+============================================================ */
+
+.conversation-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 36px;
+    width: 36px;
+    min-width: 36px;
+    height: 36px;
+    min-height: 36px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.conversation-delete-button svg {
+    display: block;
+    width: 16px;
+    height: 16px;
+    flex-shrink: 0;
+}
+
+.conversation-delete-button:hover:not(:disabled) {
+    color: var(--error, #ff8585);
+    background: rgba(255, 80, 80, 0.09);
+    border-color: rgba(255, 133, 133, 0.2);
+}
+
+.conversation-delete-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   27. HISTORY PRIVACY NOTICE
+============================================================ */
+
+.coach-history-card .history-privacy-note {
+    margin: 2px 0 0;
+    padding: 12px 3px 2px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.history-privacy-note a {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+.history-privacy-note a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   28. ACTIVE CHAT TITLE
+============================================================ */
+
+.chat-header__identity {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.chat-header__text {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+}
+
+.chat-header__identity .chat-conversation-title {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    overflow: hidden;
+    white-space: nowrap;
+    text-overflow: ellipsis;
+}
+
+.new-chat-button {
+    flex-shrink: 0;
+}
+
+/* ============================================================
+   29. HISTORY RESPONSIVE - TABLET
+============================================================ */
+
+@media (max-width: 1050px) {
+
+    .coach-history-card {
+        padding: 0;
+    }
+
+    .history-summary {
+        padding: 14px 12px;
+        font-size: 13px;
+    }
+
+    .history-content {
+        padding: 10px;
+    }
+
+    .conversation-open-button {
+        gap: 7px;
+    }
+
+}
+
+/* Put history above chat on smaller screens.
+   Other informational cards remain below chat. */
+
+@media (max-width: 900px) {
+
+    .coach-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .coach-sidebar {
+        display: contents;
+    }
+
+    .coach-sidebar > .coach-history-card {
+        grid-row: 1;
+        grid-column: 1 / -1;
+    }
+
+    .coach-grid > .chat-panel {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .conversation-list {
+        max-height: 260px;
+    }
+
+    .history-summary {
+        padding: 15px 16px;
+        font-size: 14px;
+    }
+
+    .history-content {
+        padding: 12px 14px;
+    }
+
+}
+
+/* ============================================================
+   30. HISTORY RESPONSIVE - MOBILE
+============================================================ */
+
+@media (max-width: 780px) {
+
+    .coach-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .coach-history-card {
+        border-radius: 15px;
+    }
+
+    .history-summary {
+        min-height: 52px;
+        padding: 13px;
+    }
+
+    .history-content {
+        padding: 10px;
+    }
+
+    .conversation-list {
+        max-height: 240px;
+    }
+
+    .conversation-item {
+        border-radius: 10px;
+    }
+
+    .conversation-open-button {
+        min-height: 48px;
+        padding: 9px;
+    }
+
+    .conversation-title {
+        font-size: 13px;
+    }
+
+    .conversation-date {
+        font-size: 11px;
+    }
+
+    .conversation-delete-button,
+    .history-refresh-button {
+        flex-basis: 44px;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .chat-header__identity .chat-conversation-title {
+        font-size: 11px;
+    }
+
+    .history-summary {
+        font-size: 13px;
+    }
+
+}
+
+/* ============================================================
+   END OF CONVERSATION HISTORY STYLES
+   BMAINQUEST - PEACE N LOVE
+============================================================ */
+
+/* ============================================================
+   31. LONG-TERM AI MEMORY
+   BMAINQUEST - LUNAR ECLIPSE
+============================================================ */
+
+.coach-memory-card {
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border-color: rgba(255, 181, 46, 0.24);
+}
+
+/* MEMORY SUMMARY */
+
+.memory-summary {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-height: 54px;
+    padding: 16px;
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 800;
+    line-height: 1.4;
+    list-style: none;
+    cursor: pointer;
+    user-select: none;
+
+    transition:
+        background-color 0.2s,
+        color 0.2s;
+}
+
+.memory-summary::-webkit-details-marker {
+    display: none;
+}
+
+.memory-summary::marker {
+    content: "";
+}
+
+.memory-summary:hover {
+    color: var(--gold-light);
+    background: rgba(255, 101, 0, 0.06);
+}
+
+.memory-summary > svg:first-child {
+    flex-shrink: 0;
+    color: var(--gold);
+}
+
+.memory-summary > span {
+    flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.memory-chevron {
+    flex-shrink: 0;
+    color: var(--muted);
+    transition: transform 0.2s;
+}
+
+.coach-memory-card[open] .memory-chevron {
+    transform: rotate(180deg);
+}
+
+.memory-summary:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: -4px;
+    border-radius: 16px;
+}
+
+/* ============================================================
+   32. MEMORY CONTENT
+============================================================ */
+
+.memory-content {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    min-width: 0;
+    padding: 12px;
+    border-top: 1px solid var(--line);
+}
+
+.memory-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    min-width: 0;
+}
+
+.memory-label {
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+/* ============================================================
+   33. MEMORY PRIVACY STATUS
+============================================================ */
+
+.coach-memory-card .memory-privacy-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.memory-privacy-status::before {
+    content: "";
+    display: block;
+    flex: 0 0 7px;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: currentColor;
+}
+
+/* MEMORY ENABLED */
+
+.coach-memory-card .memory-privacy-status.is-enabled {
+    color: var(--success, #91dfad);
+    border-color: rgba(145, 223, 173, 0.25);
+    background: rgba(145, 223, 173, 0.05);
+}
+
+/* MEMORY DISABLED */
+
+.coach-memory-card .memory-privacy-status.is-disabled {
+    color: var(--muted);
+    border-color: var(--line);
+    background: var(--panel);
+}
+
+/* MEMORY PRIVACY ERROR */
+
+.coach-memory-card .memory-privacy-status.is-error {
+    color: var(--error, #ff8585);
+    border-color: rgba(255, 133, 133, 0.25);
+    background: rgba(255, 80, 80, 0.05);
+}
+
+/* LOADING AND EMPTY STATE */
+
+.coach-memory-card .memory-status {
+    margin: 0;
+    padding: 10px 4px;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    text-align: center;
+}
+
+.coach-memory-card .memory-status.is-error {
+    color: var(--error, #ff8585);
+}
+
+/* ============================================================
+   34. LONG-TERM MEMORY LIST
+============================================================ */
+
+.memory-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    max-height: 340px;
+    margin: 0;
+    padding: 3px;
+    list-style: none;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #493322 transparent;
+}
+
+.memory-list:empty {
+    display: none;
+}
+
+.memory-list::-webkit-scrollbar {
+    width: 5px;
+}
+
+.memory-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.memory-list::-webkit-scrollbar-thumb {
+    border-radius: 999px;
+    background: #493322;
+}
+
+/* INDIVIDUAL MEMORY ITEM */
+
+.memory-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+    padding: 11px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.045),
+        rgba(255, 255, 255, 0.01)
+    );
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.memory-item:hover {
+    border-color: rgba(255, 181, 46, 0.25);
+}
+
+.memory-info {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+/* MEMORY CATEGORY */
+
+.memory-category {
+    display: block;
+    color: var(--gold-light);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    line-height: 1.5;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+}
+
+/* MEMORY TEXT */
+
+.coach-memory-card .memory-text {
+    display: block;
+    margin: 0;
+    padding: 0;
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1.65;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+/* MEMORY DATE */
+
+.memory-date {
+    display: block;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+/* ============================================================
+   35. DELETE INDIVIDUAL MEMORY
+============================================================ */
+
+.memory-delete-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: 0 0 32px;
+    width: 32px;
+    min-width: 32px;
+    height: 32px;
+    min-height: 32px;
+    margin: 0;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    background: transparent;
+    color: var(--muted);
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.memory-delete-button svg {
+    display: block;
+    flex-shrink: 0;
+    width: 16px;
+    height: 16px;
+}
+
+.memory-delete-button:hover:not(:disabled) {
+    color: var(--error, #ff8585);
+    background: rgba(255, 80, 80, 0.09);
+    border-color: rgba(255, 133, 133, 0.2);
+}
+
+.memory-delete-button:disabled {
+    opacity: 0.35;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   36. CLEAR ALL MEMORY
+============================================================ */
+
+.clear-memory-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    min-height: 42px;
+    margin: 0;
+    padding: 10px 12px;
+    border: 1px solid rgba(255, 133, 133, 0.25);
+    border-radius: 10px;
+    background: rgba(255, 80, 80, 0.045);
+    color: var(--error, #ff8585);
+    font: inherit;
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    box-shadow: none;
+    cursor: pointer;
+
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.clear-memory-button:hover:not(:disabled) {
+    background: rgba(255, 80, 80, 0.12);
+    border-color: rgba(255, 133, 133, 0.45);
+}
+
+.clear-memory-button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* ============================================================
+   37. MEMORY PRIVACY NOTICE
+============================================================ */
+
+.coach-memory-card .memory-privacy-note {
+    margin: 2px 0 0;
+    padding: 12px 3px 2px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 11px;
+    line-height: 1.65;
+}
+
+.memory-privacy-note a {
+    color: var(--gold-light);
+    text-decoration: none;
+}
+
+.memory-privacy-note a:hover {
+    text-decoration: underline;
+}
+
+/* ============================================================
+   38. MEMORY RESPONSIVE - TABLET
+============================================================ */
+
+@media (max-width: 1050px) {
+
+    .coach-memory-card {
+        padding: 0;
+    }
+
+    .memory-summary {
+        padding: 14px 12px;
+        font-size: 13px;
+    }
+
+    .memory-content {
+        padding: 10px;
+    }
+
+}
+
+/* HISTORY AND MEMORY ABOVE CHAT */
+
+@media (max-width: 900px) {
+
+    .coach-sidebar > .coach-history-card {
+        grid-row: 1;
+        grid-column: 1 / -1;
+    }
+
+    .coach-sidebar > .coach-memory-card {
+        grid-row: 2;
+        grid-column: 1 / -1;
+    }
+
+    .coach-grid > .chat-panel {
+        grid-row: 3;
+        grid-column: 1 / -1;
+    }
+
+    .memory-summary {
+        padding: 15px 16px;
+        font-size: 14px;
+    }
+
+    .memory-content {
+        padding: 12px 14px;
+    }
+
+    .memory-list {
+        max-height: 260px;
+    }
+
+}
+
+/* ============================================================
+   39. MEMORY RESPONSIVE - MOBILE
+============================================================ */
+
+@media (max-width: 780px) {
+
+    .coach-memory-card {
+        border-radius: 15px;
+    }
+
+    .memory-summary {
+        min-height: 52px;
+        padding: 13px;
+    }
+
+    .memory-content {
+        padding: 10px;
+    }
+
+    .memory-list {
+        max-height: 240px;
+    }
+
+    .memory-item {
+        padding: 12px;
+    }
+
+    .coach-memory-card .memory-text {
+        font-size: 13px;
+    }
+
+    .memory-category {
+        font-size: 11px;
+    }
+
+    .memory-date {
+        font-size: 11px;
+    }
+
+    .memory-delete-button {
+        flex-basis: 44px;
+        width: 44px;
+        min-width: 44px;
+        height: 44px;
+        min-height: 44px;
+    }
+
+    .clear-memory-button {
+        min-height: 44px;
+    }
+
+}
+
+@media (max-width: 480px) {
+
+    .memory-summary {
+        font-size: 13px;
+    }
+
+}
+
+/* ============================================================
+   END OF LONG-TERM MEMORY STYLES
+   BMAINQUEST - PEACE N LOVE
+============================================================ */
