@@ -1,170 +1,334 @@
-/* ============================================================
-   BMAINQUEST - LUNAR ECLIPSE
-   TRAINING PAGE STYLESHEET (css/training.css)
-============================================================ */
+<!DOCTYPE html>
+<html lang="sr">
 
-.belgrade-map {
-    width: 100%;
-    height: 360px;
-    margin-top: 14px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--panel);
-    z-index: 1;
-}
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080808">
+    <title>BMainQuest | Trening</title>
 
-.tracker-meta-strip {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 12px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 13px;
-}
+    <!-- LEAFLET MAPA (BESPLATNA, BEZ API KLJUČA) -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
 
-.tracker-meta-strip strong {
-    color: var(--text);
-}
+    <!-- LOCAL CSS -->
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/home.css">
+    <link rel="stylesheet" href="css/training.css">
 
-.tracker-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px;
-}
+    <!-- LEAFLET + SUPABASE SDK -->
+    <script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-.tracker-controls .action-primary {
-    width: auto;
-    min-height: 46px;
-    margin-top: 0;
-    padding: 11px 18px;
-    font-size: 14px;
-}
+    <!-- LOCAL JAVASCRIPT -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/training.js"></script>
+</head>
 
-.manual-trigger-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 18px 22px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: linear-gradient(155deg, #181410, #0e0d0c);
-}
+<body>
 
-.manual-trigger-bar h2 {
-    margin: 0 0 4px;
-    color: var(--text);
-    font-size: 19px;
-    font-weight: 800;
-}
+    <!-- =====================================
+         ZAJEDNIČKA NAVIGACIJA
+    ====================================== -->
+    <header class="app-header">
+        <div class="app-header__inner">
+            <a class="brand" href="home.html">
+                <span class="brand-icon" aria-hidden="true"></span>
+                BMAINQUEST<span class="brand-dot">.</span>
+            </a>
 
-.manual-drawer {
-    margin-top: 12px;
-}
+            <nav class="app-nav" aria-label="Glavna navigacija">
+                <a class="app-nav__link" href="home.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20h14V9.5"></path>
+                    </svg>
+                    <span>Početna</span>
+                </a>
 
-.training-form .field-grid {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 14px;
-}
+                <a class="app-nav__link active" href="training.html" aria-current="page">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Trening</span>
+                </a>
 
-.training-form .field {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
+                <a class="app-nav__link" href="coach.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 0 0 1 4 4z"></path>
+                    </svg>
+                    <span>AI Trener</span>
+                </a>
 
-.training-form .field--full {
-    grid-column: 1 / -1;
-}
+                <a class="app-nav__link" href="marathon.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    <span>Maraton</span>
+                </a>
 
-.training-form label {
-    color: var(--text);
-    font-size: 13px;
-    font-weight: 700;
-}
+                <a class="app-nav__link" href="profil.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
+                    </svg>
+                    <span>Profil</span>
+                </a>
+            </nav>
+        </div>
+    </header>
 
-.training-form input,
-.training-form select,
-.training-form textarea {
-    width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-    color: var(--text);
-    font: inherit;
-    font-size: 14px;
-    transition:
-        border-color 0.2s,
-        background-color 0.2s,
-        box-shadow 0.2s;
-}
+    <!-- =====================================
+         STRANICA TRENINGA
+    ====================================== -->
+    <main class="home-layout">
+        <div class="dashboard">
 
-.training-form textarea {
-    min-height: 80px;
-    resize: vertical;
-}
+            <p id="training-status"
+               class="status"
+               role="status"
+               aria-live="polite">
+                Provera sesije i učitavanje treninga…
+            </p>
 
-.training-form input:focus,
-.training-form select:focus,
-.training-form textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: var(--surface);
-    box-shadow: 0 0 0 3px rgba(255, 181, 46, 0.14);
-}
+            <div id="training-content" hidden>
 
-.form-actions-row {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 16px;
-}
+                <!-- OBAVEŠTENJE AKO NIJE DOZVOLJENA LOKACIJA ILI PRIKUPLJANJE PODATAKA -->
+                <div id="privacy-notice" class="dashboard-banner" hidden>
+                    <div class="dashboard-banner__text">
+                        <strong id="privacy-notice-title">Dozvole privatnosti</strong>
+                        <span id="privacy-notice-desc">
+                            Proveri dozvole za lokaciju i čuvanje treninga na svom profilu.
+                        </span>
+                    </div>
+                    <a class="btn-secondary" href="profil.html">Podešavanja na profilu →</a>
+                </div>
 
-.form-actions-row .action-primary {
-    flex: 1;
-    min-width: 200px;
-    min-height: 48px;
-    margin-top: 0;
-}
+                <!-- 1. STATISTIKA O OVOM TRENINGU -->
+                <section class="dash-section" aria-labelledby="live-stats-heading">
+                    <div class="section-head">
+                        <h2 id="live-stats-heading">Statistika ovog treninga</h2>
+                        <a class="text-button" href="home.html">← Nazad na početnu</a>
+                    </div>
 
-.session-item--clickable {
-    cursor: pointer;
-    transition:
-        border-color 0.2s,
-        background-color 0.2s,
-        transform 0.2s;
-}
+                    <div class="stats-grid">
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Distanca</span>
+                            <strong class="stat-value" id="live-distance">0.00 km</strong>
+                            <span class="stat-sub">Pređeno u ovom treningu</span>
+                        </article>
 
-.session-item--clickable:hover,
-.session-item--clickable:focus-visible {
-    border-color: rgba(255, 181, 46, 0.45);
-    background: var(--surface);
-    transform: translateY(-1px);
-    outline: none;
-}
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Vreme trajanja</span>
+                            <strong class="stat-value" id="live-elapsed">00:00</strong>
+                            <span class="stat-sub">Aktivno vreme</span>
+                        </article>
 
-@media (max-width: 780px) {
-    .belgrade-map {
-        height: 290px;
-    }
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">Trenutni tempo</span>
+                            <strong class="stat-value" id="live-pace">--:-- /km</strong>
+                            <span class="stat-sub">Prosek trenutnog trčanja</span>
+                        </article>
 
-    .manual-trigger-bar {
-        flex-direction: column;
-        align-items: stretch;
-    }
+                        <article class="dash-card stat-card">
+                            <span class="stat-label">GPS tačke</span>
+                            <strong class="stat-value" id="live-points-count">0</strong>
+                            <span class="stat-sub" id="live-gps-state">Čeka pokretanje</span>
+                        </article>
+                    </div>
+                </section>
 
-    .training-form .field-grid {
-        grid-template-columns: 1fr;
-    }
-}
+                <!-- 2. LIVE PRAĆENJE LOKACIJE + MAPA BEOGRADA -->
+                <section class="dash-card tracker-section" aria-labelledby="tracker-heading">
+                    <div class="card-header">
+                        <div>
+                            <span class="card-kicker">Beograd · GPS uživo</span>
+                            <h2 id="tracker-heading">Praćenje lokacije na mapi</h2>
+                        </div>
+                        <span class="badge" id="gps-permission-badge">Provera dozvole…</span>
+                    </div>
+
+                    <p class="goal-meta" id="gps-helper-text">
+                        Mapa je centrirana na Beograd. Pokreni praćenje kada je uključena dozvola za lokaciju na profilu.
+                    </p>
+
+                    <div id="belgrade-map" class="belgrade-map" aria-label="Mapa Beograda sa praćenjem lokacije"></div>
+
+                    <div class="tracker-meta-strip">
+                        <span>Lat: <strong id="live-lat">—</strong></span>
+                        <span>Lng: <strong id="live-lng">—</strong></span>
+                        <span>Preciznost: <strong id="live-accuracy">—</strong></span>
+                    </div>
+
+                    <div class="tracker-controls">
+                        <button id="btn-start-gps" class="primary action-primary" type="button">
+                            Pokreni praćenje
+                        </button>
+                        <button id="btn-stop-gps" class="btn-secondary" type="button" disabled>
+                            Zaustavi
+                        </button>
+                        <button id="btn-save-gps-run" class="btn-secondary" type="button" disabled>
+                            Sačuvaj ovaj GPS trening
+                        </button>
+                    </div>
+                </section>
+
+                <!-- 3. DUGME ZA MANUELNI UNOS (FORMA SE OTVARA TEK NA KLIK) -->
+                <section class="dash-section manual-trigger-section" aria-labelledby="manual-toggle-heading">
+                    <div class="manual-trigger-bar">
+                        <div>
+                            <h2 id="manual-toggle-heading">Ručni unos treninga</h2>
+                            <span class="section-note">Unesi podatke ručno ako nisi koristio GPS ili želiš dodatni zapis.</span>
+                        </div>
+                        <button id="btn-toggle-manual" class="btn-secondary" type="button" aria-expanded="false" aria-controls="manual-drawer">
+                            Ručni unos treninga
+                        </button>
+                    </div>
+
+                    <div id="manual-drawer" class="dash-card manual-drawer" hidden>
+                        <form id="manual-training-form" class="training-form" novalidate>
+                            <div class="field-grid">
+                                <div class="field">
+                                    <label for="training-type">Tip treninga *</label>
+                                    <select id="training-type" name="training_type">
+                                        <option value="easy_run">Lagano trčanje</option>
+                                        <option value="long_run">Dužina</option>
+                                        <option value="tempo_run">Tempo trčanje</option>
+                                        <option value="interval">Intervalni trening</option>
+                                        <option value="recovery_run">Trčanje oporavka</option>
+                                        <option value="marathon">Maraton</option>
+                                        <option value="free_run">Slobodno trčanje</option>
+                                        <option value="rest">Dan odmora</option>
+                                    </select>
+                                </div>
+
+                                <div class="field">
+                                    <label for="started-at">Datum i vreme početka *</label>
+                                    <input id="started-at" name="started_at" type="datetime-local">
+                                </div>
+
+                                <div class="field">
+                                    <label for="distance-km">Distanca (km) *</label>
+                                    <input id="distance-km"
+                                           name="distance_km"
+                                           type="number"
+                                           min="0"
+                                           max="300"
+                                           step="0.01"
+                                           placeholder="npr. 10.0">
+                                </div>
+
+                                <div class="field">
+                                    <label for="duration-input">Trajanje (mm:ss ili hh:mm:ss) *</label>
+                                    <input id="duration-input"
+                                           name="duration"
+                                           type="text"
+                                           placeholder="npr. 52:30 ili 01:45:00">
+                                </div>
+
+                                <div class="field">
+                                    <label for="avg-pace-input">Prosečan tempo (mm:ss /km, opciono)</label>
+                                    <input id="avg-pace-input"
+                                           name="avg_pace"
+                                           type="text"
+                                           placeholder="Računa se automatski ako je prazno">
+                                </div>
+
+                                <div class="field">
+                                    <label for="calories-input">Kalorije (kcal, opciono)</label>
+                                    <input id="calories-input"
+                                           name="calories"
+                                           type="number"
+                                           min="0"
+                                           max="20000"
+                                           step="1"
+                                           placeholder="npr. 640">
+                                </div>
+
+                                <div class="field">
+                                    <label for="avg-hr-input">Prosečan puls (bpm, opciono)</label>
+                                    <input id="avg-hr-input"
+                                           name="avg_hr"
+                                           type="number"
+                                           min="30"
+                                           max="240"
+                                           step="1"
+                                           placeholder="npr. 152">
+                                </div>
+
+                                <div class="field">
+                                    <label for="max-hr-input">Maksimalan puls (bpm, opciono)</label>
+                                    <input id="max-hr-input"
+                                           name="max_hr"
+                                           type="number"
+                                           min="30"
+                                           max="240"
+                                           step="1"
+                                           placeholder="npr. 176">
+                                </div>
+
+                                <div class="field field--full">
+                                    <label for="notes-input">Beleške (opciono)</label>
+                                    <textarea id="notes-input"
+                                              name="notes"
+                                              rows="3"
+                                              maxlength="1000"
+                                              placeholder="Ruta u Beogradu, osećaj, vreme..."></textarea>
+                                </div>
+                            </div>
+
+                            <div class="form-actions-row">
+                                <button id="save-session-btn" class="primary action-primary" type="submit">
+                                    Sačuvaj trening
+                                </button>
+                                <button id="reset-session-btn" class="btn-secondary" type="button">
+                                    Obriši polja
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <p id="form-feedback" class="status" role="status" aria-live="polite" hidden></p>
+                </section>
+
+                <!-- DETALJI IZABRANOG TRENINGA (KADA SE DOĐE SA POČETNE ILI KLIKNE NA TRENING) -->
+                <section id="selected-session-section" class="dash-section" hidden aria-labelledby="selected-heading">
+                    <div class="section-head">
+                        <h2 id="selected-heading">Detalji treninga</h2>
+                        <button id="close-selected-btn" class="text-button" type="button">Sakrij</button>
+                    </div>
+                    <article class="dash-card" id="selected-session-card"></article>
+                </section>
+
+                <!-- KRATKA LISTA PRETHODNIH TRENINGA POVEZANA SA POČETNOM -->
+                <section class="dash-section" aria-labelledby="history-heading">
+                    <div class="section-head">
+                        <h2 id="history-heading">Prethodni treninzi</h2>
+                        <span class="section-note" id="sessions-count-label">0 treninga</span>
+                    </div>
+
+                    <div class="dash-card">
+                        <div id="sessions-empty" class="empty-state">
+                            <p>Još uvek nema sačuvanih treninga.</p>
+                        </div>
+                        <ul class="session-list" id="all-sessions-list" hidden></ul>
+                    </div>
+                </section>
+
+                <!-- ODJAVA -->
+                <footer class="account-bar">
+                    <span class="account-email" id="account-email">Prijavljen korisnik</span>
+                    <button class="btn-logout" id="logout" type="button">
+                        Odjavi se
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </footer>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>
