@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="sr-Latn">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1, viewport-fit=cover">
+
+    <meta name="theme-color" content="#080808">
+
+    <title>BMainQuest | Maraton</title>
+
+    <!-- LOCAL CSS -->
+    <link rel="stylesheet" href="css/style.css">
+
+    <!-- LEAFLET MAP CSS -->
+    <link rel="stylesheet"
+          href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+          integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
+          crossorigin="">
+
+    <link rel="stylesheet" href="css/marathon.css">
+
+    <!-- SUPABASE JAVASCRIPT SDK -->
+    <script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- LEAFLET MAP LIBRARY -->
+    <script defer
+            src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+            integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
+            crossorigin=""></script>
+
+    <!-- LOCAL JAVASCRIPT -->
+    <script defer src="js/config.js"></script>
+    <script defer src="js/marathon.js"></script>
+
+</head>
+
+<body>
+
+    <!-- =====================================
+         SHARED NAVIGATION
+    ====================================== -->
+    <header class="app-header">
+        <div class="app-header__inner">
+            <a class="brand" href="home.html">
+                <span class="brand-icon" aria-hidden="true"></span>
+                BMAINQUEST<span class="brand-dot">.</span>
+            </a>
+
+            <nav class="app-nav" aria-label="Glavna navigacija">
+                <a class="app-nav__link" href="home.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M3 10.5L12 3l9 7.5"></path>
+                        <path d="M5 9.5V20h14V9.5"></path>
+                    </svg>
+                    <span>Početna</span>
+                </a>
+
+                <a class="app-nav__link" href="training.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+                    </svg>
+                    <span>Trening</span>
+                </a>
+
+                <a class="app-nav__link" href="coach.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
+                    </svg>
+                    <span>AI trener</span>
+                </a>
+
+                <a class="app-nav__link active" href="marathon.html" aria-current="page">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
+                        <line x1="4" y1="22" x2="4" y2="15"></line>
+                    </svg>
+                    <span>Maraton</span>
+                </a>
+
+                <a class="app-nav__link" href="profil.html">
+                    <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="8" r="4"></circle>
+                        <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
+                    </svg>
+                    <span>Profil</span>
+                </a>
+
+            </nav>
+        </div>
+    </header>
+
+    <!-- =====================================
+         MARATHON PAGE
+    ====================================== -->
+    <main class="marathon-layout">
+        <div class="marathon-page">
+
+            <!-- SESSION / ERROR STATUS -->
+            <p id="marathon-status"
+               class="status"
+               role="status"
+               aria-live="polite">
+                Provera korisničke sesije…
+            </p>
+
+            <noscript>
+                <p class="status error">Za praćenje maratona potrebno je uključiti JavaScript.</p>
+            </noscript>
+
+            <!-- AUTHENTICATED CONTENT -->
+            <div id="marathon-content" hidden>
+
+                <!-- RESTORE INTERRUPTED SESSION -->
+                <div id="restore-banner" class="notice-banner" role="region" aria-labelledby="restore-title" hidden>
+                    <div class="notice-banner__text">
+                        <strong id="restore-title">Pronađena je prekinuta maratonska sesija</strong>
+                        <span id="restore-desc"></span>
+                    </div>
+                    <div class="notice-banner__actions">
+                        <button class="btn-secondary" id="restore-continue" type="button">Nastavi</button>
+                        <button class="text-button" id="restore-discard" type="button">Odbaci</button>
+                    </div>
+                </div>
+
+                <!-- RACE HEADER -->
+                <section class="dash-card race-hero" aria-labelledby="race-heading">
+                    <div class="race-hero__top">
+                        <span class="eyebrow">Maratonski režim</span>
+                        <div class="race-hero__badges">
+                            <span class="badge sim-badge" id="sim-badge" hidden>Simulacija · testni podaci</span>
+                            <span class="badge" id="session-badge" data-phase="ready">Spremno</span>
+                        </div>
+                    </div>
+
+                    <h1 id="race-heading">Maraton uživo</h1>
+
+                    <div class="race-picker">
+                        <label class="field-label" for="marathon-select">Trka</label>
+                        <select id="marathon-select" class="race-select">
+                            <option value="">Učitavanje maratona…</option>
+                        </select>
+                    </div>
+
+                    <p class="race-meta" id="race-meta"></p>
+                    <p class="race-description" id="race-description" hidden></p>
+                </section>
+
+                <!-- PRIVACY NOTICE -->
+                <div id="privacy-notice" class="notice-banner notice-banner--warn" role="note" hidden>
+                    <div class="notice-banner__text">
+                        <strong id="privacy-notice-title"></strong>
+                        <span id="privacy-notice-desc"></span>
+                    </div>
+                    <a class="btn-secondary" href="profil.html">Podešavanja privatnosti →</a>
+                </div>
+
+                <!-- LIVE PROGRESS -->
+                <section class="dash-card progress-card" aria-labelledby="progress-heading">
+                    <div class="card-header">
+                        <h2 id="progress-heading">Pređeno</h2>
+                        <span class="card-kicker" id="progress-source">Napredak po GPS distanci</span>
+                    </div>
+
+                    <div class="big-reading">
+                        <span class="big-reading__value" id="m-distance">0,00</span>
+                        <span class="big-reading__unit">km</span>
+                    </div>
+
+                    <div class="progress-track"
+                         role="progressbar"
+                         id="m-progressbar"
+                         aria-label="Napredak ka cilju"
+                         aria-valuemin="0"
+                         aria-valuemax="100"
+                         aria-valuenow="0">
+                        <div class="progress-fill" id="m-progress-fill"></div>
+                    </div>
+
+                    <div class="progress-summary">
+                        <span id="m-percent">0% trase</span>
+                        <span id="m-remaining">Preostalo: 42,20 km</span>
+                    </div>
+                </section>
+
+                <!-- METRICS -->
+                <section class="metrics-grid" aria-label="Metrike trke">
+                    <article class="dash-card metric-card">
+                        <span class="stat-label">Proteklo vreme</span>
+                        <span class="stat-value" id="m-elapsed">00:00:00</span>
+                        <span class="stat-sub">Aktivno vreme, bez pauza</span>
+                    </article>
+
+                    <article class="dash-card metric-card">
+                        <span class="stat-label">Trenutni tempo</span>
+                        <span class="stat-value" id="m-current-pace">—</span>
+                        <span class="stat-sub" id="m-current-speed">Brzina: — km/h</span>
+                    </article>
+
+                    <article class="dash-card metric-card">
+                        <span class="stat-label">Prosečan tempo</span>
+                        <span class="stat-value" id="m-average-pace">—</span>
+                        <span class="stat-sub" id="m-average-speed">Prosečna brzina: — km/h</span>
+                    </article>
+
+                    <article class="dash-card metric-card">
+                        <span class="stat-label">Procena završetka</span>
+                        <span class="stat-value" id="m-estimate">—</span>
+                        <span class="stat-sub">Ukupno vreme, na osnovu prosečnog tempa</span>
+                    </article>
+
+                    <article class="dash-card metric-card metric-card--water">
+                        <span class="stat-label">Sledeća stanica za vodu</span>
+                        <span class="stat-value" id="m-water">—</span>
+                        <span class="stat-sub" id="m-water-name">Nema podataka o stanicama</span>
+                    </article>
+                </section>
+
+                <!-- CONTROLS -->
+                <section class="dash-card control-card" aria-labelledby="controls-heading">
+                    <div class="card-header">
+                        <h2 id="controls-heading">Kontrole</h2>
+                    </div>
+
+                    <fieldset class="mode-switch" id="mode-fieldset">
+                        <legend class="field-label">Izvor podataka</legend>
+
+                        <div class="mode-switch__options">
+                            <label class="mode-option">
+                                <input type="radio" name="tracking-mode" value="gps" checked>
+                                <span>GPS uređaja</span>
+                            </label>
+
+                            <label class="mode-option">
+                                <input type="radio" name="tracking-mode" value="sim">
+                                <span>Simulacija</span>
+                            </label>
+                        </div>
+
+                        <div class="sim-options" id="sim-options" hidden>
+                            <label class="field-label" for="sim-rate">Brzina simulacije</label>
+                            <select id="sim-rate" class="race-select">
+                                <option value="1">1× (realno vreme)</option>
+                                <option value="10" selected>10× ubrzano</option>
+                                <option value="30">30× ubrzano</option>
+                            </select>
+                            <p class="field-hint">Simulacija koristi izmišljene testne podatke (tempo 5:30 /km) i služi samo za demonstraciju.</p>
+                        </div>
+                    </fieldset>
+
+                    <div class="control-buttons">
+                        <button class="primary control-main" id="btn-start" type="button">Pokreni praćenje</button>
+                        <button class="btn-secondary control-finish" id="btn-finish" type="button" disabled>Završi maraton</button>
+                    </div>
+
+                    <p class="gps-line" id="gps-line" data-tone="neutral" role="status" aria-live="polite">GPS nije aktivan.</p>
+                    <p class="field-hint" id="wake-line">Tokom trke drži stranicu otvorenom i ekran uključenim. Pregledač može pauzirati GPS kada je ekran zaključan.</p>
+                </section>
+
+                <!-- FINISH SUMMARY -->
+                <section class="dash-card summary-card" id="summary-section" aria-labelledby="summary-heading" hidden>
+                    <div class="card-header">
+                        <h2 id="summary-heading">Rezime maratona</h2>
+                        <span class="badge" id="summary-badge">Završeno</span>
+                    </div>
+
+                    <dl class="detail-list" id="summary-list"></dl>
+
+                    <p class="status" id="summary-feedback" role="status" aria-live="polite" hidden></p>
+
+                    <div class="summary-actions">
+                        <button class="primary summary-save" id="btn-save" type="button">Sačuvaj maraton</button>
+                        <a class="btn-secondary" id="btn-history" href="training.html" hidden>Pogledaj u istoriji treninga</a>
+                        <button class="btn-secondary" id="btn-new" type="button">Nova sesija</button>
+                    </div>
+                </section>
+
+                <!-- AI COACH -->
+                <section class="dash-card coach-card" aria-labelledby="coach-heading">
+                    <div class="card-header">
+                        <h2 id="coach-heading">AI trener</h2>
+                        <span class="badge" id="coach-badge">Na čekanju</span>
+                    </div>
+
+                    <p class="coach-message" id="coach-message" aria-live="polite">
+                        Instrukcije AI trenera pojaviće se ovde tokom trke.
+                    </p>
+                </section>
+
+                <!-- MAP -->
+                <section class="dash-card map-card" aria-labelledby="map-heading">
+                    <div class="card-header">
+                        <h2 id="map-heading">Trasa</h2>
+                        <button class="text-button" id="btn-recenter" type="button" hidden>Centriraj na mene</button>
+                    </div>
+
+                    <div class="marathon-map" id="marathon-map" role="region" aria-label="Mapa trase maratona"></div>
+
+                    <ul class="map-legend" id="map-legend" aria-label="Legenda mape">
+                        <li><span class="legend-swatch legend-swatch--route" aria-hidden="true"></span>Trasa</li>
+                        <li><span class="legend-swatch legend-swatch--done" aria-hidden="true"></span>Pređeni deo trase</li>
+                        <li><span class="legend-swatch legend-swatch--track" aria-hidden="true"></span>Tvoja GPS putanja</li>
+                        <li><span class="legend-dot legend-dot--water" aria-hidden="true"></span>Stanica za vodu</li>
+                    </ul>
+
+                    <p class="field-hint" id="map-note"></p>
+                </section>
+
+                <!-- WATER STATIONS -->
+                <section class="dash-card stations-card" aria-labelledby="stations-heading">
+                    <div class="card-header">
+                        <h2 id="stations-heading">Stanice za vodu</h2>
+                        <span class="section-note" id="stations-count"></span>
+                    </div>
+
+                    <p class="empty-note" id="stations-empty">Za izabranu trku još nema unetih stanica za vodu.</p>
+                    <ol class="stations-list" id="stations-list" hidden></ol>
+                </section>
+
+                <p class="page-note">
+                    GPS vrednosti su procene i mogu odstupati od zvanične distance i vremena trke.
+                </p>
+
+                <!-- ACCOUNT BAR -->
+                <footer class="account-bar">
+                    <span class="account-email" id="account-email">Prijavljen korisnik</span>
+                    <button class="btn-logout" id="logout" type="button">
+                        Odjavi se
+                        <span aria-hidden="true">→</span>
+                    </button>
+                </footer>
+
+            </div>
+
+        </div>
+    </main>
+
+</body>
+
+</html>
