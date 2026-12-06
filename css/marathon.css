@@ -1,0 +1,1206 @@
+/* ============================================================
+   BMAINQUEST - LUNAR ECLIPSE
+   MARATHON PAGE STYLESHEET (css/marathon.css)
+
+   Loaded after css/style.css (global variables, buttons,
+   status messages) and the Leaflet stylesheet.
+
+   CONTENTS:
+
+   01. SHARED NAVIGATION (same as other pages)
+   02. PAGE LAYOUT
+   03. SHARED CARDS AND ELEMENTS
+   04. NOTICE BANNERS
+   05. RACE HEADER
+   06. PROGRESS AND METRICS
+   07. CONTROLS
+   08. SUMMARY
+   09. AI COACH
+   10. MAP
+   11. WATER STATIONS
+   12. ACCOUNT FOOTER
+   13. TABLET AND MOBILE
+============================================================ */
+
+.marathon-layout,
+.marathon-layout *,
+.marathon-layout *::before,
+.marathon-layout *::after,
+.app-header,
+.app-header *,
+.app-header *::before,
+.app-header *::after {
+    box-sizing: border-box;
+}
+
+
+/* ============================================================
+   01. SHARED NAVIGATION
+============================================================ */
+
+.app-header {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    width: 100%;
+    background: rgba(14, 13, 12, 0.94);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--line);
+}
+
+.app-header__inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 12px 24px;
+}
+
+.app-nav {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.app-nav__link {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 9px 14px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    white-space: nowrap;
+    transition:
+        color 0.2s,
+        background-color 0.2s,
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.app-nav__icon {
+    display: block;
+    width: 18px;
+    height: 18px;
+    min-width: 18px;
+    min-height: 18px;
+    max-width: 18px;
+    max-height: 18px;
+    flex: 0 0 18px;
+}
+
+.app-nav__link:hover {
+    color: var(--text);
+    background: var(--surface);
+    border-color: var(--line);
+}
+
+.app-nav__link.active,
+.app-nav__link[aria-current="page"] {
+    color: var(--gold-light);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.16),
+        rgba(255, 181, 46, 0.08)
+    );
+    border-color: rgba(255, 181, 46, 0.35);
+    box-shadow: 0 0 20px rgba(255, 101, 0, 0.12);
+}
+
+.app-nav__link.active .app-nav__icon,
+.app-nav__link[aria-current="page"] .app-nav__icon {
+    color: var(--accent);
+}
+
+
+/* ============================================================
+   02. PAGE LAYOUT
+============================================================ */
+
+.marathon-layout {
+    min-height: calc(100vh - 68px);
+    min-height: calc(100svh - 68px);
+    padding: 28px 24px 48px;
+    background:
+        radial-gradient(
+            ellipse at 50% 0%,
+            rgba(255, 101, 0, 0.11),
+            transparent 55%
+        ),
+        var(--bg);
+}
+
+.marathon-page {
+    width: 100%;
+    max-width: 1120px;
+    margin: 0 auto;
+}
+
+#marathon-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+    grid-auto-flow: row dense;
+    gap: 20px;
+    align-items: start;
+    animation: appear 0.45s ease-out;
+}
+
+/* Full-width rows */
+.notice-banner,
+.race-hero,
+.metrics-grid,
+.summary-card,
+.map-card,
+.page-note,
+.account-bar {
+    grid-column: 1 / -1;
+}
+
+/* Two-column row: progress | controls, then coach | stations */
+.progress-card,
+.coach-card {
+    grid-column: 1;
+}
+
+.control-card,
+.stations-card {
+    grid-column: 2;
+}
+
+
+/* ============================================================
+   03. SHARED CARDS AND ELEMENTS
+============================================================ */
+
+.dash-card {
+    min-width: 0;
+    padding: 24px;
+    border: 1px solid var(--line);
+    border-radius: 20px;
+    background: linear-gradient(
+        155deg,
+        #181410,
+        #0e0d0c
+    );
+    box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
+}
+
+.card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+    margin-bottom: 14px;
+}
+
+.card-header h2 {
+    margin: 0;
+    color: var(--text);
+    font-size: 19px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.card-kicker,
+.eyebrow {
+    display: inline-block;
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 5px 11px;
+    border: 1px solid rgba(255, 181, 46, 0.28);
+    border-radius: 999px;
+    background: rgba(255, 101, 0, 0.10);
+    color: var(--gold-light);
+    font-size: 12px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.badge.is-ready {
+    border-color: rgba(145, 223, 173, 0.35);
+    background: rgba(145, 223, 173, 0.08);
+    color: var(--success);
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 46px;
+    padding: 11px 18px;
+    border: 1px solid var(--line);
+    border-radius: 13px;
+    background: var(--surface);
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s,
+        transform 0.2s;
+}
+
+.btn-secondary:hover:not(:disabled) {
+    background: var(--surface-hover);
+    border-color: rgba(255, 181, 46, 0.40);
+    transform: translateY(-1px);
+}
+
+.btn-secondary:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.section-note {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+.field-label {
+    display: block;
+    margin-bottom: 7px;
+    padding: 0;
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.field-hint {
+    margin: 10px 0 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.55;
+}
+
+.field-hint[hidden] {
+    display: none;
+}
+
+.stat-label {
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.stat-value {
+    color: var(--text);
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+}
+
+.stat-sub {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+}
+
+.detail-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 0;
+}
+
+.detail-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding-top: 10px;
+    border-top: 1px solid rgba(56, 42, 30, 0.7);
+    font-size: 14px;
+}
+
+.detail-row dt {
+    color: var(--muted);
+}
+
+.detail-row dd {
+    margin: 0;
+    color: var(--text);
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.page-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+
+/* ============================================================
+   04. NOTICE BANNERS
+============================================================ */
+
+.notice-banner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 18px 22px;
+    border: 1px solid rgba(255, 181, 46, 0.32);
+    border-radius: 18px;
+    background: linear-gradient(
+        135deg,
+        rgba(255, 101, 0, 0.14),
+        rgba(24, 20, 16, 0.95)
+    );
+}
+
+.notice-banner--warn {
+    border-color: rgba(255, 133, 133, 0.30);
+    background: linear-gradient(
+        135deg,
+        rgba(255, 80, 80, 0.08),
+        rgba(24, 20, 16, 0.95)
+    );
+}
+
+.notice-banner__text {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.notice-banner__text strong {
+    color: var(--gold-light);
+    font-size: 15px;
+}
+
+.notice-banner--warn .notice-banner__text strong {
+    color: var(--error);
+}
+
+.notice-banner__text span {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.notice-banner__actions {
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+    gap: 8px;
+}
+
+.notice-banner .btn-secondary {
+    flex-shrink: 0;
+}
+
+
+/* ============================================================
+   05. RACE HEADER
+============================================================ */
+
+.race-hero {
+    border-color: rgba(255, 181, 46, 0.22);
+    background: linear-gradient(
+        145deg,
+        #1e160e,
+        #0e0d0c
+    );
+}
+
+.race-hero__top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.race-hero__badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.race-hero h1 {
+    margin: 10px 0 18px;
+    color: var(--text);
+    font-size: 34px;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+}
+
+.race-picker {
+    max-width: 520px;
+}
+
+.race-select {
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--text);
+    font: inherit;
+    font-size: 14px;
+    transition:
+        border-color 0.2s,
+        box-shadow 0.2s;
+}
+
+.race-select:focus-visible {
+    outline: none;
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(255, 181, 46, 0.14);
+}
+
+.race-select:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+.race-meta {
+    margin: 12px 0 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.55;
+}
+
+.race-description {
+    margin: 8px 0 0;
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.sim-badge {
+    border-color: rgba(92, 200, 255, 0.40);
+    background: rgba(92, 200, 255, 0.10);
+    color: #9fdcff;
+    letter-spacing: 0.02em;
+}
+
+#session-badge[data-phase="running"] {
+    border-color: rgba(145, 223, 173, 0.40);
+    background: rgba(145, 223, 173, 0.10);
+    color: var(--success);
+    animation: pulse 2.4s ease-in-out infinite;
+}
+
+#session-badge[data-phase="paused"] {
+    color: var(--gold);
+}
+
+#session-badge[data-phase="finished"] {
+    color: var(--text);
+}
+
+
+/* ============================================================
+   06. PROGRESS AND METRICS
+============================================================ */
+
+.progress-card {
+    border-color: rgba(255, 181, 46, 0.22);
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 101, 0, 0.18),
+            transparent 60%
+        ),
+        linear-gradient(155deg, #1a130c, #0e0d0c);
+}
+
+.big-reading {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+    margin: 4px 0 18px;
+}
+
+.big-reading__value {
+    background: var(--gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: clamp(56px, 11vw, 96px);
+    font-weight: 900;
+    line-height: 1;
+    letter-spacing: -0.05em;
+    font-variant-numeric: tabular-nums;
+}
+
+.big-reading__unit {
+    color: var(--gold-light);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.progress-track {
+    width: 100%;
+    height: 10px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: #231b14;
+}
+
+.progress-fill {
+    width: 0%;
+    height: 100%;
+    border-radius: 999px;
+    background: var(--gradient);
+    transition: width 0.4s ease-out;
+}
+
+.progress-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    margin-top: 10px;
+    color: var(--muted);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.metrics-grid {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.metric-card {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 20px;
+}
+
+.metric-card--water {
+    border-color: rgba(92, 200, 255, 0.28);
+}
+
+.metric-card--water .stat-value {
+    color: #9fdcff;
+}
+
+
+/* ============================================================
+   07. CONTROLS
+============================================================ */
+
+.mode-switch {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.mode-switch:disabled {
+    opacity: 0.6;
+}
+
+.mode-switch__options {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+
+.mode-option {
+    position: relative;
+    display: block;
+    cursor: pointer;
+}
+
+.mode-switch:disabled .mode-option {
+    cursor: not-allowed;
+}
+
+.mode-option input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.mode-option span {
+    display: grid;
+    place-items: center;
+    min-height: 46px;
+    padding: 8px 10px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+    color: var(--muted);
+    font-size: 14px;
+    font-weight: 700;
+    text-align: center;
+    transition:
+        color 0.2s,
+        border-color 0.2s,
+        background-color 0.2s;
+}
+
+.mode-option input:checked + span {
+    border-color: rgba(255, 181, 46, 0.45);
+    background: rgba(255, 101, 0, 0.12);
+    color: var(--gold-light);
+}
+
+.mode-option input:focus-visible + span {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+}
+
+.sim-options {
+    margin-top: 14px;
+}
+
+.control-buttons {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.control-buttons .primary {
+    margin-top: 0;
+    min-height: 52px;
+}
+
+.control-main[data-phase="running"] {
+    background: var(--surface);
+    color: var(--gold-light);
+    border-color: rgba(255, 181, 46, 0.45);
+    box-shadow: none;
+}
+
+.control-finish {
+    min-height: 52px;
+}
+
+.gps-line {
+    margin: 16px 0 0;
+    padding: 11px 14px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    background: var(--surface);
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.gps-line[data-tone="ok"] {
+    color: var(--success);
+    border-color: rgba(145, 223, 173, 0.30);
+}
+
+.gps-line[data-tone="warn"] {
+    color: var(--gold);
+    border-color: rgba(255, 181, 46, 0.35);
+}
+
+.gps-line[data-tone="error"] {
+    color: var(--error);
+    border-color: rgba(255, 133, 133, 0.35);
+    background: rgba(255, 80, 80, 0.05);
+}
+
+.gps-line[data-tone="sim"] {
+    color: #9fdcff;
+    border-color: rgba(92, 200, 255, 0.35);
+}
+
+
+/* ============================================================
+   08. SUMMARY
+============================================================ */
+
+.summary-card {
+    border-color: rgba(255, 181, 46, 0.30);
+    box-shadow: var(--glow), 0 14px 40px rgba(0, 0, 0, 0.28);
+    scroll-margin-top: 90px;
+}
+
+.summary-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.summary-actions .primary {
+    width: auto;
+    min-width: 220px;
+    margin-top: 0;
+}
+
+
+/* ============================================================
+   09. AI COACH
+============================================================ */
+
+.coach-card {
+    border-color: rgba(255, 101, 0, 0.28);
+}
+
+.coach-message {
+    margin: 0;
+    padding: 14px 16px;
+    border-left: 3px solid var(--accent);
+    border-radius: 0 12px 12px 0;
+    background: rgba(255, 101, 0, 0.06);
+    color: var(--text);
+    font-size: 15px;
+    line-height: 1.6;
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   10. MAP
+============================================================ */
+
+.marathon-map {
+    position: relative;
+    z-index: 0;
+    width: 100%;
+    height: 440px;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: #15110e;
+}
+
+/* Dark map tiles that match the Lunar Eclipse theme. */
+.marathon-map .leaflet-tile-pane {
+    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+}
+
+.marathon-map.leaflet-container {
+    font-family: inherit;
+    background: #15110e;
+}
+
+.marathon-map .leaflet-control-zoom a {
+    width: 40px;
+    height: 40px;
+    line-height: 40px;
+    background: var(--surface);
+    color: var(--text);
+    border-color: var(--line);
+}
+
+.marathon-map .leaflet-control-zoom a:hover {
+    background: var(--surface-hover);
+}
+
+.marathon-map .leaflet-control-attribution {
+    background: rgba(14, 13, 12, 0.82);
+    color: var(--muted);
+}
+
+.marathon-map .leaflet-control-attribution a {
+    color: var(--gold-light);
+    text-decoration: underline;
+}
+
+.marathon-map .leaflet-tooltip {
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: var(--panel);
+    color: var(--text);
+    font-size: 12px;
+    font-weight: 700;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+}
+
+.marathon-map .leaflet-tooltip-top::before {
+    border-top-color: var(--panel);
+}
+
+.map-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 18px;
+    margin: 12px 0 0;
+    padding: 0;
+    list-style: none;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.map-legend li {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+}
+
+.legend-swatch {
+    display: inline-block;
+    width: 22px;
+    height: 4px;
+    border-radius: 99px;
+}
+
+.legend-swatch--route {
+    background: rgba(255, 181, 46, 0.6);
+}
+
+.legend-swatch--done {
+    background: var(--accent);
+}
+
+.legend-swatch--track {
+    background: repeating-linear-gradient(
+        90deg,
+        var(--text) 0 2px,
+        transparent 2px 6px
+    );
+}
+
+.legend-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+}
+
+.legend-dot--water {
+    background: #5cc8ff;
+    border: 2px solid #0b2533;
+}
+
+
+/* ============================================================
+   11. WATER STATIONS
+============================================================ */
+
+.empty-note {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.stations-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 360px;
+    margin: 0;
+    padding: 0;
+    overflow-y: auto;
+    list-style: none;
+}
+
+.station-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 2px 12px;
+    padding: 12px 14px;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--panel);
+}
+
+.station-item__name {
+    color: var(--text);
+    font-size: 14px;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+.station-item__km {
+    color: #9fdcff;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.station-item__status {
+    grid-column: 1 / -1;
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.station-item[data-phase="next"] {
+    border-color: rgba(92, 200, 255, 0.45);
+    background: rgba(92, 200, 255, 0.06);
+}
+
+.station-item[data-phase="next"] .station-item__status {
+    color: #9fdcff;
+    font-weight: 700;
+}
+
+.station-item[data-phase="passed"] {
+    opacity: 0.55;
+}
+
+
+/* ============================================================
+   12. ACCOUNT FOOTER
+============================================================ */
+
+.account-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 20px;
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    background: var(--panel);
+}
+
+.account-email {
+    color: var(--muted);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.btn-logout {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    min-height: 42px;
+    padding: 10px 16px;
+    border: 1px solid rgba(255, 133, 133, 0.35);
+    border-radius: 12px;
+    background: rgba(255, 80, 80, 0.08);
+    color: var(--error);
+    font-size: 14px;
+    font-weight: 700;
+    transition:
+        background-color 0.2s,
+        border-color 0.2s;
+}
+
+.btn-logout:hover:not(:disabled) {
+    background: rgba(255, 80, 80, 0.16);
+    border-color: rgba(255, 133, 133, 0.55);
+}
+
+.btn-logout:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ============================================================
+   13. TABLET AND MOBILE
+============================================================ */
+
+@media (max-width: 1050px) {
+    .marathon-layout {
+        padding: 24px;
+    }
+
+    #marathon-content {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .progress-card,
+    .coach-card,
+    .control-card,
+    .stations-card {
+        grid-column: 1;
+    }
+
+    .metrics-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .metric-card--water {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 780px) {
+    body {
+        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+    }
+
+    /* backdrop-filter would make the header the containing block
+       of the fixed bottom navigation and pin it to the top. */
+    .app-header {
+        background: rgba(14, 13, 12, 0.98);
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+    }
+
+    .app-header__inner {
+        padding: 12px 16px;
+    }
+
+    .app-header .brand {
+        font-size: 20px;
+    }
+
+    .app-nav {
+        position: fixed;
+        right: 0;
+        bottom: 0;
+        left: 0;
+        z-index: 1001;
+        display: grid;
+        grid-template-columns: repeat(5, 1fr);
+        gap: 4px;
+        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+        background: rgba(14, 13, 12, 0.96);
+        backdrop-filter: blur(14px);
+        -webkit-backdrop-filter: blur(14px);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    .app-nav__link {
+        flex-direction: column;
+        gap: 4px;
+        min-height: 52px;
+        padding: 6px 4px;
+        border-radius: 10px;
+        font-size: 11px;
+        font-weight: 700;
+    }
+
+    .app-nav__icon {
+        width: 20px;
+        height: 20px;
+        min-width: 20px;
+        min-height: 20px;
+        max-width: 20px;
+        max-height: 20px;
+        flex: 0 0 20px;
+    }
+
+    .app-nav__link.active::before,
+    .app-nav__link[aria-current="page"]::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        width: 22px;
+        height: 3px;
+        border-radius: 0 0 4px 4px;
+        background: var(--gradient);
+    }
+
+    .marathon-layout {
+        padding: 18px 16px 32px;
+    }
+
+    #marathon-content {
+        gap: 14px;
+    }
+
+    .dash-card {
+        padding: 18px;
+    }
+
+    .race-hero h1 {
+        font-size: 28px;
+        margin-bottom: 14px;
+    }
+
+    .notice-banner {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .metrics-grid {
+        gap: 10px;
+    }
+
+    .metric-card {
+        padding: 14px;
+        gap: 6px;
+    }
+
+    .stat-value {
+        font-size: 22px;
+    }
+
+    .marathon-map {
+        height: 320px;
+    }
+
+    .summary-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .summary-actions .primary,
+    .summary-actions .btn-secondary {
+        width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .account-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .control-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .detail-row {
+        align-items: flex-start;
+    }
+}
+
+@media (max-width: 370px) {
+    .marathon-layout {
+        padding: 16px 12px 28px;
+    }
+
+    .app-nav {
+        gap: 2px;
+        padding-inline: 4px;
+    }
+
+    .app-nav__link {
+        font-size: 10px;
+    }
+
+    .metrics-grid {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .stat-value {
+        font-size: 20px;
+    }
+}
