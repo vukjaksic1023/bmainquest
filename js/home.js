@@ -1,3 +1,4 @@
+
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -7,30 +8,30 @@ const homeContent = $("home-content");
 const logoutButton = $("logout");
 
 const TRAINING_TYPE_LABELS = {
-    easy_run: "Easy Run",
-    long_run: "Long Run",
-    interval: "Interval Training",
-    tempo_run: "Tempo Run",
-    recovery_run: "Recovery Run",
-    marathon: "Marathon",
-    free_run: "Free Run",
-    rest: "Rest Day"
+    easy_run: "Lagano trčanje",
+    long_run: "Dugo trčanje",
+    interval: "Intervalni trening",
+    tempo_run: "Tempo trčanje",
+    recovery_run: "Trčanje za oporavak",
+    marathon: "Maraton",
+    free_run: "Slobodno trčanje",
+    rest: "Dan odmora"
 };
 
 const INTENSITY_LABELS = {
-    low: "Low",
-    moderate: "Moderate",
-    high: "High"
+    low: "Nizak",
+    moderate: "Umeren",
+    high: "Visok"
 };
 
 const DAY_LABELS = {
-    1: "Mon",
-    2: "Tue",
-    3: "Wed",
-    4: "Thu",
-    5: "Fri",
-    6: "Sat",
-    7: "Sun"
+    1: "Pon",
+    2: "Uto",
+    3: "Sre",
+    4: "Čet",
+    5: "Pet",
+    6: "Sub",
+    7: "Ned"
 };
 
 // ============================================================
@@ -38,9 +39,9 @@ const DAY_LABELS = {
 // ============================================================
 
 function formatDistanceKm(meters) {
-    if (!Number.isFinite(meters) || meters <= 0) return "0.0 km";
+    if (!Number.isFinite(meters) || meters <= 0) return "0,0 km";
     const km = meters / 1000;
-    return `${km >= 100 ? km.toFixed(1) : km.toFixed(2).replace(/\.00$/, ".0")} km`;
+    return `${(km >= 100 ? km.toFixed(1) : km.toFixed(2).replace(/\.00$/, ".0")).replace(".", ",")} km`;
 }
 
 function formatPace(secondsPerKm) {
@@ -52,20 +53,20 @@ function formatPace(secondsPerKm) {
 }
 
 function formatDuration(totalSeconds) {
-    if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return "Not set";
+    if (!Number.isFinite(totalSeconds) || totalSeconds <= 0) return "Nije podešeno";
     const total = Math.round(totalSeconds);
     const hours = Math.floor(total / 3600);
     const minutes = Math.floor((total % 3600) / 60);
     const seconds = total % 60;
 
     if (hours > 0) {
-        return `${hours}h ${String(minutes).padStart(2, "0")}m ${String(seconds).padStart(2, "0")}s`;
+        return `${hours} h ${String(minutes).padStart(2, "0")} min ${String(seconds).padStart(2, "0")} s`;
     }
-    return `${minutes}m ${String(seconds).padStart(2, "0")}s`;
+    return `${minutes} min ${String(seconds).padStart(2, "0")} s`;
 }
 
 function formatTrainingDays(days) {
-    if (!Array.isArray(days) || days.length === 0) return "Not set";
+    if (!Array.isArray(days) || days.length === 0) return "Nije podešeno";
     const sorted = [...days].sort((a, b) => a - b);
     return sorted.map((d) => DAY_LABELS[d] || "").filter(Boolean).join(", ");
 }
@@ -74,7 +75,7 @@ function formatDateDisplay(isoDate) {
     if (!isoDate) return "";
     const parsed = new Date(`${isoDate}T00:00:00`);
     if (Number.isNaN(parsed.getTime())) return isoDate;
-    return parsed.toLocaleDateString("en-US", {
+    return parsed.toLocaleDateString("sr-Latn-RS", {
         month: "short",
         day: "numeric",
         year: "numeric"
@@ -85,7 +86,7 @@ function formatDateTimeDisplay(isoTimestamp) {
     if (!isoTimestamp) return "";
     const parsed = new Date(isoTimestamp);
     if (Number.isNaN(parsed.getTime())) return "";
-    return parsed.toLocaleDateString("en-US", {
+    return parsed.toLocaleDateString("sr-Latn-RS", {
         month: "short",
         day: "numeric",
         year: "numeric"
@@ -123,7 +124,7 @@ function getDaysUntil(isoDate) {
 
 function renderHeaderAndProfile(user, profile) {
     const now = new Date();
-    $("today-date").textContent = now.toLocaleDateString("en-US", {
+    $("today-date").textContent = now.toLocaleDateString("sr-Latn-RS", {
         weekday: "long",
         month: "short",
         day: "numeric"
@@ -132,12 +133,12 @@ function renderHeaderAndProfile(user, profile) {
     const displayName =
         (profile && profile.full_name) ||
         user.user_metadata?.full_name ||
-        "runner";
+        "trkaču";
 
-    $("welcome").textContent = `Welcome, ${displayName}.`;
+    $("welcome").textContent = `Dobro došao, ${displayName}!`;
     $("account-email").textContent = user.email
-        ? `Signed in as ${user.email}`
-        : "Signed in";
+        ? `Prijavljen kao ${user.email}`
+        : "Prijavljen korisnik";
 
     const isOnboardingDone = Boolean(profile && profile.onboarding_completed === true);
     $("profile-banner").hidden = isOnboardingDone;
@@ -147,17 +148,17 @@ function renderTrainingStats(sessions, runningProfile) {
     const list = Array.isArray(sessions) ? sessions : [];
 
     if (list.length === 0) {
-        $("stat-total-distance").textContent = "0.0 km";
-        $("stat-total-distance-sub").textContent = "No runs logged yet";
+        $("stat-total-distance").textContent = "0,0 km";
+        $("stat-total-distance-sub").textContent = "Još nema evidentiranih trčanja";
 
         $("stat-total-runs").textContent = "0";
-        $("stat-total-runs-sub").textContent = "Start a session to track progress";
+        $("stat-total-runs-sub").textContent = "Započni trening i prati svoj napredak";
 
         $("stat-avg-pace").textContent = "--:-- /km";
-        $("stat-avg-pace-sub").textContent = "Calculated from logged runs";
+        $("stat-avg-pace-sub").textContent = "Izračunato na osnovu evidentiranih trčanja";
 
-        $("stat-week-distance").textContent = "0.0 km";
-        $("stat-week-runs").textContent = "0 runs since Monday";
+        $("stat-week-distance").textContent = "0,0 km";
+        $("stat-week-runs").textContent = "0 treninga od ponedeljka";
 
         $("recent-empty").hidden = false;
         $("recent-list").hidden = true;
@@ -192,18 +193,18 @@ function renderTrainingStats(sessions, runningProfile) {
         : null;
 
     $("stat-total-distance").textContent = formatDistanceKm(totalDistanceM);
-    $("stat-total-distance-sub").textContent = `Across ${list.length} logged ${list.length === 1 ? "run" : "runs"}`;
+    $("stat-total-distance-sub").textContent = `Broj evidentiranih trčanja: ${list.length}`;
 
     $("stat-total-runs").textContent = String(list.length);
     $("stat-total-runs-sub").textContent = runningProfile?.completed_marathons
-        ? `${runningProfile.completed_marathons} past ${runningProfile.completed_marathons === 1 ? "marathon" : "marathons"}`
-        : "Recorded training sessions";
+        ? `Broj završenih maratona: ${runningProfile.completed_marathons}`
+        : "Evidentirani treninzi";
 
     $("stat-avg-pace").textContent = formatPace(avgPaceSec);
-    $("stat-avg-pace-sub").textContent = "Overall average pace";
+    $("stat-avg-pace-sub").textContent = "Ukupan prosečan tempo";
 
     $("stat-week-distance").textContent = formatDistanceKm(weekDistanceM);
-    $("stat-week-runs").textContent = `${weekRunsCount} ${weekRunsCount === 1 ? "run" : "runs"} since Monday`;
+    $("stat-week-runs").textContent = `Treninzi od ponedeljka: ${weekRunsCount}`;
 
     renderRecentSessions(list.slice(0, 4));
 }
@@ -227,7 +228,7 @@ function renderRecentSessions(recentSessions) {
 
         const title = document.createElement("span");
         title.className = "session-item__title";
-        title.textContent = TRAINING_TYPE_LABELS[session.training_type] || "Training Run";
+        title.textContent = TRAINING_TYPE_LABELS[session.training_type] || "Trčanje";
 
         const date = document.createElement("span");
         date.className = "session-item__date";
@@ -258,12 +259,12 @@ function renderRecentSessions(recentSessions) {
 
 function renderGoalAndCountdown(goal, sessions, runningProfile) {
     if (!goal) {
-        $("countdown-badge").textContent = "No date set";
+        $("countdown-badge").textContent = "Datum nije podešen";
         $("countdown-badge").classList.remove("is-ready");
-        $("goal-title").textContent = "No active goal yet";
-        $("goal-meta").textContent = "Set your target marathon and race date in your profile to start the countdown.";
+        $("goal-title").textContent = "Nema aktivnog cilja";
+        $("goal-meta").textContent = "Podesi ciljni maraton i datum trke na svom profilu kako bi započelo odbrojavanje.";
         $("countdown-box").hidden = true;
-        $("goal-action-link").textContent = "Configure goal in Profile →";
+        $("goal-action-link").textContent = "Podesi cilj na profilu →";
 
         $("goal-distance-badge").textContent = "—";
         $("goal-progress-empty").hidden = false;
@@ -272,7 +273,7 @@ function renderGoalAndCountdown(goal, sessions, runningProfile) {
     }
 
     $("goal-title").textContent = goal.primary_goal;
-    $("goal-action-link").textContent = "Update goal in Profile →";
+    $("goal-action-link").textContent = "Ažuriraj cilj na profilu →";
 
     const targetKmText = formatDistanceKm(goal.target_distance_m);
     $("goal-distance-badge").textContent = targetKmText;
@@ -285,32 +286,40 @@ function renderGoalAndCountdown(goal, sessions, runningProfile) {
             $("countdown-badge").classList.add("is-ready");
             $("countdown-box").hidden = false;
             $("countdown-days").textContent = String(daysLeft);
-            $("countdown-label").textContent = daysLeft === 1 ? "day until race day" : "days until race day";
-            $("goal-meta").textContent = `Target distance: ${targetKmText}`;
+            $("countdown-label").textContent =
+                daysLeft % 10 === 1 && daysLeft % 100 !== 11
+                    ? "dan do trke"
+                    : "dana do trke";
+
+            $("goal-meta").textContent = `Ciljna udaljenost: ${targetKmText}`;
+
         } else if (daysLeft === 0) {
             $("countdown-badge").classList.add("is-ready");
             $("countdown-box").hidden = false;
-            $("countdown-days").textContent = "TODAY";
-            $("countdown-label").textContent = "Race day is here";
-            $("goal-meta").textContent = `Target distance: ${targetKmText}`;
+            $("countdown-days").textContent = "DANAS";
+            $("countdown-label").textContent = "Danas je dan trke";
+            $("goal-meta").textContent = `Ciljna udaljenost: ${targetKmText}`;
+
         } else {
             $("countdown-badge").classList.remove("is-ready");
             $("countdown-box").hidden = true;
-            $("goal-meta").textContent = `Target race date (${formatDateDisplay(goal.target_date)}) has passed. Update your next goal in Profile.`;
+            $("goal-meta").textContent = `Datum ciljne trke (${formatDateDisplay(goal.target_date)}) je prošao. Ažuriraj sledeći cilj na profilu.`;
         }
     } else {
-        $("countdown-badge").textContent = "Flexible date";
+        $("countdown-badge").textContent = "Fleksibilan datum";
         $("countdown-badge").classList.remove("is-ready");
         $("countdown-box").hidden = true;
-        $("goal-meta").textContent = `Target distance: ${targetKmText}. Add a target date in Profile to enable countdown.`;
+        $("goal-meta").textContent = `Ciljna udaljenost: ${targetKmText}. Dodaj datum trke na profilu da bi započelo odbrojavanje.`;
     }
 
     let longestRunM = 0;
+
     for (const s of sessions) {
         if ((Number(s.distance_m) || 0) > longestRunM) {
             longestRunM = Number(s.distance_m);
         }
     }
+
     if (longestRunM === 0 && runningProfile?.longest_run_m) {
         longestRunM = Number(runningProfile.longest_run_m) || 0;
     }
@@ -319,7 +328,7 @@ function renderGoalAndCountdown(goal, sessions, runningProfile) {
         ? Math.min(100, Math.round((longestRunM / goal.target_distance_m) * 100))
         : 0;
 
-    $("progress-caption").textContent = `Longest run (${formatDistanceKm(longestRunM)}) vs. ${targetKmText} goal`;
+    $("progress-caption").textContent = `Najduže trčanje (${formatDistanceKm(longestRunM)}) u odnosu na cilj od ${targetKmText}`;
     $("progress-percent").textContent = `${rawPercent}%`;
     $("goal-progressbar").setAttribute("aria-valuenow", String(rawPercent));
     $("goal-progress-fill").style.width = `${rawPercent}%`;
@@ -327,7 +336,7 @@ function renderGoalAndCountdown(goal, sessions, runningProfile) {
     $("detail-longest-run").textContent = formatDistanceKm(longestRunM);
     $("detail-target-time").textContent = formatDuration(goal.target_time_sec);
     $("detail-training-days").textContent = formatTrainingDays(goal.training_days);
-    $("detail-intensity").textContent = INTENSITY_LABELS[goal.preferred_intensity] || "Not set";
+    $("detail-intensity").textContent = INTENSITY_LABELS[goal.preferred_intensity] || "Nije podešeno";
 
     $("goal-progress-empty").hidden = true;
     $("goal-progress-content").hidden = false;
@@ -335,7 +344,7 @@ function renderGoalAndCountdown(goal, sessions, runningProfile) {
 
 function renderNextWorkout(nextWorkout, activePlan) {
     if (!nextWorkout) {
-        $("workout-date-badge").textContent = "No schedule";
+        $("workout-date-badge").textContent = "Nema rasporeda";
         $("workout-date-badge").classList.remove("is-ready");
         $("workout-empty").hidden = false;
         $("workout-content").hidden = true;
@@ -346,23 +355,23 @@ function renderNextWorkout(nextWorkout, activePlan) {
     $("workout-date-badge").classList.add("is-ready");
 
     $("workout-type").textContent =
-        TRAINING_TYPE_LABELS[nextWorkout.training_type] || "Scheduled Workout";
+        TRAINING_TYPE_LABELS[nextWorkout.training_type] || "Planirani trening";
 
     $("workout-plan-name").textContent = activePlan?.title
         ? `Plan: ${activePlan.title}`
-        : "Personalized Training Plan";
+        : "Personalizovani plan treninga";
 
     $("workout-distance").textContent = nextWorkout.target_distance_m
         ? formatDistanceKm(nextWorkout.target_distance_m)
-        : "Flexible";
+        : "Fleksibilno";
 
     $("workout-duration").textContent = nextWorkout.target_duration_sec
         ? formatDuration(nextWorkout.target_duration_sec)
-        : "Flexible";
+        : "Fleksibilno";
 
     $("workout-pace").textContent = nextWorkout.target_pace_sec
         ? formatPace(nextWorkout.target_pace_sec)
-        : "Easy effort";
+        : "Lagan intenzitet";
 
     if (nextWorkout.instructions && nextWorkout.instructions.trim()) {
         $("workout-instructions").textContent = nextWorkout.instructions.trim();
@@ -382,11 +391,14 @@ function renderNextWorkout(nextWorkout, activePlan) {
 async function safeQuery(label, promise, fallbackValue) {
     try {
         const { data, error } = await promise;
+
         if (error) {
             console.error(`[Dashboard] ${label} query error:`, error);
             return fallbackValue;
         }
+
         return data ?? fallbackValue;
+
     } catch (err) {
         console.error(`[Dashboard] ${label} unexpected error:`, err);
         return fallbackValue;
@@ -427,6 +439,7 @@ async function loadDashboard() {
                     .maybeSingle(),
                 null
             ),
+
             safeQuery(
                 "running_profiles",
                 db
@@ -436,6 +449,7 @@ async function loadDashboard() {
                     .maybeSingle(),
                 null
             ),
+
             safeQuery(
                 "running_goals",
                 db
@@ -446,6 +460,7 @@ async function loadDashboard() {
                     .maybeSingle(),
                 null
             ),
+
             safeQuery(
                 "training_sessions",
                 db
@@ -455,6 +470,7 @@ async function loadDashboard() {
                     .order("started_at", { ascending: false }),
                 []
             ),
+
             safeQuery(
                 "training_plans",
                 db
@@ -467,6 +483,7 @@ async function loadDashboard() {
                     .maybeSingle(),
                 null
             ),
+
             safeQuery(
                 "planned_workouts",
                 db
@@ -491,11 +508,12 @@ async function loadDashboard() {
 
         homeStatus.hidden = true;
         homeContent.hidden = false;
+
     } catch (err) {
         console.error("[Dashboard] Fatal error:", err);
         homeStatus.className = "status error";
         homeStatus.textContent =
-            "Unable to load your dashboard right now. Please check your connection and reload the page.";
+            "Trenutno nije moguće učitati početnu stranicu. Proveri internet vezu i osveži stranicu.";
     }
 }
 
@@ -508,12 +526,15 @@ logoutButton.addEventListener("click", async () => {
 
     try {
         const { error } = await db.auth.signOut();
+
         if (error) throw error;
+
         location.replace("index.html");
+
     } catch {
         homeStatus.hidden = false;
         homeStatus.className = "status error";
-        homeStatus.textContent = "Unable to log out. Please try again.";
+        homeStatus.textContent = "Odjavljivanje nije uspelo. Pokušaj ponovo.";
         logoutButton.disabled = false;
     }
 });
