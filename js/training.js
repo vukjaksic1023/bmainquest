@@ -31,6 +31,12 @@ const TRAINING_TYPE_LABELS = {
     rest: "Dan odmora"
 };
 
+const SOURCE_LABELS = {
+    gps: "GPS",
+    manual: "Ručno",
+    demo: "Demo"
+};
+
 let currentUser = null;
 let privacyPref = null;
 let sessionsCache = [];
@@ -118,17 +124,6 @@ function parseTimeToSeconds(rawValue) {
     return hours * 3600 + mins * 60 + secs;
 }
 
-function parseOptionalPaceToSec(rawValue) {
-    const trimmed = String(rawValue ?? "").trim();
-    if (!trimmed) return null;
-    const parts = trimmed.split(":").map((p) => p.trim());
-    if (parts.length !== 2 || parts.some((p) => !/^\d{1,3}$/.test(p))) return NaN;
-    const [mins, secs] = parts.map(Number);
-    if (secs >= 60) return NaN;
-    const total = mins * 60 + secs;
-    return total > 0 ? total : NaN;
-}
-
 function parseOptionalInt(rawValue, min, max) {
     const trimmed = String(rawValue ?? "").trim();
     if (!trimmed) return null;
@@ -208,7 +203,7 @@ function updateMapPosition(lat, lng) {
         runnerMarker.setLatLng(latLng);
     }
 
-    const pathLatLngs = gpsPoints.map((p) => [p.lat, p.lng]);
+    const pathLatLngs = gpsPoints.map((p) => [p.latitude, p.longitude]);
     routePolyline.setLatLngs(pathLatLngs);
     map.panTo(latLng, { animate: true });
 }
@@ -271,7 +266,7 @@ function renderPrivacyState() {
         badge.textContent = "GPS spreman";
         badge.classList.add("is-ready");
         startGpsBtn.disabled = watchId !== null;
-        $("live-gps-state").textContent = gpsHistoryAllowed ? "GPS + ruta uključeni" : "GPS uključen";
+        $("live-gps-state").textContent = gpsHistoryAllowed ? "GPS + istorija uključeni" : "GPS uključen";
         $("gps-helper-text").textContent =
             "Mapa je centrirana na Beograd. Klikni „Pokreni praćenje“ za početak.";
     }
@@ -282,7 +277,7 @@ function renderPrivacyState() {
         if (!dataCollectionAllowed) {
             $("privacy-notice-title").textContent = "Prikupljanje podataka o treningu je isključeno";
             $("privacy-notice-desc").textContent =
-                "Uključi opciju „Training Data Collection“ na profilu kako bi čuvanje treninga radilo bez smetnji.";
+                "U bazi je za čuvanje treninga obavezno da na profilu uključiš „Training Data Collection“ (Prikupljanje podataka o treningu).";
         } else {
             $("privacy-notice-title").textContent = "Praćenje lokacije je isključeno";
             $("privacy-notice-desc").textContent =
@@ -304,7 +299,7 @@ function stopLocationTracking() {
     }
     startGpsBtn.disabled = !Boolean(privacyPref?.location_tracking);
     stopGpsBtn.disabled = true;
-    saveGpsRunBtn.disabled = gpsElapsedSec <= 0 && gpsDistanceM <= 0;
+    saveGpsRunBtn.disabled = gpsElapsedSec <= 0;
     if (watchId === null) {
         $("live-gps-state").textContent = gpsPoints.length > 0 ? "Zaustavljeno" : "Čeka pokretanje";
     }
@@ -346,20 +341,18 @@ startGpsBtn.addEventListener("click", () => {
             const prev = gpsPoints.length > 0 ? gpsPoints[gpsPoints.length - 1] : null;
 
             if (prev) {
-                const delta = haversineMeters(prev.lat, prev.lng, latitude, longitude);
+                const delta = haversineMeters(prev.latitude, prev.longitude, latitude, longitude);
                 if (delta >= 2) {
                     gpsDistanceM += delta;
                 }
             }
 
-            const point = {
-                lat: Number(latitude.toFixed(6)),
-                lng: Number(longitude.toFixed(6))
-            };
-            if (privacyPref?.gps_history_collection) {
-                point.t = new Date(position.timestamp || Date.now()).toISOString();
-            }
-            gpsPoints.push(point);
+            gpsPoints.push({
+                latitude: Number(latitude.toFixed(6)),
+                longitude: Number(longitude.toFixed(6)),
+                accuracy_m: Number.isFinite(accuracy) && accuracy >= 0 ? Number(accuracy.toFixed(1)) : null,
+                recorded_at: new Date(position.timestamp || Date.now()).toISOString()
+            });
 
             updateMapPosition(latitude, longitude);
             updateCurrentRunStats({ latitude, longitude, accuracy });
@@ -385,7 +378,7 @@ stopGpsBtn.addEventListener("click", () => {
 async function refreshSessions() {
     const { data, error } = await db
         .from("training_sessions")
-        .select("id, started_at, distance_m, duration_sec, training_type, avg_pace_sec, calories, avg_hr, max_hr, notes")
+        .select("id, started_at, distance_m, duration_sec, training_type, perceived_effort, notes, source")
         .eq("user_id", currentUser.id)
         .order("started_at", { ascending: false });
 
@@ -395,33 +388,65 @@ async function refreshSessions() {
     }
 }
 
+async function insertGpsPointsIfAllowed(sessionId) {
+    if (!sessionId || gpsPoints.length === 0) return;
+    if (!privacyPref?.location_tracking || !privacyPref?.gps_history_collection || !privacyPref?.training_data_collection) {
+        return;
+    }
+
+    const rows = gpsPoints.map((pt) => ({
+        session_id: sessionId,
+        user_id: currentUser.id,
+        latitude: pt.latitude,
+        longitude: pt.longitude,
+        accuracy_m: pt.accuracy_m,
+        recorded_at: pt.recorded_at
+    }));
+
+    const { error } = await db.from("gps_points").insert(rows);
+    if (error) {
+        throw error;
+    }
+}
+
 saveGpsRunBtn.addEventListener("click", async () => {
     if (!currentUser || !db) return;
     stopLocationTracking();
 
-    const durationSec = Math.max(1, gpsElapsedSec);
-    const distanceM = Math.max(0, Math.round(gpsDistanceM));
-    const avgPaceSec = distanceM > 0 ? Math.round(durationSec / (distanceM / 1000)) : null;
+    const durationSec = Math.max(1, Math.round(gpsElapsedSec));
+    const distanceM = Math.round(gpsDistanceM);
+
+    if (distanceM <= 0) {
+        showFeedback("Pređena distanca mora biti veća od 0 m da bi se GPS trening sačuvao u bazi.", "error");
+        saveGpsRunBtn.disabled = false;
+        return;
+    }
+
+    const validTrainingType = $("training-type")?.value;
+    const trainingType = validTrainingType && validTrainingType !== "rest"
+        ? validTrainingType
+        : "free_run";
 
     saveGpsRunBtn.disabled = true;
     saveGpsRunBtn.textContent = "Čuvanje…";
 
     try {
-        const payload = {
-            user_id: currentUser.id,
-            training_type: "free_run",
-            started_at: new Date(gpsStartTimeMs || Date.now()).toISOString(),
-            distance_m: distanceM,
-            duration_sec: durationSec,
-            avg_pace_sec: avgPaceSec
-        };
+        const { data: insertedSession, error } = await db
+            .from("training_sessions")
+            .insert({
+                user_id: currentUser.id,
+                training_type: trainingType,
+                started_at: new Date(gpsStartTimeMs || Date.now()).toISOString(),
+                distance_m: distanceM,
+                duration_sec: durationSec,
+                source: "gps"
+            })
+            .select("id")
+            .single();
 
-        if (privacyPref?.gps_history_collection && gpsPoints.length > 0) {
-            payload.gps_route = gpsPoints;
-        }
-
-        const { error } = await db.from("training_sessions").insert(payload);
         if (error) throw error;
+
+        await insertGpsPointsIfAllowed(insertedSession?.id);
 
         showFeedback("GPS trening je sačuvan.", "success");
         gpsPoints = [];
@@ -445,15 +470,12 @@ saveGpsRunBtn.addEventListener("click", async () => {
 // ============================================================
 
 function resetFormToDefaults() {
-    $("training-type").value = "easy_run";
-    $("started-at").value = toLocalDatetimeInputValue(new Date());
-    $("distance-km").value = "";
-    $("duration-input").value = "";
-    $("avg-pace-input").value = "";
-    $("calories-input").value = "";
-    $("avg-hr-input").value = "";
-    $("max-hr-input").value = "";
-    $("notes-input").value = "";
+    if ($("training-type")) $("training-type").value = "easy_run";
+    if ($("started-at")) $("started-at").value = toLocalDatetimeInputValue(new Date());
+    if ($("distance-km")) $("distance-km").value = "";
+    if ($("duration-input")) $("duration-input").value = "";
+    if ($("perceived-effort-input")) $("perceived-effort-input").value = "";
+    if ($("notes-input")) $("notes-input").value = "";
 }
 
 toggleManualBtn.addEventListener("click", () => {
@@ -479,63 +501,56 @@ formEl.addEventListener("submit", async (event) => {
 
     showFeedback("");
 
-    const trainingType = $("training-type").value || "easy_run";
-    const startedRaw = $("started-at").value;
+    const rawType = $("training-type")?.value || "easy_run";
+    const trainingType = rawType === "rest" ? "recovery_run" : rawType;
+
+    const startedRaw = $("started-at")?.value;
     const startedDate = startedRaw ? new Date(startedRaw) : new Date();
     if (Number.isNaN(startedDate.getTime())) {
         showFeedback("Izaberi ispravan datum i vreme početka.", "error");
         return;
     }
 
-    const distanceKmRaw = $("distance-km").value.trim();
+    const distanceKmRaw = $("distance-km")?.value.trim() || "";
     const distanceKm = Number(distanceKmRaw);
-    if (!distanceKmRaw || !Number.isFinite(distanceKm) || distanceKm < 0 || distanceKm > 300) {
-        showFeedback("Distanca (km) mora biti broj između 0 i 300.", "error");
+    if (!distanceKmRaw || !Number.isFinite(distanceKm) || distanceKm <= 0 || distanceKm > 300) {
+        showFeedback("Distanca (km) mora biti veća od 0 (do 300 km).", "error");
         return;
     }
 
-    const durationSec = parseTimeToSeconds($("duration-input").value);
+    const durationSec = parseTimeToSeconds($("duration-input")?.value);
     if (!Number.isFinite(durationSec) || durationSec <= 0) {
-        showFeedback("Trajanje mora biti u formatu mm:ss ili hh:mm:ss.", "error");
+        showFeedback("Trajanje mora biti u formatu mm:ss ili hh:mm:ss (veće od 0).", "error");
         return;
     }
 
     const distanceM = Math.round(distanceKm * 1000);
-    const manualPaceSec = parseOptionalPaceToSec($("avg-pace-input").value);
-    if (Number.isNaN(manualPaceSec)) {
-        showFeedback("Prosečan tempo mora biti u formatu mm:ss ili ostavljen prazan.", "error");
+
+    const effortRaw = $("perceived-effort-input")?.value ?? "";
+    const perceivedEffort = parseOptionalInt(effortRaw, 1, 10);
+    if (Number.isNaN(perceivedEffort)) {
+        showFeedback("Napor (perceived effort) mora biti ceo broj od 1 do 10.", "error");
         return;
     }
 
-    const computedPaceSec = manualPaceSec ?? (distanceM > 0 ? Math.round(durationSec / (distanceM / 1000)) : null);
-    const calories = parseOptionalInt($("calories-input").value, 0, 20000);
-    const avgHr = parseOptionalInt($("avg-hr-input").value, 30, 240);
-    const maxHr = parseOptionalInt($("max-hr-input").value, 30, 240);
-
-    if (Number.isNaN(calories) || Number.isNaN(avgHr) || Number.isNaN(maxHr)) {
-        showFeedback("Kalorije i puls moraju biti ispravni celi brojevi.", "error");
-        return;
-    }
-
-    const notes = $("notes-input").value.trim() || null;
+    const notes = $("notes-input")?.value.trim().slice(0, 2000) || null;
 
     saveSessionBtn.disabled = true;
     saveSessionBtn.textContent = "Čuvanje…";
 
     try {
-        const { error } = await db.from("training_sessions").insert({
+        const payload = {
             user_id: currentUser.id,
             training_type: trainingType,
             started_at: startedDate.toISOString(),
             distance_m: distanceM,
-            duration_sec: durationSec,
-            avg_pace_sec: computedPaceSec,
-            calories,
-            avg_hr: avgHr,
-            max_hr: maxHr,
-            notes
-        });
+            duration_sec: Math.round(durationSec),
+            perceived_effort: perceivedEffort,
+            notes,
+            source: "manual"
+        };
 
+        const { error } = await db.from("training_sessions").insert(payload);
         if (error) throw error;
 
         showFeedback("Trening je sačuvan.", "success");
@@ -585,7 +600,7 @@ function renderSelectedSession(session) {
     header.append(title, badge);
 
     const paceSec = session.distance_m > 0
-        ? (session.avg_pace_sec || session.duration_sec / (session.distance_m / 1000))
+        ? session.duration_sec / (session.distance_m / 1000)
         : null;
 
     const dl = document.createElement("dl");
@@ -595,8 +610,8 @@ function renderSelectedSession(session) {
         ["Distanca", formatDistanceKm(session.distance_m)],
         ["Trajanje", formatDurationHuman(session.duration_sec)],
         ["Prosečan tempo", formatPace(paceSec)],
-        ["Kalorije", session.calories ? `${session.calories} kcal` : "Nije uneto"],
-        ["Prosečan / Maks. puls", session.avg_hr ? `${session.avg_hr} / ${session.max_hr || "—"} bpm` : "Nije uneto"],
+        ["Izvor", SOURCE_LABELS[session.source] || session.source || "Ručno"],
+        ["Napor (1–10)", session.perceived_effort ? `${session.perceived_effort} / 10` : "Nije uneto"],
         ["Beleške", session.notes && session.notes.trim() ? session.notes.trim() : "Nema beleški"]
     ];
 
@@ -659,7 +674,7 @@ function renderSessionsList(sessions) {
 
         const pace = document.createElement("span");
         const paceSec = session.distance_m > 0
-            ? (session.avg_pace_sec || session.duration_sec / (session.distance_m / 1000))
+            ? session.duration_sec / (session.distance_m / 1000)
             : null;
         pace.textContent = formatPace(paceSec);
 
@@ -730,7 +745,7 @@ async function initTrainingPage() {
             safeQuery(
                 db
                     .from("training_sessions")
-                    .select("id, started_at, distance_m, duration_sec, training_type, avg_pace_sec, calories, avg_hr, max_hr, notes")
+                    .select("id, started_at, distance_m, duration_sec, training_type, perceived_effort, notes, source")
                     .eq("user_id", currentUser.id)
                     .order("started_at", { ascending: false }),
                 []
