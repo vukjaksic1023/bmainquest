@@ -1,16 +1,14 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr-Latn">
 
 <head>
 
     <meta charset="UTF-8">
-
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1">
-
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#080808">
 
-    <title>BMainQuest | Profile</title>
+    <title>BMainQuest | Profil</title>
 
     <!-- LOCAL CSS -->
     <link rel="stylesheet" href="css/style.css">
@@ -30,34 +28,37 @@
     <!-- =====================================
          SHARED NAVIGATION
     ====================================== -->
+
     <header class="app-header">
         <div class="app-header__inner">
+
             <a class="brand" href="home.html">
                 <span class="brand-icon" aria-hidden="true"></span>
                 BMAINQUEST<span class="brand-dot">.</span>
             </a>
 
-            <nav class="app-nav" aria-label="Main navigation">
+            <nav class="app-nav" aria-label="Glavna navigacija">
+
                 <a class="app-nav__link" href="home.html">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 10.5L12 3l9 7.5"></path>
                         <path d="M5 9.5V20h14V9.5"></path>
                     </svg>
-                    <span>Home</span>
+                    <span>Početna</span>
                 </a>
 
                 <a class="app-nav__link" href="training.html">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                     </svg>
-                    <span>Training</span>
+                    <span>Trening</span>
                 </a>
 
                 <a class="app-nav__link" href="coach.html">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
                     </svg>
-                    <span>AI Coach</span>
+                    <span>AI trener</span>
                 </a>
 
                 <a class="app-nav__link" href="marathon.html">
@@ -65,7 +66,7 @@
                         <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
                         <line x1="4" y1="22" x2="4" y2="15"></line>
                     </svg>
-                    <span>Marathon</span>
+                    <span>Maraton</span>
                 </a>
 
                 <a class="app-nav__link active" href="profil.html" aria-current="page">
@@ -73,511 +74,880 @@
                         <circle cx="12" cy="8" r="4"></circle>
                         <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
                     </svg>
-                    <span>Profile</span>
+                    <span>Profil</span>
                 </a>
+
             </nav>
+
         </div>
     </header>
 
     <!-- =====================================
          PROFILE PAGE
     ====================================== -->
+
     <main class="profile-layout">
         <div class="profile-container">
 
             <!-- PAGE HEADER -->
+
             <div class="profile-head">
+
                 <div>
-                    <span class="eyebrow">Runner Preferences &amp; Settings</span>
-                    <h1>Your Profile</h1>
+                    <span class="eyebrow">
+                        Preference i podešavanja trkača
+                    </span>
+
+                    <h1>Tvoj profil</h1>
                 </div>
-                <span class="badge" id="onboarding-badge">Checking profile…</span>
+
+                <span class="badge" id="onboarding-badge">
+                    Provera profila…
+                </span>
+
             </div>
 
             <!-- LOADING / FEEDBACK STATUS -->
+
             <p id="profile-status"
                class="status"
                role="status"
                aria-live="polite">
-                Checking your session and loading profile…
+                Provera korisničke sesije i učitavanje profila…
             </p>
 
             <!-- MAIN PROFILE CONTENT -->
-            <form id="profile-form" class="profile-sections" novalidate hidden>
 
-                <!-- 1. BASIC PROFILE -->
+            <form id="profile-form"
+                  class="profile-sections"
+                  novalidate
+                  hidden>
+
+                <!-- =====================================
+                     1. BASIC PROFILE
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-basic">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-basic">Basic Profile</h2>
-                            <p class="card-desc">Your runner identity and account details.</p>
+                            <h2 id="sec-basic">Osnovni podaci</h2>
+
+                            <p class="card-desc">
+                                Tvoji lični podaci i podaci o korisničkom nalogu.
+                            </p>
                         </div>
                     </div>
 
                     <div class="field-grid">
+
                         <div class="field">
-                            <label for="full-name">Full Name *</label>
+                            <label for="full-name">Ime i prezime *</label>
+
                             <input id="full-name"
                                    name="full_name"
                                    type="text"
                                    maxlength="100"
                                    required
-                                   placeholder="e.g. Nikola Kacavenda">
+                                   placeholder="Npr. Nikola Petrović">
                         </div>
 
                         <div class="field">
-                            <label for="account-email-input">Email Address</label>
+                            <label for="account-email-input">Imejl adresa</label>
+
                             <input id="account-email-input"
                                    name="email"
                                    type="email"
                                    readonly
                                    disabled>
                         </div>
+
                     </div>
 
-                    <label class="toggle-row">
-                        <span class="toggle-row__info">
-                            <strong>Mark profile onboarding as completed</strong>
-                            <span>Lets the dashboard know your core profile details are ready.</span>
-                        </span>
-                        <input id="onboarding-completed"
-                               name="onboarding_completed"
-                               type="checkbox"
-                               class="toggle-input">
-                    </label>
+                    <div class="toggle-list">
+
+                        <label class="toggle-row">
+
+                            <span class="toggle-row__info">
+                                <strong>Označi profil kao popunjen</strong>
+                                <span>
+                                    Potvrdi da si uneo osnovne podatke svog profila.
+                                </span>
+                            </span>
+
+                            <input id="onboarding-completed"
+                                   name="onboarding_completed"
+                                   type="checkbox"
+                                   class="toggle-input">
+
+                        </label>
+
+                    </div>
+
                 </section>
 
-                <!-- 2. RUNNING EXPERIENCE & PERSONAL RECORDS -->
+                <!-- =====================================
+                     2. RUNNING EXPERIENCE
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-experience">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-experience">Running Experience</h2>
-                            <p class="card-desc">Current training baseline and personal bests.</p>
+                            <h2 id="sec-experience">Iskustvo u trčanju</h2>
+
+                            <p class="card-desc">
+                                Trenutni nivo treninga i lični rekordi.
+                            </p>
                         </div>
                     </div>
 
                     <div class="field-grid">
+
                         <div class="field">
-                            <label for="experience-level">Experience Level</label>
+                            <label for="experience-level">Nivo iskustva</label>
+
                             <select id="experience-level" name="experience_level">
-                                <option value="">Not specified</option>
-                                <option value="beginner">Beginner</option>
-                                <option value="intermediate">Intermediate</option>
-                                <option value="advanced">Advanced</option>
+                                <option value="">Nije navedeno</option>
+                                <option value="beginner">Početnik</option>
+                                <option value="intermediate">Srednji nivo</option>
+                                <option value="advanced">Napredni nivo</option>
                             </select>
                         </div>
 
                         <div class="field">
-                            <label for="experience-months">Running Experience (months)</label>
+                            <label for="experience-months">
+                                Iskustvo u trčanju (meseci)
+                            </label>
+
                             <input id="experience-months"
                                    name="experience_months"
                                    type="number"
                                    min="0"
                                    max="1200"
                                    step="1"
-                                   placeholder="e.g. 18">
+                                   placeholder="Npr. 18">
                         </div>
 
                         <div class="field">
-                            <label for="runs-per-week">Runs Per Week (0–21)</label>
+                            <label for="runs-per-week">
+                                Broj trčanja nedeljno (0–21)
+                            </label>
+
                             <input id="runs-per-week"
                                    name="runs_per_week"
                                    type="number"
                                    min="0"
                                    max="21"
                                    step="1"
-                                   placeholder="e.g. 4">
+                                   placeholder="Npr. 4">
                         </div>
 
                         <div class="field">
-                            <label for="weekly-distance-km">Weekly Distance (km)</label>
+                            <label for="weekly-distance-km">
+                                Nedeljna kilometraža (km)
+                            </label>
+
                             <input id="weekly-distance-km"
                                    name="weekly_distance_km"
                                    type="number"
                                    min="0"
                                    max="500"
                                    step="0.1"
-                                   placeholder="e.g. 35">
+                                   placeholder="Npr. 35">
                         </div>
 
                         <div class="field">
-                            <label for="longest-run-km">Longest Run (km)</label>
+                            <label for="longest-run-km">
+                                Najduže trčanje (km)
+                            </label>
+
                             <input id="longest-run-km"
                                    name="longest_run_km"
                                    type="number"
                                    min="0"
                                    max="200"
                                    step="0.1"
-                                   placeholder="e.g. 21.1">
+                                   placeholder="Npr. 21,1">
                         </div>
 
                         <div class="field">
-                            <label for="average-pace">Average Pace (mm:ss /km)</label>
+                            <label for="average-pace">
+                                Prosečan tempo (mm:ss /km)
+                            </label>
+
                             <input id="average-pace"
                                    name="average_pace"
                                    type="text"
-                                   placeholder="e.g. 05:15">
+                                   placeholder="Npr. 05:15">
                         </div>
 
                         <div class="field">
-                            <label for="completed-marathons">Completed Marathons</label>
+                            <label for="completed-marathons">
+                                Broj završenih maratona
+                            </label>
+
                             <input id="completed-marathons"
                                    name="completed_marathons"
                                    type="number"
                                    min="0"
                                    max="200"
                                    step="1"
-                                   placeholder="e.g. 1">
+                                   placeholder="Npr. 1">
                         </div>
+
                     </div>
 
-                    <h3 class="subheading">Personal Records (optional, mm:ss or hh:mm:ss)</h3>
+                    <h3 class="subheading">
+                        Lični rekordi (opciono, mm:ss ili hh:mm:ss)
+                    </h3>
+
                     <div class="field-grid field-grid--4">
+
                         <div class="field">
-                            <label for="pr-5k">5K Best</label>
-                            <input id="pr-5k" name="pr_5k" type="text" placeholder="e.g. 22:30">
+                            <label for="pr-5k">Rekord na 5 km</label>
+
+                            <input id="pr-5k"
+                                   name="pr_5k"
+                                   type="text"
+                                   placeholder="Npr. 22:30">
                         </div>
 
                         <div class="field">
-                            <label for="pr-10k">10K Best</label>
-                            <input id="pr-10k" name="pr_10k" type="text" placeholder="e.g. 47:00">
+                            <label for="pr-10k">Rekord na 10 km</label>
+
+                            <input id="pr-10k"
+                                   name="pr_10k"
+                                   type="text"
+                                   placeholder="Npr. 47:00">
                         </div>
 
                         <div class="field">
-                            <label for="pr-half">Half Marathon</label>
-                            <input id="pr-half" name="pr_half" type="text" placeholder="e.g. 01:45:00">
+                            <label for="pr-half">Rekord u polumaratonu</label>
+
+                            <input id="pr-half"
+                                   name="pr_half"
+                                   type="text"
+                                   placeholder="Npr. 01:45:00">
                         </div>
 
                         <div class="field">
-                            <label for="pr-marathon">Marathon Best</label>
-                            <input id="pr-marathon" name="pr_marathon" type="text" placeholder="e.g. 03:45:00">
+                            <label for="pr-marathon">Rekord u maratonu</label>
+
+                            <input id="pr-marathon"
+                                   name="pr_marathon"
+                                   type="text"
+                                   placeholder="Npr. 03:45:00">
                         </div>
+
                     </div>
+
                 </section>
 
-                <!-- 3. RUNNING GOALS -->
+                <!-- =====================================
+                     3. RUNNING GOALS
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-goals">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-goals">Goals &amp; Race Schedule</h2>
-                            <p class="card-desc">Target race, weekly availability, and preferred intensity.</p>
+                            <h2 id="sec-goals">Ciljevi i raspored trka</h2>
+
+                            <p class="card-desc">
+                                Ciljna trka, nedeljna dostupnost i željeni intenzitet treninga.
+                            </p>
                         </div>
                     </div>
 
                     <div class="field-grid">
+
                         <div class="field field--full">
-                            <label for="marathon-preset">Published Marathon Preset (optional)</label>
+                            <label for="marathon-preset">
+                                Izaberi trku iz kalendara (opciono)
+                            </label>
+
                             <select id="marathon-preset" name="marathon_preset">
-                                <option value="">Custom / manual goal</option>
+                                <option value="">Sopstveni cilj / ručni unos</option>
                             </select>
                         </div>
 
                         <div class="field field--full">
-                            <label for="primary-goal">Primary Goal</label>
+                            <label for="primary-goal">Glavni cilj</label>
+
                             <input id="primary-goal"
                                    name="primary_goal"
                                    type="text"
                                    maxlength="500"
-                                   placeholder="e.g. Finish Belgrade Marathon under 4 hours">
+                                   placeholder="Npr. Završiti Beogradski maraton za manje od 4 sata">
                         </div>
 
                         <div class="field">
-                            <label for="target-distance-km">Target Distance (km)</label>
+                            <label for="target-distance-km">
+                                Ciljna udaljenost (km)
+                            </label>
+
                             <input id="target-distance-km"
                                    name="target_distance_km"
                                    type="number"
                                    min="0.1"
                                    max="200"
                                    step="0.001"
-                                   placeholder="e.g. 42.195">
+                                   placeholder="Npr. 42,195">
                         </div>
 
                         <div class="field">
-                            <label for="target-date">Target Race Date</label>
+                            <label for="target-date">Datum ciljne trke</label>
+
                             <input id="target-date"
                                    name="target_date"
                                    type="date">
                         </div>
 
                         <div class="field">
-                            <label for="target-time">Target Finish Time (hh:mm:ss or mm:ss)</label>
+                            <label for="target-time">
+                                Ciljno vreme završetka (hh:mm:ss ili mm:ss)
+                            </label>
+
                             <input id="target-time"
                                    name="target_time"
                                    type="text"
-                                   placeholder="e.g. 03:55:00">
+                                   placeholder="Npr. 03:55:00">
                         </div>
 
                         <div class="field">
-                            <label for="training-minutes">Session Length (minutes, 1–1440)</label>
+                            <label for="training-minutes">
+                                Trajanje treninga (minuti, 1–1440)
+                            </label>
+
                             <input id="training-minutes"
                                    name="training_minutes"
                                    type="number"
                                    min="1"
                                    max="1440"
                                    step="1"
-                                   placeholder="e.g. 60">
+                                   placeholder="Npr. 60">
                         </div>
 
                         <div class="field">
-                            <label for="preferred-intensity">Preferred Intensity</label>
+                            <label for="preferred-intensity">
+                                Željeni intenzitet
+                            </label>
+
                             <select id="preferred-intensity" name="preferred_intensity">
-                                <option value="">Not specified</option>
-                                <option value="low">Low</option>
-                                <option value="moderate">Moderate</option>
-                                <option value="high">High</option>
+                                <option value="">Nije navedeno</option>
+                                <option value="low">Nizak</option>
+                                <option value="moderate">Umeren</option>
+                                <option value="high">Visok</option>
                             </select>
                         </div>
+
                     </div>
 
                     <div class="field field--days">
-                        <span class="field-label">Available Training Days</span>
-                        <div class="days-group" role="group" aria-label="Available training days">
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="1"><span>Mon</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="2"><span>Tue</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="3"><span>Wed</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="4"><span>Thu</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="5"><span>Fri</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="6"><span>Sat</span></label>
-                            <label class="day-chip"><input type="checkbox" name="training_days" value="7"><span>Sun</span></label>
+
+                        <span class="field-label">
+                            Dostupni dani za trening
+                        </span>
+
+                        <div class="days-group"
+                             role="group"
+                             aria-label="Dostupni dani za trening">
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="1">
+                                <span>Pon</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="2">
+                                <span>Uto</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="3">
+                                <span>Sre</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="4">
+                                <span>Čet</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="5">
+                                <span>Pet</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="6">
+                                <span>Sub</span>
+                            </label>
+
+                            <label class="day-chip">
+                                <input type="checkbox" name="training_days" value="7">
+                                <span>Ned</span>
+                            </label>
+
                         </div>
                     </div>
+
                 </section>
 
-                <!-- 4. AI COACH PREFERENCES -->
+                <!-- =====================================
+                     4. AI COACH PREFERENCES
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-coach">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-coach">AI Coach Settings</h2>
-                            <p class="card-desc">How your AI Coach communicates and adapts guidance.</p>
+                            <h2 id="sec-coach">Podešavanja AI trenera</h2>
+
+                            <p class="card-desc">
+                                Odaberi kako AI trener komunicira sa tobom i prilagođava svoje savete.
+                            </p>
                         </div>
                     </div>
 
                     <div class="field-grid">
+
                         <div class="field">
-                            <label for="coach-personality">Coach Communication Style</label>
+                            <label for="coach-personality">
+                                Stil komunikacije trenera
+                            </label>
+
                             <select id="coach-personality" name="coach_personality">
-                                <option value="friendly">Friendly</option>
-                                <option value="motivational">Motivational</option>
-                                <option value="professional">Professional</option>
-                                <option value="direct">Direct</option>
+                                <option value="friendly">Prijateljski</option>
+                                <option value="motivational">Motivacioni</option>
+                                <option value="professional">Profesionalni</option>
+                                <option value="direct">Direktni</option>
                             </select>
                         </div>
 
                         <div class="field">
-                            <label for="feedback-frequency">Feedback Frequency</label>
+                            <label for="feedback-frequency">
+                                Učestalost povratnih informacija
+                            </label>
+
                             <select id="feedback-frequency" name="feedback_frequency">
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
+                                <option value="low">Niska</option>
+                                <option value="medium">Srednja</option>
+                                <option value="high">Visoka</option>
                             </select>
                         </div>
+
                     </div>
 
                     <div class="toggle-list">
+
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Voice Instructions</strong>
-                                <span>Spoken guidance cues during workouts.</span>
+                                <strong>Glasovne instrukcije</strong>
+                                <span>Glasovno navođenje tokom treninga.</span>
                             </span>
-                            <input id="voice-instructions" type="checkbox" class="toggle-input">
+
+                            <input id="voice-instructions"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Motivational Messages</strong>
-                                <span>Encouragement and milestone check-ins.</span>
+                                <strong>Motivacione poruke</strong>
+                                <span>
+                                    Poruke podrške i obaveštenja o dostignutim ciljevima.
+                                </span>
                             </span>
-                            <input id="motivational-messages" type="checkbox" class="toggle-input">
+
+                            <input id="motivational-messages"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Pace Guidance</strong>
-                                <span>Target pace alerts and split feedback.</span>
+                                <strong>Kontrola tempa</strong>
+                                <span>
+                                    Obaveštenja o ciljnom tempu i povratne informacije po deonicama.
+                                </span>
                             </span>
-                            <input id="pace-guidance" type="checkbox" class="toggle-input">
+
+                            <input id="pace-guidance"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Hydration Reminders</strong>
-                                <span>Reminders to drink water during longer efforts.</span>
+                                <strong>Podsetnici za hidrataciju</strong>
+                                <span>
+                                    Podsetnici za unos vode tokom dužih treninga.
+                                </span>
                             </span>
-                            <input id="hydration-reminders" type="checkbox" class="toggle-input">
+
+                            <input id="hydration-reminders"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Personalized Training Plans</strong>
-                                <span>Allow AI Coach to tailor plans to your profile.</span>
+                                <strong>Personalizovani planovi treninga</strong>
+                                <span>
+                                    Dozvoli AI treneru da prilagodi planove tvom profilu.
+                                </span>
                             </span>
-                            <input id="personalized-training-plans" type="checkbox" class="toggle-input">
+
+                            <input id="personalized-training-plans"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Adaptive Training</strong>
-                                <span>Adjust upcoming workouts based on recent progress.</span>
+                                <strong>Adaptivni trening</strong>
+                                <span>
+                                    Prilagođavanje budućih treninga na osnovu dosadašnjeg napretka.
+                                </span>
                             </span>
-                            <input id="adaptive-training" type="checkbox" class="toggle-input">
+
+                            <input id="adaptive-training"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
+
                     </div>
+
                 </section>
 
-                <!-- 5. MUSIC PREFERENCES -->
+                <!-- =====================================
+                     5. MUSIC PREFERENCES
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-music">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-music">Music Preferences</h2>
-                            <p class="card-desc">Soundtrack preferences for your runs (up to 20 genres and 30 artists).</p>
+                            <h2 id="sec-music">Muzičke preference</h2>
+
+                            <p class="card-desc">
+                                Podesi muziku za svoje treninge (do 20 žanrova i 30 izvođača).
+                            </p>
                         </div>
                     </div>
 
                     <div class="field-grid">
+
                         <div class="field">
-                            <label for="music-genres">Favorite Genres (comma-separated)</label>
+                            <label for="music-genres">
+                                Omiljeni žanrovi (odvojeni zarezom)
+                            </label>
+
                             <input id="music-genres"
                                    name="genres"
                                    type="text"
-                                   placeholder="e.g. Electronic, Synthwave, Rock">
+                                   placeholder="Npr. Elektronska muzika, Synthwave, Rok">
                         </div>
 
                         <div class="field">
-                            <label for="music-artists">Favorite Artists (comma-separated)</label>
+                            <label for="music-artists">
+                                Omiljeni izvođači (odvojeni zarezom)
+                            </label>
+
                             <input id="music-artists"
                                    name="favorite_artists"
                                    type="text"
-                                   placeholder="e.g. Daft Punk, Kavinsky">
+                                   placeholder="Npr. Daft Punk, Kavinsky">
                         </div>
 
                         <div class="field">
-                            <label for="preferred-energy">Preferred Music Energy</label>
+                            <label for="preferred-energy">
+                                Željeni nivo energije muzike
+                            </label>
+
                             <select id="preferred-energy" name="preferred_energy">
-                                <option value="">Not specified</option>
-                                <option value="low">Low</option>
-                                <option value="medium">Medium</option>
-                                <option value="high">High</option>
-                                <option value="mixed">Mixed</option>
+                                <option value="">Nije navedeno</option>
+                                <option value="low">Nizak</option>
+                                <option value="medium">Srednji</option>
+                                <option value="high">Visok</option>
+                                <option value="mixed">Raznovrstan</option>
                             </select>
                         </div>
+
                     </div>
 
                     <div class="toggle-list">
+
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Automatic Selection</strong>
-                                <span>Automatically pick tracks matching your preferences.</span>
+                                <strong>Automatski izbor muzike</strong>
+                                <span>
+                                    Automatski izbor pesama u skladu sa tvojim muzičkim preferencama.
+                                </span>
                             </span>
-                            <input id="automatic-selection" type="checkbox" class="toggle-input">
+
+                            <input id="automatic-selection"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Adapt to Pace</strong>
-                                <span>Match music tempo/energy to your running pace.</span>
+                                <strong>Prilagođavanje tempu trčanja</strong>
+                                <span>
+                                    Usklađivanje tempa i energije muzike sa tvojim tempom trčanja.
+                                </span>
                             </span>
-                            <input id="adapt-to-pace" type="checkbox" class="toggle-input">
+
+                            <input id="adapt-to-pace"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Reduce Volume During Voice</strong>
-                                <span>Lower music volume when AI Coach speaks.</span>
+                                <strong>Smanji jačinu muzike tokom instrukcija</strong>
+                                <span>
+                                    Smanjivanje jačine muzike dok AI trener govori.
+                                </span>
                             </span>
-                            <input id="reduce-volume-during-voice" type="checkbox" class="toggle-input">
+
+                            <input id="reduce-volume-during-voice"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
+
                     </div>
+
                 </section>
 
-                <!-- 6. PRIVACY PREFERENCES -->
+                <!-- =====================================
+                     6. PRIVACY PREFERENCES
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-privacy">
+
                     <div class="card-top">
                         <div>
-                            <h2 id="sec-privacy">Privacy &amp; Permissions</h2>
-                            <p class="card-desc">Control how your workout, location, and personalization data is used. Enabling <strong>Training Data Collection</strong> is required to save new training sessions.</p>
+
+                            <h2 id="sec-privacy">Privatnost i dozvole</h2>
+
+                            <p class="card-desc">
+                                Kontroliši način korišćenja podataka o treninzima,
+                                lokaciji i personalizaciji.
+
+                                Opcija <strong>Prikupljanje podataka o treninzima</strong>
+                                mora biti uključena za čuvanje novih treninga.
+                            </p>
+
                         </div>
                     </div>
 
                     <div class="toggle-list">
+
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Training Data Collection</strong>
-                                <span>Allow recording and storing completed training sessions.</span>
+                                <strong>Prikupljanje podataka o treninzima</strong>
+                                <span>
+                                    Dozvoli evidentiranje i čuvanje završenih treninga.
+                                </span>
                             </span>
-                            <input id="training-data-collection" type="checkbox" class="toggle-input">
+
+                            <input id="training-data-collection"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Location Tracking</strong>
-                                <span>Allow live location access during active runs.</span>
+                                <strong>Praćenje lokacije</strong>
+                                <span>
+                                    Dozvoli pristup lokaciji tokom aktivnih treninga.
+                                </span>
                             </span>
-                            <input id="location-tracking" type="checkbox" class="toggle-input">
+
+                            <input id="location-tracking"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>GPS History Collection</strong>
-                                <span>Save route GPS points for completed sessions.</span>
+                                <strong>Čuvanje GPS istorije</strong>
+                                <span>
+                                    Dozvoli čuvanje GPS tačaka rute završenih treninga.
+                                </span>
                             </span>
-                            <input id="gps-history-collection" type="checkbox" class="toggle-input">
+
+                            <input id="gps-history-collection"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>AI Personalization</strong>
-                                <span>Allow AI Coach to personalize guidance using your data.</span>
+                                <strong>AI personalizacija</strong>
+                                <span>
+                                    Dozvoli AI treneru da koristi tvoje podatke za personalizovanje saveta.
+                                </span>
                             </span>
-                            <input id="ai-personalization" type="checkbox" class="toggle-input">
+
+                            <input id="ai-personalization"
+                                   type="checkbox"
+                                   class="toggle-input">
+
+                        </label>
+
+                        <!-- NEW: AI CHAT HISTORY -->
+
+                        <label class="toggle-row">
+
+                            <span class="toggle-row__info">
+                                <strong>Istorija AI razgovora</strong>
+                                <span>
+                                    Dozvoli čuvanje razgovora sa AI trenerom i njihov kasniji nastavak.
+                                </span>
+                            </span>
+
+                            <input id="ai-chat-history"
+                                   name="ai_chat_history"
+                                   type="checkbox"
+                                   class="toggle-input">
+
+                        </label>
+
+                        <!-- NEW: AI LONG-TERM MEMORY -->
+
+                        <label class="toggle-row">
+
+                            <span class="toggle-row__info">
+                                <strong>Dugoročna AI memorija</strong>
+                                <span>
+                                    Dozvoli AI treneru da pamti relevantne informacije za buduće razgovore.
+                                </span>
+                            </span>
+
+                            <input id="ai-long-term-memory"
+                                   name="ai_long_term_memory"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
 
                         <label class="toggle-row">
+
                             <span class="toggle-row__info">
-                                <strong>Music Personalization</strong>
-                                <span>Personalize music recommendations during workouts.</span>
+                                <strong>Personalizacija muzike</strong>
+                                <span>
+                                    Prilagođavanje muzičkih preporuka tokom treninga.
+                                </span>
                             </span>
-                            <input id="music-personalization" type="checkbox" class="toggle-input">
+
+                            <input id="music-personalization"
+                                   type="checkbox"
+                                   class="toggle-input">
+
                         </label>
+
                     </div>
+
                 </section>
 
-                <!-- 7. STATISTICS SNAPSHOT -->
+                <!-- =====================================
+                     7. STATISTICS SNAPSHOT
+                ====================================== -->
+
                 <section class="profile-card" aria-labelledby="sec-stats">
+
                     <div class="card-top">
+
                         <div>
-                            <h2 id="sec-stats">Statistics Summary</h2>
-                            <p class="card-desc">Live summary from your recorded training sessions.</p>
+
+                            <h2 id="sec-stats">Pregled statistike</h2>
+
+                            <p class="card-desc">
+                                Aktuelna statistika na osnovu evidentiranih treninga.
+                            </p>
+
                         </div>
-                        <a class="text-button" href="home.html">Full dashboard →</a>
+
+                        <a class="text-button" href="home.html">
+                            Detaljan pregled →
+                        </a>
+
                     </div>
 
                     <div class="mini-stats">
+
                         <div class="mini-stat">
-                            <span>Total Distance</span>
-                            <strong id="prof-stat-distance">0.0 km</strong>
+                            <span>Ukupna udaljenost</span>
+                            <strong id="prof-stat-distance">0,0 km</strong>
                         </div>
+
                         <div class="mini-stat">
-                            <span>Completed Runs</span>
+                            <span>Završeni treninzi</span>
                             <strong id="prof-stat-runs">0</strong>
                         </div>
+
                         <div class="mini-stat">
-                            <span>Average Pace</span>
+                            <span>Prosečan tempo</span>
                             <strong id="prof-stat-pace">--:-- /km</strong>
                         </div>
+
                     </div>
+
                 </section>
 
-                <!-- SAVE & ACCOUNT ACTIONS -->
+                <!-- =====================================
+                     SAVE & ACCOUNT ACTIONS
+                ====================================== -->
+
                 <div class="profile-actions">
-                    <button id="save-profile" class="primary save-btn" type="submit">
-                        Save Changes
+
+                    <button id="save-profile"
+                            class="primary save-btn"
+                            type="submit">
+
+                        Sačuvaj izmene
                         <span aria-hidden="true">→</span>
+
                     </button>
 
-                    <button id="logout" class="btn-logout" type="button">
-                        Log out
+                    <button id="logout"
+                            class="btn-logout"
+                            type="button">
+
+                        Odjavi se
                         <span aria-hidden="true">→</span>
+
                     </button>
+
                 </div>
 
             </form>
