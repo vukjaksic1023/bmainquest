@@ -1,5 +1,6 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sr-Latn">
 
 <head>
 
@@ -10,7 +11,7 @@
 
     <meta name="theme-color" content="#080808">
 
-    <title>BMainQuest | Home</title>
+    <title>BMainQuest | Početna</title>
 
     <!-- LOCAL CSS -->
     <link rel="stylesheet" href="css/style.css">
@@ -37,27 +38,27 @@
                 BMAINQUEST<span class="brand-dot">.</span>
             </a>
 
-            <nav class="app-nav" aria-label="Main navigation">
+            <nav class="app-nav" aria-label="Glavna navigacija">
                 <a class="app-nav__link active" href="home.html" aria-current="page">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M3 10.5L12 3l9 7.5"></path>
                         <path d="M5 9.5V20h14V9.5"></path>
                     </svg>
-                    <span>Home</span>
+                    <span>Početna</span>
                 </a>
 
                 <a class="app-nav__link" href="training.html">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
                     </svg>
-                    <span>Training</span>
+                    <span>Trening</span>
                 </a>
 
                 <a class="app-nav__link" href="coach.html">
                     <svg class="app-nav__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                         <path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"></path>
                     </svg>
-                    <span>AI Coach</span>
+                    <span>AI trener</span>
                 </a>
 
                 <a class="app-nav__link" href="marathon.html">
@@ -65,7 +66,7 @@
                         <path d="M4 15s1-1 4-1 5 2 8 2 4-1 4-1V3s-1 1-4 1-5-2-8-2-4 1-4 1z"></path>
                         <line x1="4" y1="22" x2="4" y2="15"></line>
                     </svg>
-                    <span>Marathon</span>
+                    <span>Maraton</span>
                 </a>
 
                 <a class="app-nav__link" href="profil.html">
@@ -73,8 +74,9 @@
                         <circle cx="12" cy="8" r="4"></circle>
                         <path d="M4 20c1.8-3.8 5-6 8-6s6.2 2.2 8 6"></path>
                     </svg>
-                    <span>Profile</span>
+                    <span>Profil</span>
                 </a>
+
             </nav>
         </div>
     </header>
@@ -90,7 +92,7 @@
                class="status"
                role="status"
                aria-live="polite">
-                Checking your session…
+                Provera korisničke sesije…
             </p>
 
             <!-- AUTHENTICATED DASHBOARD CONTENT -->
@@ -99,55 +101,55 @@
                 <!-- ONBOARDING / PROFILE COMPLETION BANNER -->
                 <div id="profile-banner" class="dashboard-banner" hidden>
                     <div class="dashboard-banner__text">
-                        <strong>Complete your runner profile</strong>
-                        <span>Add your running experience, target race, and preferences so your AI Coach can personalize your plan.</span>
+                        <strong>Upotpuni svoj trkački profil</strong>
+                        <span>Unesi svoje iskustvo u trčanju, ciljnu trku i preference kako bi AI trener mogao da prilagodi tvoj plan treninga.</span>
                     </div>
-                    <a class="btn-secondary" href="profil.html">Set up profile →</a>
+                    <a class="btn-secondary" href="profil.html">Podesi profil →</a>
                 </div>
 
                 <!-- HERO WELCOME + MARATHON COUNTDOWN -->
-                <section class="hero-grid" aria-label="Runner overview">
+                <section class="hero-grid" aria-label="Pregled trkačkog profila">
                     <article class="dash-card hero-card">
-                        <span class="eyebrow" id="today-date">Runner Dashboard</span>
-                        <h1 id="welcome">Welcome, runner.</h1>
+                        <span class="eyebrow" id="today-date">Pregled aktivnosti</span>
+                        <h1 id="welcome">Dobro došao, trkaču!</h1>
                         <p class="hero-subtitle" id="hero-subtitle">
-                            Track your mileage, monitor goal progress, and stay ready for race day.
+                            Prati pređenu kilometražu, napredak ka cilju i pripremi se za dan trke.
                         </p>
 
                         <div class="quick-actions">
                             <a class="primary action-primary" href="training.html">
-                                Start Training
+                                Započni trening
                                 <span aria-hidden="true">→</span>
                             </a>
                             <a class="btn-secondary" href="coach.html">
-                                Open AI Coach
+                                Otvori AI trenera
                             </a>
                             <a class="btn-secondary" href="profil.html">
-                                Edit Profile
+                                Uredi profil
                             </a>
                         </div>
                     </article>
 
                     <article class="dash-card countdown-card" aria-labelledby="countdown-heading">
                         <div class="card-header">
-                            <span class="card-kicker">Target Race</span>
-                            <span class="badge" id="countdown-badge">No date set</span>
+                            <span class="card-kicker">Ciljna trka</span>
+                            <span class="badge" id="countdown-badge">Datum nije podešen</span>
                         </div>
 
                         <h2 id="countdown-heading" class="goal-title">
-                            <span id="goal-title">No active goal yet</span>
+                            <span id="goal-title">Nema aktivnog cilja</span>
                         </h2>
                         <p class="goal-meta" id="goal-meta">
-                            Set your target marathon and race date in your profile to start the countdown.
+                            Podesi ciljni maraton i datum trke na svom profilu kako bi započelo odbrojavanje.
                         </p>
 
                         <div class="countdown-box" id="countdown-box" hidden>
                             <span class="countdown-number" id="countdown-days">--</span>
-                            <span class="countdown-unit" id="countdown-label">days remaining</span>
+                            <span class="countdown-unit" id="countdown-label">dana do trke</span>
                         </div>
 
                         <a class="text-button card-link" href="profil.html" id="goal-action-link">
-                            Configure goal in Profile →
+                            Podesi cilj na profilu →
                         </a>
                     </article>
                 </section>
@@ -155,55 +157,55 @@
                 <!-- OVERALL TRAINING STATS -->
                 <section class="dash-section" aria-labelledby="stats-heading">
                     <div class="section-head">
-                        <h2 id="stats-heading">Training Overview</h2>
-                        <span class="section-note" id="stats-source-note">All recorded sessions</span>
+                        <h2 id="stats-heading">Pregled treninga</h2>
+                        <span class="section-note" id="stats-source-note">Svi evidentirani treninzi</span>
                     </div>
 
                     <div class="stats-grid">
                         <article class="dash-card stat-card">
-                            <span class="stat-label">Total Distance</span>
-                            <strong class="stat-value" id="stat-total-distance">0.0 km</strong>
-                            <span class="stat-sub" id="stat-total-distance-sub">No runs logged yet</span>
+                            <span class="stat-label">Ukupna udaljenost</span>
+                            <strong class="stat-value" id="stat-total-distance">0,0 km</strong>
+                            <span class="stat-sub" id="stat-total-distance-sub">Još nema evidentiranih trčanja</span>
                         </article>
 
                         <article class="dash-card stat-card">
-                            <span class="stat-label">Completed Runs</span>
+                            <span class="stat-label">Završeni treninzi</span>
                             <strong class="stat-value" id="stat-total-runs">0</strong>
-                            <span class="stat-sub" id="stat-total-runs-sub">Start a session to track progress</span>
+                            <span class="stat-sub" id="stat-total-runs-sub">Započni trening i prati svoj napredak</span>
                         </article>
 
                         <article class="dash-card stat-card">
-                            <span class="stat-label">Average Pace</span>
+                            <span class="stat-label">Prosečan tempo</span>
                             <strong class="stat-value" id="stat-avg-pace">--:-- /km</strong>
-                            <span class="stat-sub" id="stat-avg-pace-sub">Calculated from logged runs</span>
+                            <span class="stat-sub" id="stat-avg-pace-sub">Izračunato na osnovu evidentiranih trčanja</span>
                         </article>
 
                         <article class="dash-card stat-card">
-                            <span class="stat-label">This Week</span>
-                            <strong class="stat-value" id="stat-week-distance">0.0 km</strong>
-                            <span class="stat-sub" id="stat-week-runs">0 runs since Monday</span>
+                            <span class="stat-label">Ove nedelje</span>
+                            <strong class="stat-value" id="stat-week-distance">0,0 km</strong>
+                            <span class="stat-sub" id="stat-week-runs">0 treninga od ponedeljka</span>
                         </article>
                     </div>
                 </section>
 
                 <!-- GOAL PROGRESS + NEXT PLANNED WORKOUT -->
-                <section class="split-grid" aria-label="Goal progress and next workout">
+                <section class="split-grid" aria-label="Napredak ka cilju i sledeći trening">
 
                     <!-- GOAL PROGRESS CARD -->
                     <article class="dash-card" aria-labelledby="progress-heading">
                         <div class="card-header">
-                            <h2 id="progress-heading">Goal Progress</h2>
+                            <h2 id="progress-heading">Napredak ka cilju</h2>
                             <span class="badge" id="goal-distance-badge">—</span>
                         </div>
 
                         <div id="goal-progress-empty" class="empty-state">
-                            <p>You haven't set a running goal yet. Choose a target distance, race date, and weekly schedule in your profile.</p>
-                            <a class="btn-secondary" href="profil.html">Set running goal</a>
+                            <p>Još nisi postavio cilj trčanja. Na svom profilu izaberi ciljnu udaljenost, datum trke i nedeljni raspored treninga.</p>
+                            <a class="btn-secondary" href="profil.html">Postavi cilj trčanja</a>
                         </div>
 
                         <div id="goal-progress-content" hidden>
                             <div class="progress-summary">
-                                <span id="progress-caption">Longest run vs. target distance</span>
+                                <span id="progress-caption">Najduže trčanje u odnosu na ciljnu udaljenost</span>
                                 <strong id="progress-percent">0%</strong>
                             </div>
 
@@ -213,20 +215,20 @@
 
                             <dl class="detail-list">
                                 <div class="detail-row">
-                                    <dt>Longest Recorded Run</dt>
-                                    <dd id="detail-longest-run">0.0 km</dd>
+                                    <dt>Najduže evidentirano trčanje</dt>
+                                    <dd id="detail-longest-run">0,0 km</dd>
                                 </div>
                                 <div class="detail-row">
-                                    <dt>Target Finish Time</dt>
-                                    <dd id="detail-target-time">Not set</dd>
+                                    <dt>Ciljno vreme završetka</dt>
+                                    <dd id="detail-target-time">Nije podešeno</dd>
                                 </div>
                                 <div class="detail-row">
-                                    <dt>Weekly Schedule</dt>
-                                    <dd id="detail-training-days">Not set</dd>
+                                    <dt>Nedeljni raspored</dt>
+                                    <dd id="detail-training-days">Nije podešeno</dd>
                                 </div>
                                 <div class="detail-row">
-                                    <dt>Preferred Intensity</dt>
-                                    <dd id="detail-intensity">Not set</dd>
+                                    <dt>Željeni intenzitet</dt>
+                                    <dd id="detail-intensity">Nije podešeno</dd>
                                 </div>
                             </dl>
                         </div>
@@ -235,32 +237,32 @@
                     <!-- NEXT PLANNED WORKOUT CARD -->
                     <article class="dash-card" aria-labelledby="workout-heading">
                         <div class="card-header">
-                            <h2 id="workout-heading">Next Planned Workout</h2>
-                            <span class="badge" id="workout-date-badge">No schedule</span>
+                            <h2 id="workout-heading">Sledeći planirani trening</h2>
+                            <span class="badge" id="workout-date-badge">Nema rasporeda</span>
                         </div>
 
                         <div id="workout-empty" class="empty-state">
-                            <p id="workout-empty-text">No upcoming workout is scheduled yet. Ask your AI Coach to generate a personalized training plan.</p>
-                            <a class="btn-secondary" href="coach.html">Generate plan with AI Coach</a>
+                            <p id="workout-empty-text">Još nema zakazanih treninga. Zatraži od AI trenera da kreira personalizovani plan treninga.</p>
+                            <a class="btn-secondary" href="coach.html">Kreiraj plan uz AI trenera</a>
                         </div>
 
                         <div id="workout-content" hidden>
                             <div class="workout-hero">
-                                <span class="workout-type" id="workout-type">Easy Run</span>
-                                <span class="workout-plan-name" id="workout-plan-name">Active Training Plan</span>
+                                <span class="workout-type" id="workout-type">Lagano trčanje</span>
+                                <span class="workout-plan-name" id="workout-plan-name">Aktivni plan treninga</span>
                             </div>
 
                             <div class="workout-metrics">
                                 <div class="mini-metric">
-                                    <span>Distance</span>
+                                    <span>Udaljenost</span>
                                     <strong id="workout-distance">—</strong>
                                 </div>
                                 <div class="mini-metric">
-                                    <span>Duration</span>
+                                    <span>Trajanje</span>
                                     <strong id="workout-duration">—</strong>
                                 </div>
                                 <div class="mini-metric">
-                                    <span>Target Pace</span>
+                                    <span>Ciljni tempo</span>
                                     <strong id="workout-pace">—</strong>
                                 </div>
                             </div>
@@ -268,7 +270,7 @@
                             <p class="workout-instructions" id="workout-instructions" hidden></p>
 
                             <div class="workout-actions">
-                                <a class="btn-secondary" href="training.html">Go to Training →</a>
+                                <a class="btn-secondary" href="training.html">Idi na trening →</a>
                             </div>
                         </div>
                     </article>
@@ -278,13 +280,13 @@
                 <!-- RECENT SESSIONS + ACCOUNT FOOTER -->
                 <section class="dash-section" aria-labelledby="recent-heading">
                     <div class="section-head">
-                        <h2 id="recent-heading">Recent Sessions</h2>
-                        <a class="text-button" href="training.html">View training log →</a>
+                        <h2 id="recent-heading">Nedavni treninzi</h2>
+                        <a class="text-button" href="training.html">Pogledaj istoriju treninga →</a>
                     </div>
 
                     <div class="dash-card">
                         <div id="recent-empty" class="empty-state">
-                            <p>No training sessions recorded yet. Complete a GPS or manual run on the Training page to see your history here.</p>
+                            <p>Još nema evidentiranih treninga. Završi trening uz GPS praćenje ili ručno evidentiraj trčanje na stranici Trening kako bi ovde video svoju istoriju.</p>
                         </div>
 
                         <ul class="session-list" id="recent-list" hidden></ul>
@@ -293,9 +295,9 @@
 
                 <!-- ACCOUNT BAR -->
                 <footer class="account-bar">
-                    <span class="account-email" id="account-email">Signed in</span>
+                    <span class="account-email" id="account-email">Prijavljen korisnik</span>
                     <button class="btn-logout" id="logout" type="button">
-                        Log out
+                        Odjavi se
                         <span aria-hidden="true">→</span>
                     </button>
                 </footer>
