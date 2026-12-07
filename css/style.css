@@ -464,3 +464,36 @@ input:focus-visible {
    BMAINQUEST
    PEACE N LOVE TEAM
 ============================================================ */
+
+
+
+/* BMAINQUEST LOGO */
+
+/* BMAINQUEST LOGO */
+
+.app-logo {
+    display: block;
+    width: auto;
+    height: 76px;
+    max-width: 324px;
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+/* MOBILE LOGO */
+
+@media (max-width: 780px) {
+    .app-logo {
+        height: 58px;
+        max-width: 220px;
+    }
+}
+
+/* SMALL MOBILE DEVICES */
+
+@media (max-width: 370px) {
+    .app-logo {
+        height: 48px;
+        max-width: 180px;
+    }
+}
