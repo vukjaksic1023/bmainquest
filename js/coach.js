@@ -1,4 +1,3 @@
-
 "use strict";
 
 (() => {
@@ -111,6 +110,7 @@
         setControls();
 
         if (typeof db === "undefined" || !db) {
+
             showPageStatus(
                 "Veza sa bazom podataka nije dostupna.",
                 true
@@ -664,9 +664,27 @@
 
         const { status, code } = details;
 
-        // DAILY LIMITS
-
         switch (code) {
+
+            // PRIVACY SETTINGS CHANGED
+
+            case "Privacy settings changed":
+
+                return (
+                    "Podešavanja privatnosti su promenjena. " +
+                    "Proveri podešavanja profila i pokušaj ponovo."
+                );
+
+            // HTTP BODY SIZE LIMIT
+
+            case "Request body too large":
+
+                return (
+                    "Zahtev je prevelik. " +
+                    "Pokreni novi razgovor i pokušaj ponovo."
+                );
+
+            // PERSONAL DAILY LIMIT
 
             case "daily_limit":
 
@@ -675,6 +693,8 @@
                     "u poslednja 24 sata. Pokušaj ponovo " +
                     "kada se oslobodi tvoja dnevna kvota."
                 );
+
+            // GLOBAL DAILY LIMIT
 
             case "global_daily_limit":
 
@@ -1929,9 +1949,22 @@
 
             if (!responseReceived) {
 
+                // The server rejected this request
+                // before contacting the AI model.
+                // Allow a new request ID after a
+                // confirmed privacy-related rejection.
+
+                if (
+                    details.code === "Privacy settings changed" &&
+                    pendingRequest === request
+                ) {
+                    pendingRequest = null;
+                }
+
                 userMessageElement.remove();
 
-                // Keep the same request ID for a manual retry.
+                // Otherwise keep the same request ID
+                // for a manual retry.
 
                 elements.input.value = message;
 
