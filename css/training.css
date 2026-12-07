@@ -1,170 +1,1288 @@
 /* ============================================================
    BMAINQUEST - LUNAR ECLIPSE
-   TRAINING PAGE STYLESHEET (css/training.css)
+   TRAINING PAGE
+   Team: Peace N Love
+   File: css/training.css
 ============================================================ */
 
-.belgrade-map {
+
+/* ============================================================
+   01. BASE LAYOUT
+============================================================ */
+
+.training-dashboard,
+.training-dashboard *,
+.training-dashboard *::before,
+.training-dashboard *::after {
+    box-sizing: border-box;
+}
+
+.training-dashboard {
     width: 100%;
-    height: 360px;
-    margin-top: 14px;
-    border: 1px solid var(--line);
-    border-radius: 16px;
-    overflow: hidden;
-    background: var(--panel);
-    z-index: 1;
+    max-width: 1120px;
+    margin: 0 auto;
+    min-width: 0;
 }
 
-.tracker-meta-strip {
+.training-dashboard [hidden] {
+    display: none !important;
+}
+
+.training-dashboard #training-content {
     display: flex;
-    flex-wrap: wrap;
-    gap: 18px;
-    margin-top: 12px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
-    border-radius: 12px;
-    background: var(--panel);
-    color: var(--muted);
-    font-size: 13px;
+    flex-direction: column;
+    gap: 24px;
+    min-width: 0;
 }
 
-.tracker-meta-strip strong {
-    color: var(--text);
+.training-dashboard .dash-section {
+    min-width: 0;
 }
 
-.tracker-controls {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    margin-top: 16px;
+.training-dashboard .dash-card {
+    min-width: 0;
 }
 
-.tracker-controls .action-primary {
-    width: auto;
-    min-height: 46px;
-    margin-top: 0;
-    padding: 11px 18px;
+.training-dashboard .field-hint {
+    margin: 10px 0 0;
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+    line-height: 1.6;
+}
+
+.training-dashboard .empty-note {
+    color: var(--muted, #aaa39a);
     font-size: 14px;
+    line-height: 1.6;
 }
 
-.manual-trigger-bar {
+.training-dashboard button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+
+/* ============================================================
+   02. TRAINING HERO
+============================================================ */
+
+.training-dashboard .training-hero {
+    position: relative;
+    overflow: hidden;
+
+    padding: 28px;
+
+    border: 1px solid rgba(255, 181, 46, 0.24);
+    border-radius: 22px;
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 101, 0, 0.16),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #1e160e,
+            #0e0d0c
+        );
+}
+
+.training-dashboard .training-hero__top {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    padding: 18px 22px;
-    border: 1px solid var(--line);
-    border-radius: 18px;
-    background: linear-gradient(155deg, #181410, #0e0d0c);
+    flex-wrap: wrap;
+    gap: 12px;
 }
 
-.manual-trigger-bar h2 {
-    margin: 0 0 4px;
-    color: var(--text);
-    font-size: 19px;
+.training-dashboard .training-hero h1 {
+    margin: 16px 0 10px;
+    color: var(--text, #fff5e6);
+    font-size: clamp(26px, 4vw, 38px);
     font-weight: 800;
+    letter-spacing: -0.04em;
+    line-height: 1.15;
 }
 
-.manual-drawer {
-    margin-top: 12px;
+.training-dashboard .training-hero .goal-meta {
+    max-width: 680px;
+    line-height: 1.7;
 }
 
-.training-form .field-grid {
+.training-dashboard .training-hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+
+/* ============================================================
+   03. TRAINING SESSION STATUS
+============================================================ */
+
+.training-dashboard #training-phase {
+    transition:
+        background-color 0.2s,
+        color 0.2s,
+        border-color 0.2s;
+}
+
+.training-dashboard #training-phase[data-phase="ready"] {
+    color: var(--gold-light, #ffd58a);
+}
+
+.training-dashboard #training-phase[data-phase="acquiring"] {
+    color: #ffbf59;
+    background: rgba(255, 181, 46, 0.09);
+    border-color: rgba(255, 181, 46, 0.35);
+}
+
+.training-dashboard #training-phase[data-phase="running"] {
+    color: #91dfad;
+    background: rgba(145, 223, 173, 0.08);
+    border-color: rgba(145, 223, 173, 0.35);
+
+    animation: bmq-training-pulse 2.4s ease-in-out infinite;
+}
+
+.training-dashboard #training-phase[data-phase="paused"] {
+    color: #ffbf59;
+    background: rgba(255, 181, 46, 0.09);
+}
+
+.training-dashboard #training-phase[data-phase="finished"] {
+    color: var(--text, #fff5e6);
+}
+
+.training-dashboard #training-phase[data-phase="saved"] {
+    color: #91dfad;
+    background: rgba(145, 223, 173, 0.08);
+    border-color: rgba(145, 223, 173, 0.35);
+}
+
+@keyframes bmq-training-pulse {
+    0%, 100% {
+        box-shadow: 0 0 0 rgba(145, 223, 173, 0);
+    }
+
+    50% {
+        box-shadow: 0 0 16px rgba(145, 223, 173, 0.15);
+    }
+}
+
+
+/* ============================================================
+   04. LIVE STATISTICS
+============================================================ */
+
+.training-dashboard .training-stats-grid {
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 14px;
 }
 
-.training-form .field {
+.training-dashboard .training-stats-grid .stat-card {
     display: flex;
     flex-direction: column;
-    gap: 6px;
+    justify-content: space-between;
+    gap: 8px;
+
+    min-height: 125px;
+    padding: 18px;
+
+    background:
+        linear-gradient(
+            155deg,
+            #191510,
+            #0e0d0c
+        );
 }
 
-.training-form .field--full {
-    grid-column: 1 / -1;
+.training-dashboard .training-stats-grid .stat-label {
+    color: var(--muted, #aaa39a);
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
 }
 
-.training-form label {
-    color: var(--text);
+.training-dashboard .training-stats-grid .stat-value {
+    color: var(--gold-light, #ffd58a);
+    font-size: clamp(19px, 2.3vw, 28px);
+    font-weight: 800;
+    line-height: 1.2;
+    letter-spacing: -0.035em;
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.training-dashboard .training-stats-grid .stat-sub {
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.training-dashboard #live-distance {
+    color: var(--accent, #ff6500);
+}
+
+.training-dashboard #live-gps-state {
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   05. GPS TRACKER
+============================================================ */
+
+.training-dashboard .tracker-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 24px;
+}
+
+.training-dashboard .tracker-section .card-header {
+    margin-bottom: 0;
+}
+
+.training-dashboard .tracker-section .goal-meta {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.training-dashboard .gps-training-type {
+    width: 100%;
+    max-width: 420px;
+}
+
+.training-dashboard .gps-training-type label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--text, #fff5e6);
     font-size: 13px;
     font-weight: 700;
 }
 
-.training-form input,
-.training-form select,
-.training-form textarea {
+.training-dashboard .gps-training-type select {
     width: 100%;
-    min-height: 44px;
-    padding: 10px 14px;
-    border: 1px solid var(--line);
+    min-height: 46px;
+    padding: 11px 14px;
+
+    border: 1px solid var(--line, #382a1e);
     border-radius: 12px;
-    background: var(--panel);
-    color: var(--text);
+
+    background: var(--panel, #171411);
+    color: var(--text, #fff5e6);
+
     font: inherit;
     font-size: 14px;
-    transition:
-        border-color 0.2s,
-        background-color 0.2s,
-        box-shadow 0.2s;
 }
 
-.training-form textarea {
-    min-height: 80px;
-    resize: vertical;
+.training-dashboard .gps-training-type select:focus-visible {
+    outline: 2px solid var(--accent, #ff6500);
+    outline-offset: 2px;
 }
 
-.training-form input:focus,
-.training-form select:focus,
-.training-form textarea:focus {
-    outline: none;
-    border-color: var(--gold);
-    background: var(--surface);
-    box-shadow: 0 0 0 3px rgba(255, 181, 46, 0.14);
+.training-dashboard .gps-training-type select:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
 }
 
-.form-actions-row {
+
+/* ============================================================
+   06. MAP PRIVACY CONTROL
+============================================================ */
+
+.training-dashboard .map-privacy-control {
+    padding: 14px 16px;
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 13px;
+    background: rgba(255, 181, 46, 0.035);
+}
+
+.training-dashboard .map-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--text, #fff5e6);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.training-dashboard .map-toggle input {
+    flex: 0 0 auto;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 1px 0 0;
+
+    accent-color: var(--accent, #ff6500);
+    cursor: pointer;
+}
+
+.training-dashboard .map-toggle input:focus-visible {
+    outline: 2px solid var(--gold, #ffb52e);
+    outline-offset: 3px;
+}
+
+.training-dashboard .map-privacy-control .field-hint {
+    margin-top: 8px;
+}
+
+
+/* ============================================================
+   07. LEAFLET MAP
+============================================================ */
+
+.training-dashboard .belgrade-map {
+    position: relative;
+
+    width: 100%;
+    height: 390px;
+    min-height: 240px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 16px;
+
+    background-color: #171411;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 181, 46, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 181, 46, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 30px 30px;
+
+    overflow: hidden;
+
+    isolation: isolate;
+    z-index: 0;
+}
+
+.training-dashboard .leaflet-container {
+    font-family: inherit;
+}
+
+.training-dashboard .leaflet-control-attribution {
+    font-size: 10px;
+    max-width: 100%;
+}
+
+.training-dashboard .leaflet-control-zoom {
+    overflow: hidden;
+    border-radius: 8px;
+}
+
+.training-dashboard .training-map-actions {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
-    gap: 12px;
-    margin-top: 16px;
+    gap: 8px;
 }
 
-.form-actions-row .action-primary {
-    flex: 1;
-    min-width: 200px;
+.training-dashboard .training-map-actions button {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.training-dashboard #map-note {
+    margin-top: 0;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   08. GPS DETAILS
+============================================================ */
+
+.training-dashboard .tracker-meta-strip {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px 18px;
+
+    padding: 13px 15px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard .tracker-meta-strip strong {
+    margin-left: 3px;
+    color: var(--text, #fff5e6);
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   09. TRACKER CONTROLS
+============================================================ */
+
+.training-dashboard .tracker-controls {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+}
+
+.training-dashboard .tracker-controls button {
+    width: 100%;
     min-height: 48px;
+    margin: 0;
+
+    text-align: center;
+    white-space: normal;
+}
+
+.training-dashboard #btn-start-gps {
+    grid-column: 1 / -1;
+    min-height: 52px;
+}
+
+.training-dashboard #btn-pause-gps:not(:disabled) {
+    border-color: rgba(255, 181, 46, 0.4);
+    color: var(--gold-light, #ffd58a);
+}
+
+.training-dashboard #btn-stop-gps:not(:disabled) {
+    border-color: rgba(255, 133, 133, 0.25);
+    color: #ffaaaa;
+}
+
+.training-dashboard #btn-save-gps-run:not(:disabled) {
+    border-color: rgba(145, 223, 173, 0.35);
+    background: rgba(145, 223, 173, 0.07);
+    color: #91dfad;
+}
+
+.training-dashboard #gps-feedback,
+.training-dashboard #form-feedback {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+.training-dashboard #wake-line {
     margin-top: 0;
 }
 
-.session-item--clickable {
+
+/* ============================================================
+   10. SPLIT STATISTICS
+============================================================ */
+
+.training-dashboard .split-section {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.training-dashboard .split-section .card-header {
+    margin-bottom: 0;
+}
+
+.training-dashboard .split-section .goal-meta {
+    margin: 0;
+    line-height: 1.6;
+}
+
+.training-dashboard .split-progress-card {
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(255, 181, 46, 0.2);
+    border-radius: 15px;
+
+    background:
+        linear-gradient(
+            140deg,
+            rgba(255, 101, 0, 0.07),
+            rgba(255, 181, 46, 0.025)
+        );
+}
+
+.training-dashboard .split-progress-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.training-dashboard .split-progress-header strong {
+    color: var(--gold-light, #ffd58a);
+    font-size: 15px;
+}
+
+.training-dashboard .split-progress-header span {
+    color: var(--muted, #aaa39a);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard .split-progress {
+    display: block;
+
+    width: 100%;
+    height: 10px;
+
+    border: none;
+    border-radius: 999px;
+
+    background: #2d2117;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    overflow: hidden;
+}
+
+.training-dashboard .split-progress::-webkit-progress-bar {
+    background: #2d2117;
+    border-radius: 999px;
+}
+
+.training-dashboard .split-progress::-webkit-progress-value {
+    background:
+        linear-gradient(
+            90deg,
+            #ff6500,
+            #ffb52e
+        );
+
+    border-radius: 999px;
+    transition: width 0.25s ease;
+}
+
+.training-dashboard .split-progress::-moz-progress-bar {
+    background:
+        linear-gradient(
+            90deg,
+            #ff6500,
+            #ffb52e
+        );
+
+    border-radius: 999px;
+}
+
+.training-dashboard .split-progress-meta {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px 16px;
+
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.training-dashboard .split-progress-meta strong {
+    margin-left: 3px;
+    color: var(--text, #fff5e6);
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard #live-splits-warning {
+    padding: 10px 12px;
+
+    border-left: 3px solid #ffb52e;
+    border-radius: 5px;
+
+    background: rgba(255, 181, 46, 0.06);
+    color: #e8bc75;
+}
+
+
+/* ============================================================
+   11. SPLIT TABLES
+============================================================ */
+
+.training-dashboard .split-table-wrapper {
+    width: 100%;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 13px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #74502b #171411;
+}
+
+.training-dashboard .split-table {
+    width: 100%;
+    min-width: 500px;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    color: var(--text, #fff5e6);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard .split-table th,
+.training-dashboard .split-table td {
+    padding: 13px 12px;
+    text-align: left;
+    white-space: nowrap;
+}
+
+.training-dashboard .split-table th {
+    background: #211910;
+    color: var(--gold-light, #ffd58a);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+}
+
+.training-dashboard .split-table td {
+    border-top: 1px solid var(--line, #382a1e);
+}
+
+.training-dashboard .split-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.training-dashboard .split-table tbody tr:hover {
+    background: rgba(255, 181, 46, 0.045);
+}
+
+.training-dashboard .split-table td:nth-child(4) {
+    color: var(--gold-light, #ffd58a);
+    font-weight: 700;
+}
+
+
+/* ============================================================
+   12. AI TRAINING CARD
+============================================================ */
+
+.training-dashboard .training-ai-card {
+    border-color: rgba(255, 181, 46, 0.22);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 101, 0, 0.11),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #19140e,
+            #0e0d0c
+        );
+}
+
+.training-dashboard .training-ai-card .goal-meta {
+    margin: 8px 0 0;
+    line-height: 1.7;
+}
+
+.training-dashboard .training-ai-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-top: 18px;
+}
+
+.training-dashboard #training-ai-status {
+    white-space: normal;
+    text-align: center;
+}
+
+
+/* ============================================================
+   13. MANUAL TRAINING DRAWER
+============================================================ */
+
+.training-dashboard .manual-trigger-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.training-dashboard .manual-trigger-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+
+    padding: 18px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 15px;
+
+    background: var(--surface, #151210);
+}
+
+.training-dashboard .manual-trigger-bar h2 {
+    margin: 0 0 6px;
+
+    color: var(--text, #fff5e6);
+
+    font-size: 18px;
+    line-height: 1.35;
+    font-weight: 800;
+}
+
+.training-dashboard .manual-trigger-bar .section-note {
+    display: block;
+    line-height: 1.5;
+}
+
+.training-dashboard .manual-trigger-bar button {
+    flex-shrink: 0;
+}
+
+.training-dashboard .manual-drawer {
+    padding: 24px;
+}
+
+.training-dashboard .training-form {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.training-dashboard .training-form .field-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.training-dashboard .training-form .field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+
+    min-width: 0;
+}
+
+.training-dashboard .training-form .field--full {
+    grid-column: 1 / -1;
+}
+
+.training-dashboard .training-form label {
+    color: var(--text, #fff5e6);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.training-dashboard .training-form input,
+.training-dashboard .training-form select,
+.training-dashboard .training-form textarea {
+    width: 100%;
+    min-width: 0;
+    min-height: 46px;
+
+    padding: 12px 14px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 11px;
+
+    background: var(--panel, #171411);
+    color: var(--text, #fff5e6);
+
+    font: inherit;
+    font-size: 14px;
+
+    color-scheme: dark;
+}
+
+.training-dashboard .training-form textarea {
+    min-height: 100px;
+    resize: vertical;
+}
+
+.training-dashboard .training-form input::placeholder,
+.training-dashboard .training-form textarea::placeholder {
+    color: var(--muted, #aaa39a);
+    opacity: 0.7;
+}
+
+.training-dashboard .training-form input:focus,
+.training-dashboard .training-form select:focus,
+.training-dashboard .training-form textarea:focus {
+    outline: none;
+
+    border-color: rgba(255, 181, 46, 0.7);
+
+    box-shadow:
+        0 0 0 3px rgba(255, 181, 46, 0.08);
+}
+
+.training-dashboard .training-form input[readonly] {
+    color: var(--gold-light, #ffd58a);
+    background: rgba(255, 181, 46, 0.035);
+    cursor: default;
+}
+
+.training-dashboard .training-form .form-actions-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.training-dashboard .training-form .form-actions-row button {
+    flex: 1 1 150px;
+    min-height: 46px;
+    margin: 0;
+}
+
+
+/* ============================================================
+   14. SELECTED TRAINING DETAILS
+============================================================ */
+
+.training-dashboard #selected-session-section {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+
+    scroll-margin-top: 100px;
+}
+
+.training-dashboard #selected-session-card {
+    overflow-wrap: anywhere;
+}
+
+.training-dashboard .selected-session-title {
+    margin: 0 0 8px;
+
+    font-size: 21px;
+    font-weight: 800;
+    color: var(--text, #fff5e6);
+}
+
+.training-dashboard .selected-session-meta {
+    color: var(--muted, #aaa39a);
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.training-dashboard .selected-session-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.training-dashboard .selected-session-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 14px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.training-dashboard .selected-session-stat span {
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+}
+
+.training-dashboard .selected-session-stat strong {
+    color: var(--gold-light, #ffd58a);
+    font-size: 18px;
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard .selected-session-notes {
+    margin-top: 16px;
+
+    color: var(--muted, #aaa39a);
+    font-size: 13px;
+    line-height: 1.6;
+
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   15. SAVED SPLITS AND GPS ROUTE
+============================================================ */
+
+.training-dashboard .saved-splits-card,
+.training-dashboard .saved-route-card {
+    min-width: 0;
+}
+
+.training-dashboard .saved-route-card .card-header {
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.training-dashboard .saved-route-card .card-header button {
+    min-height: 40px;
+    font-size: 13px;
+}
+
+.training-dashboard #history-map-wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    margin-top: 16px;
+}
+
+.training-dashboard .history-map {
+    height: 340px;
+}
+
+
+/* ============================================================
+   16. TRAINING HISTORY
+============================================================ */
+
+.training-dashboard #all-sessions-list {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    margin: 0;
+    padding: 0;
+
+    list-style: none;
+}
+
+.training-dashboard #all-sessions-list li {
+    min-width: 0;
+}
+
+.training-dashboard .session-list-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+
+    width: 100%;
+    padding: 14px 16px;
+
+    border: 1px solid var(--line, #382a1e);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+    color: var(--text, #fff5e6);
+
+    text-align: left;
+    font: inherit;
+
     cursor: pointer;
+
     transition:
         border-color 0.2s,
-        background-color 0.2s,
-        transform 0.2s;
+        background-color 0.2s;
 }
 
-.session-item--clickable:hover,
-.session-item--clickable:focus-visible {
-    border-color: rgba(255, 181, 46, 0.45);
-    background: var(--surface);
-    transform: translateY(-1px);
-    outline: none;
+.training-dashboard .session-list-item:hover {
+    background: rgba(255, 181, 46, 0.045);
+    border-color: rgba(255, 181, 46, 0.4);
 }
 
-@media (max-width: 780px) {
-    .belgrade-map {
-        height: 290px;
+.training-dashboard .session-list-item:focus-visible {
+    outline: 2px solid var(--gold, #ffb52e);
+    outline-offset: 2px;
+}
+
+.training-dashboard .session-list-item.is-selected {
+    border-color: rgba(255, 181, 46, 0.5);
+    background: rgba(255, 101, 0, 0.07);
+}
+
+.training-dashboard .session-list-item__main {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+
+    min-width: 0;
+}
+
+.training-dashboard .session-list-item__title {
+    color: var(--text, #fff5e6);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.training-dashboard .session-list-item__meta {
+    color: var(--muted, #aaa39a);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+.training-dashboard .session-list-item__stats {
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 5px;
+
+    color: var(--gold-light, #ffd58a);
+
+    font-size: 13px;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+}
+
+.training-dashboard .session-demo-label {
+    color: #9fdcff;
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.training-dashboard .load-more-button {
+    display: block;
+
+    width: 100%;
+    min-height: 44px;
+    margin-top: 16px;
+}
+
+
+/* ============================================================
+   17. TABLET
+============================================================ */
+
+@media (max-width: 950px) {
+
+    .training-dashboard .training-stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .manual-trigger-bar {
+    .training-dashboard .training-stats-grid .stat-value {
+        font-size: 25px;
+    }
+
+}
+
+
+/* ============================================================
+   18. MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .training-dashboard #training-content {
+        gap: 16px;
+    }
+
+    .training-dashboard .dash-card {
+        padding: 16px;
+        border-radius: 16px;
+    }
+
+    .training-dashboard .training-hero {
+        padding: 20px;
+    }
+
+    .training-dashboard .training-hero__actions,
+    .training-dashboard .training-ai-actions {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .training-dashboard .training-stats-grid {
+        gap: 9px;
+    }
+
+    .training-dashboard .training-stats-grid .stat-card {
+        min-height: 110px;
+        padding: 13px;
+    }
+
+    .training-dashboard .training-stats-grid .stat-value {
+        font-size: clamp(19px, 5.6vw, 24px);
+    }
+
+    .training-dashboard .training-stats-grid .stat-label {
+        font-size: 12px;
+    }
+
+    .training-dashboard .training-stats-grid .stat-sub {
+        font-size: 11px;
+    }
+
+    .training-dashboard .tracker-section {
+        gap: 13px;
+    }
+
+    .training-dashboard .belgrade-map {
+        height: 310px;
+    }
+
+    .training-dashboard .history-map {
+        height: 280px;
+    }
+
+    .training-dashboard .training-map-actions {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .training-dashboard .training-map-actions button {
+        padding: 9px;
+        white-space: normal;
+    }
+
+    .training-dashboard .tracker-controls {
+        gap: 8px;
+    }
+
+    .training-dashboard .tracker-controls button {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .training-dashboard .tracker-meta-strip {
+        gap: 8px 12px;
+        padding: 12px;
+        font-size: 11px;
+    }
+
+    .training-dashboard .split-progress-card {
+        padding: 13px;
+    }
+
+    .training-dashboard .split-progress-meta {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .training-dashboard .split-table th,
+    .training-dashboard .split-table td {
+        padding: 11px 9px;
+    }
+
+    .training-dashboard .manual-trigger-bar {
         flex-direction: column;
         align-items: stretch;
+
+        gap: 12px;
+        padding: 15px;
     }
 
-    .training-form .field-grid {
-        grid-template-columns: 1fr;
+    .training-dashboard .manual-trigger-bar button {
+        width: 100%;
     }
+
+    .training-dashboard .training-form .field-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 13px;
+    }
+
+    .training-dashboard .training-form input,
+    .training-dashboard .training-form select,
+    .training-dashboard .training-form textarea {
+        font-size: 16px;
+    }
+
+    .training-dashboard .training-form .form-actions-row {
+        flex-direction: column;
+    }
+
+    .training-dashboard .training-form .form-actions-row button {
+        flex: none;
+        width: 100%;
+    }
+
+    .training-dashboard .selected-session-grid {
+        gap: 8px;
+    }
+
+    .training-dashboard .selected-session-stat {
+        padding: 11px;
+    }
+
+    .training-dashboard .selected-session-stat strong {
+        font-size: 16px;
+    }
+
+    .training-dashboard .session-list-item {
+        padding: 12px;
+        gap: 10px;
+    }
+
+}
+
+
+/* ============================================================
+   19. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 360px) {
+
+    .training-dashboard .tracker-controls {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .training-dashboard .training-map-actions {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    .training-dashboard .training-stats-grid .stat-value {
+        font-size: 18px;
+    }
+
+    .training-dashboard .belgrade-map {
+        height: 270px;
+    }
+
+    .training-dashboard .session-list-item {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .training-dashboard .session-list-item__stats {
+        align-items: flex-start;
+    }
+
+}
+
+
+/* ============================================================
+   20. ACCESSIBILITY
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .training-dashboard *,
+    .training-dashboard *::before,
+    .training-dashboard *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }
