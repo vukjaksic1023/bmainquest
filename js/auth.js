@@ -1,4 +1,3 @@
-
 "use strict";
 
 const $ = (id) => document.getElementById(id);
@@ -79,11 +78,11 @@ function setMode(nextMode) {
 
     password.type = "password";
 
-    $("toggle-password").textContent = "Show";
+    $("toggle-password").textContent = "Prikaži";
 
     $("toggle-password").setAttribute(
         "aria-label",
-        "Show password"
+        "Prikaži lozinku"
     );
 
     $("toggle-password").setAttribute(
@@ -92,24 +91,24 @@ function setMode(nextMode) {
     );
 
     $("form-title").textContent = signup
-        ? "Start your journey."
-        : "Welcome back.";
+        ? "Započni svoje putovanje."
+        : "Dobro došao ponovo.";
 
     $("form-description").textContent = signup
-        ? "Create your account and take the first step."
-        : "Log in to continue your running journey.";
+        ? "Napravi nalog i napravi prvi korak."
+        : "Prijavi se i nastavi svoj put do cilja.";
 
     $("switch-label").textContent = signup
-        ? "Already a member?"
-        : "New to BMainQuest?";
+        ? "Već imaš nalog?"
+        : "Novi si na BMainQuest-u?";
 
     switchMode.textContent = signup
-        ? "Log in"
-        : "Create an account";
+        ? "Prijavi se"
+        : "Napravi nalog";
 
     submit.textContent = signup
-        ? "Create account →"
-        : "Log in →";
+        ? "Napravi nalog →"
+        : "Prijavi se →";
 
     showStatus("");
 
@@ -130,10 +129,10 @@ function setBusy(value) {
     form.setAttribute("aria-busy", String(value));
 
     submit.textContent = value
-        ? "Please wait…"
+        ? "Učitavanje…"
         : mode === "signup"
-            ? "Create account →"
-            : "Log in →";
+            ? "Napravi nalog →"
+            : "Prijavi se →";
 
 }
 
@@ -172,12 +171,12 @@ $("toggle-password").addEventListener("click", () => {
         : "password";
 
     $("toggle-password").textContent = visible
-        ? "Hide"
-        : "Show";
+        ? "Sakrij"
+        : "Prikaži";
 
     $("toggle-password").setAttribute(
         "aria-label",
-        visible ? "Hide password" : "Show password"
+        visible ? "Sakrij lozinku" : "Prikaži lozinku"
     );
 
     $("toggle-password").setAttribute(
@@ -205,27 +204,27 @@ function friendlyError(error) {
 
         case "invalid_credentials":
 
-            return "Incorrect email or password.";
+            return "Netačna imejl adresa ili lozinka.";
 
         case "email_not_confirmed":
 
-            return "Please confirm your email before logging in.";
+            return "Potvrdi svoju imejl adresu pre prijavljivanja.";
 
         case "over_email_send_rate_limit":
 
-            return "Too many email requests. Please try again later.";
+            return "Previše zahteva za slanje imejlova. Pokušaj ponovo kasnije.";
 
         case "weak_password":
 
-            return "Choose a stronger password.";
+            return "Izaberi sigurniju lozinku.";
 
         case "user_already_exists":
 
-            return "Unable to create this account. Try logging in.";
+            return "Nije moguće kreirati ovaj nalog. Pokušaj da se prijaviš.";
 
         default:
 
-            return "Unable to complete the request. Please check your connection and try again.";
+            return "Nije moguće izvršiti zahtev. Proveri internet vezu i pokušaj ponovo.";
 
     }
 
@@ -245,7 +244,7 @@ form.addEventListener("submit", async (event) => {
     if (!db) {
 
         showStatus(
-            "Authentication is not configured yet. Add your Supabase URL and public key to js/config.js.",
+            "Autentifikacija još nije podešena. Dodaj Supabase URL i javni ključ u js/config.js.",
             "error"
         );
 
@@ -260,7 +259,7 @@ form.addEventListener("submit", async (event) => {
 
     if (signup && !fullName.value.trim()) {
 
-        showStatus("Please enter your name.", "error");
+        showStatus("Unesi svoje ime i prezime.", "error");
 
         return;
 
@@ -268,7 +267,7 @@ form.addEventListener("submit", async (event) => {
 
     if (signup && pass !== confirmPassword.value) {
 
-        showStatus("Passwords do not match.", "error");
+        showStatus("Lozinke se ne podudaraju.", "error");
 
         return;
 
@@ -320,7 +319,7 @@ form.addEventListener("submit", async (event) => {
             setMode("login");
 
             showStatus(
-                "If registration is available for this address, check your inbox for a confirmation link. Then log in.",
+                "Ako je registracija dostupna za ovu adresu, proveri svoje prijemno sanduče i potvrdi imejl adresu putem poslatog linka. Zatim se prijavi.",
                 "success"
             );
 
