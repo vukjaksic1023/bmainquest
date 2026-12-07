@@ -467,6 +467,7 @@ async function loadDashboard() {
                     .from("training_sessions")
                     .select("id, started_at, distance_m, duration_sec, training_type")
                     .eq("user_id", user.id)
+                    .in("source", ["gps", "manual"])
                     .order("started_at", { ascending: false }),
                 []
             ),
