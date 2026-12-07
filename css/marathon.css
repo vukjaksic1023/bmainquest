@@ -1,25 +1,7 @@
 /* ============================================================
    BMAINQUEST - LUNAR ECLIPSE
-   MARATHON PAGE STYLESHEET (css/marathon.css)
-
-   Loaded after css/style.css (global variables, buttons,
-   status messages) and the Leaflet stylesheet.
-
-   CONTENTS:
-
-   01. SHARED NAVIGATION (same as other pages)
-   02. PAGE LAYOUT
-   03. SHARED CARDS AND ELEMENTS
-   04. NOTICE BANNERS
-   05. RACE HEADER
-   06. PROGRESS AND METRICS
-   07. CONTROLS
-   08. SUMMARY
-   09. AI COACH
-   10. MAP
-   11. WATER STATIONS
-   12. ACCOUNT FOOTER
-   13. TABLET AND MOBILE
+   MARATHON PAGE STYLESHEET
+   BASE STYLES - SECTIONS 01-13
 ============================================================ */
 
 .marathon-layout,
@@ -43,9 +25,12 @@
     top: 0;
     z-index: 1000;
     width: 100%;
+
     background: rgba(14, 13, 12, 0.94);
+
     backdrop-filter: blur(12px);
     -webkit-backdrop-filter: blur(12px);
+
     border-bottom: 1px solid var(--line);
 }
 
@@ -54,7 +39,9 @@
     align-items: center;
     justify-content: space-between;
     gap: 20px;
+
     max-width: 1120px;
+
     margin: 0 auto;
     padding: 12px 24px;
 }
@@ -67,19 +54,25 @@
 
 .app-nav__link {
     position: relative;
+
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 8px;
+
     padding: 9px 14px;
+
     border: 1px solid transparent;
     border-radius: 12px;
+
     color: var(--muted);
+
     font-size: 14px;
     font-weight: 700;
     line-height: 1.2;
     letter-spacing: -0.01em;
     white-space: nowrap;
+
     transition:
         color 0.2s,
         background-color 0.2s,
@@ -89,30 +82,39 @@
 
 .app-nav__icon {
     display: block;
+
     width: 18px;
     height: 18px;
+
     min-width: 18px;
     min-height: 18px;
+
     max-width: 18px;
     max-height: 18px;
+
     flex: 0 0 18px;
 }
 
 .app-nav__link:hover {
     color: var(--text);
+
     background: var(--surface);
+
     border-color: var(--line);
 }
 
 .app-nav__link.active,
 .app-nav__link[aria-current="page"] {
     color: var(--gold-light);
+
     background: linear-gradient(
         135deg,
         rgba(255, 101, 0, 0.16),
         rgba(255, 181, 46, 0.08)
     );
+
     border-color: rgba(255, 181, 46, 0.35);
+
     box-shadow: 0 0 20px rgba(255, 101, 0, 0.12);
 }
 
@@ -129,7 +131,9 @@
 .marathon-layout {
     min-height: calc(100vh - 68px);
     min-height: calc(100svh - 68px);
+
     padding: 28px 24px 48px;
+
     background:
         radial-gradient(
             ellipse at 50% 0%,
@@ -142,38 +146,46 @@
 .marathon-page {
     width: 100%;
     max-width: 1120px;
+    min-width: 0;
+
     margin: 0 auto;
 }
 
-#marathon-content {
+.marathon-page #marathon-content {
     display: grid;
-    grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
-    grid-auto-flow: row dense;
+
+    grid-template-columns: minmax(0, 1fr);
+    grid-auto-flow: row;
+
     gap: 20px;
+
     align-items: start;
+
     animation: appear 0.45s ease-out;
 }
 
-/* Full-width rows */
+.marathon-page #marathon-content > * {
+    min-width: 0;
+}
+
+.marathon-page [hidden] {
+    display: none !important;
+}
+
 .notice-banner,
 .race-hero,
+.strategy-card,
+.progress-card,
 .metrics-grid,
+.control-card,
+.coach-card,
+.marathon-splits-card,
 .summary-card,
 .map-card,
+.stations-card,
 .page-note,
 .account-bar {
     grid-column: 1 / -1;
-}
-
-/* Two-column row: progress | controls, then coach | stations */
-.progress-card,
-.coach-card {
-    grid-column: 1;
-}
-
-.control-card,
-.stations-card {
-    grid-column: 2;
 }
 
 
@@ -183,14 +195,18 @@
 
 .dash-card {
     min-width: 0;
+
     padding: 24px;
+
     border: 1px solid var(--line);
     border-radius: 20px;
+
     background: linear-gradient(
         155deg,
         #181410,
         #0e0d0c
     );
+
     box-shadow: 0 14px 40px rgba(0, 0, 0, 0.28);
 }
 
@@ -199,13 +215,17 @@
     align-items: center;
     justify-content: space-between;
     flex-wrap: wrap;
+
     gap: 8px 12px;
+
     margin-bottom: 14px;
 }
 
 .card-header h2 {
     margin: 0;
+
     color: var(--text);
+
     font-size: 19px;
     font-weight: 800;
     letter-spacing: -0.02em;
@@ -214,29 +234,40 @@
 .card-kicker,
 .eyebrow {
     display: inline-block;
+
     color: var(--gold);
+
     font-size: 12px;
     font-weight: 800;
     letter-spacing: 0.08em;
+
     text-transform: uppercase;
 }
 
 .badge {
     display: inline-flex;
     align-items: center;
+
     padding: 5px 11px;
+
     border: 1px solid rgba(255, 181, 46, 0.28);
     border-radius: 999px;
+
     background: rgba(255, 101, 0, 0.10);
+
     color: var(--gold-light);
+
     font-size: 12px;
     font-weight: 700;
+
     white-space: nowrap;
 }
 
 .badge.is-ready {
     border-color: rgba(145, 223, 173, 0.35);
+
     background: rgba(145, 223, 173, 0.08);
+
     color: var(--success);
 }
 
@@ -244,16 +275,25 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
+
     gap: 8px;
+
     min-height: 46px;
+
     padding: 11px 18px;
+
     border: 1px solid var(--line);
     border-radius: 13px;
+
     background: var(--surface);
+
     color: var(--text);
+
     font-size: 14px;
     font-weight: 700;
+
     text-align: center;
+
     transition:
         background-color 0.2s,
         border-color 0.2s,
@@ -262,32 +302,67 @@
 
 .btn-secondary:hover:not(:disabled) {
     background: var(--surface-hover);
+
     border-color: rgba(255, 181, 46, 0.40);
+
     transform: translateY(-1px);
 }
 
 .btn-secondary:disabled {
+    opacity: 0.5;
+
+    cursor: not-allowed;
+}
+
+.text-button {
+    width: auto;
+    margin: 0;
+    padding: 6px 0;
+
+    border: 0;
+
+    background: transparent;
+
+    color: var(--gold-light);
+
+    font-size: 13px;
+    font-weight: 700;
+
+    cursor: pointer;
+}
+
+.text-button:hover:not(:disabled) {
+    color: var(--accent);
+}
+
+.text-button:disabled {
     opacity: 0.5;
     cursor: not-allowed;
 }
 
 .section-note {
     color: var(--muted);
+
     font-size: 13px;
 }
 
 .field-label {
     display: block;
+
     margin-bottom: 7px;
     padding: 0;
+
     color: var(--text);
+
     font-size: 13px;
     font-weight: 700;
 }
 
 .field-hint {
     margin: 10px 0 0;
+
     color: var(--muted);
+
     font-size: 12px;
     line-height: 1.55;
 }
@@ -298,30 +373,38 @@
 
 .stat-label {
     color: var(--muted);
+
     font-size: 13px;
     font-weight: 700;
 }
 
 .stat-value {
     color: var(--text);
+
     font-size: 26px;
     font-weight: 800;
     letter-spacing: -0.03em;
+
     font-variant-numeric: tabular-nums;
+
     white-space: nowrap;
 }
 
 .stat-sub {
     color: var(--muted);
+
     font-size: 12px;
     line-height: 1.45;
+
     overflow-wrap: anywhere;
 }
 
 .detail-list {
     display: flex;
     flex-direction: column;
+
     gap: 10px;
+
     margin: 0;
 }
 
@@ -329,9 +412,13 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 16px;
+
     padding-top: 10px;
+
     border-top: 1px solid rgba(56, 42, 30, 0.7);
+
     font-size: 14px;
 }
 
@@ -341,17 +428,23 @@
 
 .detail-row dd {
     margin: 0;
+
     color: var(--text);
+
     font-weight: 700;
+
     text-align: right;
     overflow-wrap: anywhere;
 }
 
 .page-note {
     margin: 0;
+
     color: var(--muted);
+
     font-size: 12px;
     line-height: 1.5;
+
     text-align: center;
 }
 
@@ -364,10 +457,14 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 16px;
+
     padding: 18px 22px;
+
     border: 1px solid rgba(255, 181, 46, 0.32);
     border-radius: 18px;
+
     background: linear-gradient(
         135deg,
         rgba(255, 101, 0, 0.14),
@@ -377,6 +474,7 @@
 
 .notice-banner--warn {
     border-color: rgba(255, 133, 133, 0.30);
+
     background: linear-gradient(
         135deg,
         rgba(255, 80, 80, 0.08),
@@ -387,11 +485,13 @@
 .notice-banner__text {
     display: flex;
     flex-direction: column;
+
     gap: 4px;
 }
 
 .notice-banner__text strong {
     color: var(--gold-light);
+
     font-size: 15px;
 }
 
@@ -401,6 +501,7 @@
 
 .notice-banner__text span {
     color: var(--muted);
+
     font-size: 13px;
     line-height: 1.5;
 }
@@ -408,7 +509,9 @@
 .notice-banner__actions {
     display: flex;
     align-items: center;
+
     flex-shrink: 0;
+
     gap: 8px;
 }
 
@@ -423,6 +526,7 @@
 
 .race-hero {
     border-color: rgba(255, 181, 46, 0.22);
+
     background: linear-gradient(
         145deg,
         #1e160e,
@@ -434,19 +538,24 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     flex-wrap: wrap;
+
     gap: 10px;
 }
 
 .race-hero__badges {
     display: flex;
     flex-wrap: wrap;
+
     gap: 8px;
 }
 
 .race-hero h1 {
     margin: 10px 0 18px;
+
     color: var(--text);
+
     font-size: 34px;
     font-weight: 800;
     line-height: 1.15;
@@ -459,57 +568,83 @@
 
 .race-select {
     width: 100%;
+
     min-height: 46px;
+
     padding: 10px 14px;
+
     border: 1px solid var(--line);
     border-radius: 12px;
+
     background: var(--panel);
+
     color: var(--text);
+
     font: inherit;
     font-size: 14px;
+
     transition:
         border-color 0.2s,
         box-shadow 0.2s;
 }
 
+.race-select option {
+    background: var(--panel, #171411);
+    color: var(--text, #fff5e6);
+}
+
 .race-select:focus-visible {
     outline: none;
+
     border-color: var(--gold);
+
     box-shadow: 0 0 0 3px rgba(255, 181, 46, 0.14);
 }
 
 .race-select:disabled {
     opacity: 0.6;
+
     cursor: not-allowed;
 }
 
 .race-meta {
     margin: 12px 0 0;
+
     color: var(--muted);
+
     font-size: 14px;
     line-height: 1.55;
 }
 
 .race-description {
     margin: 8px 0 0;
+
     color: var(--muted);
+
     font-size: 13px;
     line-height: 1.6;
+
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
 
 .sim-badge {
     border-color: rgba(92, 200, 255, 0.40);
+
     background: rgba(92, 200, 255, 0.10);
+
     color: #9fdcff;
+
     letter-spacing: 0.02em;
 }
 
 #session-badge[data-phase="running"] {
     border-color: rgba(145, 223, 173, 0.40);
+
     background: rgba(145, 223, 173, 0.10);
+
     color: var(--success);
+
     animation: pulse 2.4s ease-in-out infinite;
 }
 
@@ -528,37 +663,49 @@
 
 .progress-card {
     border-color: rgba(255, 181, 46, 0.22);
+
     background:
         radial-gradient(
             ellipse at 100% 0%,
             rgba(255, 101, 0, 0.18),
             transparent 60%
         ),
-        linear-gradient(155deg, #1a130c, #0e0d0c);
+        linear-gradient(
+            155deg,
+            #1a130c,
+            #0e0d0c
+        );
 }
 
 .big-reading {
     display: flex;
     align-items: baseline;
     flex-wrap: wrap;
+
     gap: 4px 10px;
+
     margin: 4px 0 18px;
 }
 
 .big-reading__value {
     background: var(--gradient);
+
     -webkit-background-clip: text;
     background-clip: text;
+
     color: transparent;
+
     font-size: clamp(56px, 11vw, 96px);
     font-weight: 900;
     line-height: 1;
     letter-spacing: -0.05em;
+
     font-variant-numeric: tabular-nums;
 }
 
 .big-reading__unit {
     color: var(--gold-light);
+
     font-size: 20px;
     font-weight: 800;
 }
@@ -566,17 +713,23 @@
 .progress-track {
     width: 100%;
     height: 10px;
+
     overflow: hidden;
+
     border: 1px solid var(--line);
     border-radius: 999px;
+
     background: #231b14;
 }
 
 .progress-fill {
     width: 0%;
     height: 100%;
+
     border-radius: 999px;
+
     background: var(--gradient);
+
     transition: width 0.4s ease-out;
 }
 
@@ -584,29 +737,44 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     flex-wrap: wrap;
+
     gap: 6px 12px;
+
     margin-top: 10px;
+
     color: var(--muted);
+
     font-size: 13px;
+
     font-variant-numeric: tabular-nums;
 }
 
 .metrics-grid {
     display: grid;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
     gap: 16px;
 }
 
 .metric-card {
     display: flex;
     flex-direction: column;
+
     gap: 8px;
+
+    min-width: 0;
+
     padding: 20px;
 }
 
 .metric-card--water {
     border-color: rgba(92, 200, 255, 0.28);
+
+    grid-column: span 2;
 }
 
 .metric-card--water .stat-value {
@@ -620,8 +788,10 @@
 
 .mode-switch {
     min-width: 0;
+
     margin: 0;
     padding: 0;
+
     border: 0;
 }
 
@@ -631,13 +801,18 @@
 
 .mode-switch__options {
     display: grid;
-    grid-template-columns: 1fr 1fr;
+
+    grid-template-columns:
+        repeat(2, minmax(0, 1fr));
+
     gap: 8px;
 }
 
 .mode-option {
     position: relative;
+
     display: block;
+
     cursor: pointer;
 }
 
@@ -647,23 +822,34 @@
 
 .mode-option input {
     position: absolute;
+
     width: 1px;
     height: 1px;
+
     opacity: 0;
 }
 
 .mode-option span {
     display: grid;
+
     place-items: center;
+
     min-height: 46px;
+
     padding: 8px 10px;
+
     border: 1px solid var(--line);
     border-radius: 12px;
+
     background: var(--panel);
+
     color: var(--muted);
+
     font-size: 14px;
     font-weight: 700;
+
     text-align: center;
+
     transition:
         color 0.2s,
         border-color 0.2s,
@@ -672,12 +858,15 @@
 
 .mode-option input:checked + span {
     border-color: rgba(255, 181, 46, 0.45);
+
     background: rgba(255, 101, 0, 0.12);
+
     color: var(--gold-light);
 }
 
 .mode-option input:focus-visible + span {
     outline: 2px solid var(--gold);
+
     outline-offset: 3px;
 }
 
@@ -687,20 +876,29 @@
 
 .control-buttons {
     display: grid;
-    grid-template-columns: 1.4fr 1fr;
+
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+
     gap: 10px;
+
     margin-top: 18px;
 }
 
 .control-buttons .primary {
     margin-top: 0;
+
     min-height: 52px;
 }
 
 .control-main[data-phase="running"] {
     background: var(--surface);
+
     color: var(--gold-light);
+
     border-color: rgba(255, 181, 46, 0.45);
+
     box-shadow: none;
 }
 
@@ -710,33 +908,43 @@
 
 .gps-line {
     margin: 16px 0 0;
+
     padding: 11px 14px;
+
     border: 1px solid var(--line);
     border-radius: 11px;
+
     background: var(--surface);
+
     color: var(--muted);
+
     font-size: 13px;
     line-height: 1.5;
 }
 
 .gps-line[data-tone="ok"] {
     color: var(--success);
+
     border-color: rgba(145, 223, 173, 0.30);
 }
 
 .gps-line[data-tone="warn"] {
     color: var(--gold);
+
     border-color: rgba(255, 181, 46, 0.35);
 }
 
 .gps-line[data-tone="error"] {
     color: var(--error);
+
     border-color: rgba(255, 133, 133, 0.35);
+
     background: rgba(255, 80, 80, 0.05);
 }
 
 .gps-line[data-tone="sim"] {
     color: #9fdcff;
+
     border-color: rgba(92, 200, 255, 0.35);
 }
 
@@ -747,7 +955,11 @@
 
 .summary-card {
     border-color: rgba(255, 181, 46, 0.30);
-    box-shadow: var(--glow), 0 14px 40px rgba(0, 0, 0, 0.28);
+
+    box-shadow:
+        var(--glow),
+        0 14px 40px rgba(0, 0, 0, 0.28);
+
     scroll-margin-top: 90px;
 }
 
@@ -755,13 +967,16 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+
     gap: 12px;
+
     margin-top: 18px;
 }
 
 .summary-actions .primary {
     width: auto;
     min-width: 220px;
+
     margin-top: 0;
 }
 
@@ -776,13 +991,19 @@
 
 .coach-message {
     margin: 0;
+
     padding: 14px 16px;
+
     border-left: 3px solid var(--accent);
     border-radius: 0 12px 12px 0;
+
     background: rgba(255, 101, 0, 0.06);
+
     color: var(--text);
+
     font-size: 15px;
     line-height: 1.6;
+
     white-space: pre-line;
     overflow-wrap: anywhere;
 }
@@ -795,30 +1016,43 @@
 .marathon-map {
     position: relative;
     z-index: 0;
+
     width: 100%;
     height: 440px;
+
     overflow: hidden;
+
     border: 1px solid var(--line);
     border-radius: 16px;
+
     background: #15110e;
 }
 
-/* Dark map tiles that match the Lunar Eclipse theme. */
 .marathon-map .leaflet-tile-pane {
-    filter: invert(1) hue-rotate(180deg) brightness(0.85) contrast(0.9) saturate(0.6);
+    filter:
+        invert(1)
+        hue-rotate(180deg)
+        brightness(0.85)
+        contrast(0.9)
+        saturate(0.6);
 }
 
 .marathon-map.leaflet-container {
     font-family: inherit;
+
     background: #15110e;
 }
 
 .marathon-map .leaflet-control-zoom a {
     width: 40px;
     height: 40px;
+
     line-height: 40px;
+
     background: var(--surface);
+
     color: var(--text);
+
     border-color: var(--line);
 }
 
@@ -828,21 +1062,27 @@
 
 .marathon-map .leaflet-control-attribution {
     background: rgba(14, 13, 12, 0.82);
+
     color: var(--muted);
 }
 
 .marathon-map .leaflet-control-attribution a {
     color: var(--gold-light);
+
     text-decoration: underline;
 }
 
 .marathon-map .leaflet-tooltip {
     border: 1px solid var(--line);
     border-radius: 8px;
+
     background: var(--panel);
+
     color: var(--text);
+
     font-size: 12px;
     font-weight: 700;
+
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
@@ -853,24 +1093,32 @@
 .map-legend {
     display: flex;
     flex-wrap: wrap;
+
     gap: 8px 18px;
+
     margin: 12px 0 0;
     padding: 0;
+
     list-style: none;
+
     color: var(--muted);
+
     font-size: 12px;
 }
 
 .map-legend li {
     display: inline-flex;
     align-items: center;
+
     gap: 7px;
 }
 
 .legend-swatch {
     display: inline-block;
+
     width: 22px;
     height: 4px;
+
     border-radius: 99px;
 }
 
@@ -892,13 +1140,16 @@
 
 .legend-dot {
     display: inline-block;
+
     width: 10px;
     height: 10px;
+
     border-radius: 50%;
 }
 
 .legend-dot--water {
     background: #5cc8ff;
+
     border: 2px solid #0b2533;
 }
 
@@ -909,7 +1160,9 @@
 
 .empty-note {
     margin: 0;
+
     color: var(--muted);
+
     font-size: 14px;
     line-height: 1.6;
 }
@@ -917,51 +1170,70 @@
 .stations-list {
     display: flex;
     flex-direction: column;
+
     gap: 8px;
+
     max-height: 360px;
+
     margin: 0;
     padding: 0;
+
     overflow-y: auto;
+
     list-style: none;
 }
 
 .station-item {
     display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+
+    grid-template-columns:
+        minmax(0, 1fr) auto;
+
     gap: 2px 12px;
+
     padding: 12px 14px;
+
     border: 1px solid var(--line);
     border-radius: 12px;
+
     background: var(--panel);
 }
 
 .station-item__name {
     color: var(--text);
+
     font-size: 14px;
     font-weight: 700;
+
     overflow-wrap: anywhere;
 }
 
 .station-item__km {
     color: #9fdcff;
+
     font-size: 13px;
     font-weight: 700;
+
     white-space: nowrap;
 }
 
 .station-item__status {
     grid-column: 1 / -1;
+
     color: var(--muted);
+
     font-size: 12px;
 }
 
 .station-item[data-phase="next"] {
     border-color: rgba(92, 200, 255, 0.45);
+
     background: rgba(92, 200, 255, 0.06);
 }
 
 .station-item[data-phase="next"] .station-item__status {
     color: #9fdcff;
+
     font-weight: 700;
 }
 
@@ -978,31 +1250,45 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
+
     gap: 16px;
+
     padding: 16px 20px;
+
     border: 1px solid var(--line);
     border-radius: 16px;
+
     background: var(--panel);
 }
 
 .account-email {
     color: var(--muted);
+
     font-size: 13px;
+
     overflow-wrap: anywhere;
 }
 
 .btn-logout {
     display: inline-flex;
     align-items: center;
+
     gap: 8px;
+
     min-height: 42px;
+
     padding: 10px 16px;
+
     border: 1px solid rgba(255, 133, 133, 0.35);
     border-radius: 12px;
+
     background: rgba(255, 80, 80, 0.08);
+
     color: var(--error);
+
     font-size: 14px;
     font-weight: 700;
+
     transition:
         background-color 0.2s,
         border-color 0.2s;
@@ -1010,11 +1296,13 @@
 
 .btn-logout:hover:not(:disabled) {
     background: rgba(255, 80, 80, 0.16);
+
     border-color: rgba(255, 133, 133, 0.55);
 }
 
 .btn-logout:disabled {
     opacity: 0.5;
+
     cursor: not-allowed;
 }
 
@@ -1024,23 +1312,14 @@
 ============================================================ */
 
 @media (max-width: 1050px) {
+
     .marathon-layout {
         padding: 24px;
     }
 
-    #marathon-content {
-        grid-template-columns: minmax(0, 1fr);
-    }
-
-    .progress-card,
-    .coach-card,
-    .control-card,
-    .stations-card {
-        grid-column: 1;
-    }
-
     .metrics-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
     }
 
     .metric-card--water {
@@ -1048,15 +1327,17 @@
     }
 }
 
+
 @media (max-width: 780px) {
+
     body {
-        padding-bottom: calc(76px + env(safe-area-inset-bottom));
+        padding-bottom:
+            calc(76px + env(safe-area-inset-bottom));
     }
 
-    /* backdrop-filter would make the header the containing block
-       of the fixed bottom navigation and pin it to the top. */
     .app-header {
         background: rgba(14, 13, 12, 0.98);
+
         backdrop-filter: none;
         -webkit-backdrop-filter: none;
     }
@@ -1071,27 +1352,45 @@
 
     .app-nav {
         position: fixed;
+
         right: 0;
         bottom: 0;
         left: 0;
+
         z-index: 1001;
+
         display: grid;
-        grid-template-columns: repeat(5, 1fr);
+
+        grid-template-columns:
+            repeat(5, minmax(0, 1fr));
+
         gap: 4px;
-        padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+
+        padding:
+            8px 8px
+            calc(8px + env(safe-area-inset-bottom));
+
         background: rgba(14, 13, 12, 0.96);
+
         backdrop-filter: blur(14px);
         -webkit-backdrop-filter: blur(14px);
+
         border-top: 1px solid var(--line);
+
         box-shadow: 0 -8px 30px rgba(0, 0, 0, 0.45);
     }
 
     .app-nav__link {
         flex-direction: column;
+
         gap: 4px;
+
         min-height: 52px;
+
         padding: 6px 4px;
+
         border-radius: 10px;
+
         font-size: 11px;
         font-weight: 700;
     }
@@ -1099,21 +1398,29 @@
     .app-nav__icon {
         width: 20px;
         height: 20px;
+
         min-width: 20px;
         min-height: 20px;
+
         max-width: 20px;
         max-height: 20px;
+
         flex: 0 0 20px;
     }
 
     .app-nav__link.active::before,
     .app-nav__link[aria-current="page"]::before {
         content: "";
+
         position: absolute;
+
         top: 0;
+
         width: 22px;
         height: 3px;
+
         border-radius: 0 0 4px 4px;
+
         background: var(--gradient);
     }
 
@@ -1121,7 +1428,7 @@
         padding: 18px 16px 32px;
     }
 
-    #marathon-content {
+    .marathon-page #marathon-content {
         gap: 14px;
     }
 
@@ -1131,11 +1438,13 @@
 
     .race-hero h1 {
         font-size: 28px;
+
         margin-bottom: 14px;
     }
 
     .notice-banner {
         flex-direction: column;
+
         align-items: flex-start;
     }
 
@@ -1145,6 +1454,7 @@
 
     .metric-card {
         padding: 14px;
+
         gap: 6px;
     }
 
@@ -1158,37 +1468,53 @@
 
     .summary-actions {
         flex-direction: column;
+
         align-items: stretch;
     }
 
     .summary-actions .primary,
     .summary-actions .btn-secondary {
         width: 100%;
+        min-width: 0;
     }
 }
 
+
 @media (max-width: 480px) {
+
     .account-bar {
         flex-direction: column;
+
         align-items: flex-start;
     }
 
     .control-buttons {
-        grid-template-columns: 1fr;
+        grid-template-columns: minmax(0, 1fr);
     }
 
     .detail-row {
         align-items: flex-start;
     }
+
+    .notice-banner__actions {
+        flex-wrap: wrap;
+    }
+
+    .notice-banner .btn-secondary {
+        max-width: 100%;
+    }
 }
 
+
 @media (max-width: 370px) {
+
     .marathon-layout {
         padding: 16px 12px 28px;
     }
 
     .app-nav {
         gap: 2px;
+
         padding-inline: 4px;
     }
 
@@ -1203,4 +1529,1012 @@
     .stat-value {
         font-size: 20px;
     }
+}
+
+
+/* ============================================================
+   END OF BASE STYLES
+
+   KEEP EXISTING SECTIONS 14-29 BELOW THIS LINE.
+============================================================ */
+
+
+
+
+/* ============================================================
+   14. AI STRATEGY AND SHARED GPS INTEGRATION
+   BMainQuest - Lunar Eclipse
+============================================================ */
+
+.marathon-page [hidden] {
+    display: none !important;
+}
+
+.marathon-page #marathon-content {
+    grid-auto-flow: row;
+    min-width: 0;
+}
+
+.marathon-page .strategy-card,
+.marathon-page .marathon-splits-card {
+    grid-column: 1 / -1;
+    min-width: 0;
+}
+
+.marathon-page .dash-card button:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.marathon-page button:focus-visible,
+.marathon-page input:focus-visible {
+    outline: 2px solid var(--gold, #ffb52e);
+    outline-offset: 3px;
+}
+
+
+/* ============================================================
+   15. AI STRATEGY CARD
+============================================================ */
+
+.marathon-page .strategy-card {
+    border-color: rgba(255, 181, 46, 0.28);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 101, 0, 0.13),
+            transparent 60%
+        ),
+        linear-gradient(
+            145deg,
+            #1e160e,
+            #0e0d0c
+        );
+}
+
+.marathon-page .strategy-card .eyebrow {
+    margin-bottom: 7px;
+}
+
+.marathon-page .strategy-description {
+    margin: 0 0 18px;
+
+    color: var(--muted);
+
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.marathon-page .strategy-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: 16px;
+}
+
+.marathon-page .strategy-actions button {
+    flex: 1 1 190px;
+
+    width: auto;
+    min-height: 48px;
+
+    margin: 0;
+    padding: 12px 16px;
+
+    white-space: normal;
+    text-align: center;
+}
+
+.marathon-page #strategy-feedback {
+    margin: 14px 0 0;
+
+    overflow-wrap: anywhere;
+}
+
+.marathon-page #strategy-badge {
+    white-space: normal;
+    text-align: center;
+}
+
+.marathon-page .strategy-content {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    margin-top: 22px;
+    padding-top: 22px;
+
+    border-top: 1px solid var(--line);
+}
+
+
+/* ============================================================
+   16. STRATEGY OVERVIEW
+============================================================ */
+
+.marathon-page .strategy-overview {
+    display: grid;
+
+    grid-template-columns:
+        repeat(3, minmax(0, 1fr));
+
+    gap: 12px;
+}
+
+.marathon-page .strategy-stat {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 100px;
+
+    padding: 17px;
+
+    border: 1px solid var(--line);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.marathon-page .strategy-stat span {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.marathon-page .strategy-stat strong {
+    color: var(--gold-light);
+
+    font-size: clamp(20px, 3vw, 29px);
+    font-weight: 800;
+
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.marathon-page .strategy-summary {
+    margin: 0;
+
+    padding: 15px 17px;
+
+    border-left: 3px solid var(--gold);
+    border-radius: 0 12px 12px 0;
+
+    background: rgba(255, 181, 46, 0.045);
+
+    color: var(--text);
+
+    font-size: 14px;
+    line-height: 1.7;
+
+    white-space: pre-line;
+    overflow-wrap: anywhere;
+}
+
+.marathon-page .strategy-content .field-hint {
+    margin: 0;
+}
+
+.marathon-page .strategy-content .strategy-actions {
+    margin-top: 0;
+}
+
+
+/* ============================================================
+   17. STRATEGY AND SPLIT TABLES
+============================================================ */
+
+.marathon-page .strategy-table-wrapper,
+.marathon-page .marathon-splits-wrapper {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    overflow-x: auto;
+
+    border: 1px solid var(--line);
+    border-radius: 13px;
+
+    scrollbar-width: thin;
+    scrollbar-color: #74502b #171411;
+}
+
+.marathon-page .strategy-table,
+.marathon-page .marathon-splits-table {
+    width: 100%;
+
+    border-collapse: collapse;
+    border-spacing: 0;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.marathon-page .strategy-table {
+    min-width: 460px;
+}
+
+.marathon-page .marathon-splits-table {
+    min-width: 500px;
+}
+
+.marathon-page .strategy-table th,
+.marathon-page .strategy-table td,
+.marathon-page .marathon-splits-table th,
+.marathon-page .marathon-splits-table td {
+    padding: 13px 14px;
+
+    text-align: left;
+    white-space: nowrap;
+}
+
+.marathon-page .strategy-table th,
+.marathon-page .marathon-splits-table th {
+    background: #211910;
+
+    color: var(--gold-light);
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.marathon-page .strategy-table td,
+.marathon-page .marathon-splits-table td {
+    border-top: 1px solid var(--line);
+}
+
+.marathon-page .strategy-table tbody tr:nth-child(even),
+.marathon-page .marathon-splits-table tbody tr:nth-child(even) {
+    background: rgba(255, 255, 255, 0.018);
+}
+
+.marathon-page .strategy-table tbody tr:hover,
+.marathon-page .marathon-splits-table tbody tr:hover {
+    background: rgba(255, 181, 46, 0.045);
+}
+
+.marathon-page .strategy-table td:nth-child(3),
+.marathon-page .marathon-splits-table td:nth-child(4) {
+    color: var(--gold-light);
+    font-weight: 800;
+}
+
+.marathon-page .strategy-table tr.is-active {
+    background: rgba(255, 101, 0, 0.12);
+}
+
+.marathon-page .strategy-table tr.is-active td:first-child {
+    box-shadow: inset 3px 0 0 var(--accent);
+}
+
+
+/* ============================================================
+   18. EXTENDED RACE METRICS
+============================================================ */
+
+.marathon-page .metrics-grid {
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+}
+
+.marathon-page .metric-card {
+    min-width: 0;
+}
+
+.marathon-page .metric-card .stat-value {
+    white-space: normal;
+    overflow-wrap: anywhere;
+
+    font-variant-numeric: tabular-nums;
+}
+
+.marathon-page .metric-card--water {
+    grid-column: span 2;
+}
+
+.marathon-page #m-gps-distance,
+.marathon-page #m-split-count {
+    color: var(--gold-light);
+}
+
+
+/* ============================================================
+   19. LIVE AI COACH
+============================================================ */
+
+.marathon-page .coach-card {
+    grid-column: 1 / -1;
+
+    min-width: 0;
+
+    border-color: rgba(255, 101, 0, 0.32);
+
+    background:
+        radial-gradient(
+            ellipse at 100% 0%,
+            rgba(255, 101, 0, 0.09),
+            transparent 65%
+        ),
+        linear-gradient(
+            145deg,
+            #181410,
+            #0e0d0c
+        );
+}
+
+.marathon-page .coach-message {
+    min-height: 60px;
+
+    padding: 17px;
+
+    line-height: 1.7;
+}
+
+.marathon-page .coach-live-content {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+
+    margin-top: 20px;
+}
+
+
+/* ============================================================
+   20. ACTIVE STRATEGY SEGMENT
+============================================================ */
+
+.marathon-page .coach-segment {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+
+    padding: 17px;
+
+    border: 1px solid rgba(255, 181, 46, 0.22);
+    border-radius: 13px;
+
+    background: rgba(255, 181, 46, 0.045);
+}
+
+.marathon-page .coach-segment .field-label {
+    margin: 0;
+
+    color: var(--muted);
+
+    font-size: 11px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.marathon-page #coach-segment-name {
+    color: var(--gold-light);
+
+    font-size: 21px;
+    font-weight: 800;
+}
+
+.marathon-page #coach-segment-range {
+    color: var(--muted);
+
+    font-size: 13px;
+
+    font-variant-numeric: tabular-nums;
+}
+
+
+/* ============================================================
+   21. COACH SPEED METRICS
+============================================================ */
+
+.marathon-page .coach-speed-grid {
+    display: grid;
+
+    grid-template-columns:
+        repeat(4, minmax(0, 1fr));
+
+    gap: 10px;
+}
+
+.marathon-page .coach-speed-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 8px;
+
+    min-width: 0;
+    min-height: 92px;
+
+    padding: 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.025);
+}
+
+.marathon-page .coach-speed-card span {
+    color: var(--muted);
+
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.marathon-page .coach-speed-card strong {
+    color: var(--gold-light);
+
+    font-size: clamp(18px, 2.5vw, 26px);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+}
+
+.marathon-page #coach-current-speed {
+    color: var(--text);
+}
+
+
+/* ============================================================
+   22. SPEED COMPARISON METER
+
+   Meter:
+   0%   = stationary
+   50%  = target speed
+   100% = twice the target speed
+============================================================ */
+
+.marathon-page .coach-speed-comparison {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 17px;
+
+    border: 1px solid var(--line);
+    border-radius: 13px;
+
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.marathon-page .coach-comparison-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+
+    font-size: 13px;
+
+    color: var(--muted);
+}
+
+.marathon-page #coach-speed-difference {
+    color: var(--gold-light);
+    font-variant-numeric: tabular-nums;
+}
+
+.marathon-page .coach-meter {
+    position: relative;
+
+    width: 100%;
+    height: 13px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    background: #2d2117;
+}
+
+.marathon-page .coach-meter-fill {
+    position: relative;
+
+    width: 0;
+    height: 100%;
+
+    max-width: 100%;
+
+    border-radius: 999px;
+
+    background: linear-gradient(
+        90deg,
+        #ff6500,
+        #ffb52e
+    );
+
+    transition:
+        width 0.4s ease,
+        background-color 0.2s;
+}
+
+.marathon-page .coach-meter-target {
+    position: absolute;
+
+    top: -4px;
+    bottom: -4px;
+    left: 50%;
+
+    width: 2px;
+
+    border-radius: 2px;
+
+    background: #fff5e6;
+
+    transform: translateX(-50%);
+
+    pointer-events: none;
+}
+
+.marathon-page .coach-meter[data-state="on-target"]
+.coach-meter-fill {
+    background: #91dfad;
+}
+
+.marathon-page .coach-meter[data-state="too-fast"]
+.coach-meter-fill {
+    background: #ff8585;
+}
+
+.marathon-page .coach-meter[data-state="too-slow"]
+.coach-meter-fill {
+    background: #ffb52e;
+}
+
+.marathon-page .coach-meter[data-state="unknown"]
+.coach-meter-fill {
+    background: #82766b;
+}
+
+.marathon-page .coach-meter-labels {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.marathon-page .coach-meter-labels span:nth-child(2) {
+    color: var(--text);
+    text-align: center;
+}
+
+.marathon-page .coach-meter-labels span:last-child {
+    text-align: right;
+}
+
+.marathon-page #coach-next-instruction {
+    margin: 0;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   23. VOICE INSTRUCTIONS
+============================================================ */
+
+.marathon-page .coach-settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+
+    margin-top: 20px;
+    padding-top: 18px;
+
+    border-top: 1px solid var(--line);
+}
+
+.marathon-page .coach-toggle {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.5;
+
+    cursor: pointer;
+}
+
+.marathon-page .coach-toggle input {
+    flex: 0 0 18px;
+
+    width: 18px;
+    height: 18px;
+
+    margin: 1px 0 0;
+
+    accent-color: var(--accent);
+}
+
+.marathon-page .coach-toggle input:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.marathon-page .coach-settings .btn-secondary {
+    min-height: 42px;
+
+    padding: 10px 14px;
+
+    font-size: 13px;
+}
+
+.marathon-page #btn-stop-coach:not(:disabled) {
+    color: #ffaaaa;
+
+    border-color: rgba(255, 133, 133, 0.3);
+}
+
+.marathon-page #coach-voice-status {
+    overflow-wrap: anywhere;
+}
+
+
+/* ============================================================
+   24. MARATHON KILOMETER SPLITS
+============================================================ */
+
+.marathon-page .marathon-splits-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.marathon-page .marathon-splits-card .card-header {
+    margin-bottom: 0;
+}
+
+.marathon-page .marathon-split-progress {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 18px;
+
+    border: 1px solid rgba(255, 181, 46, 0.22);
+    border-radius: 14px;
+
+    background: linear-gradient(
+        145deg,
+        rgba(255, 101, 0, 0.07),
+        rgba(255, 181, 46, 0.025)
+    );
+}
+
+.marathon-page .marathon-split-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.marathon-page .marathon-split-header strong {
+    color: var(--gold-light);
+
+    font-size: 16px;
+    font-weight: 800;
+}
+
+.marathon-page .marathon-split-header span {
+    color: var(--muted);
+
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+}
+
+.marathon-page #marathon-split-progress {
+    display: block;
+
+    width: 100%;
+    height: 10px;
+
+    border: 0;
+    border-radius: 999px;
+
+    background: #2d2117;
+
+    appearance: none;
+    -webkit-appearance: none;
+
+    overflow: hidden;
+}
+
+.marathon-page #marathon-split-progress::-webkit-progress-bar {
+    background: #2d2117;
+    border-radius: 999px;
+}
+
+.marathon-page #marathon-split-progress::-webkit-progress-value {
+    background: linear-gradient(
+        90deg,
+        #ff6500,
+        #ffb52e
+    );
+
+    border-radius: 999px;
+
+    transition: width 0.3s ease;
+}
+
+.marathon-page #marathon-split-progress::-moz-progress-bar {
+    background: linear-gradient(
+        90deg,
+        #ff6500,
+        #ffb52e
+    );
+
+    border-radius: 999px;
+}
+
+.marathon-page .marathon-split-meta {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 8px 16px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.marathon-page .marathon-split-meta strong {
+    color: var(--text);
+
+    font-variant-numeric: tabular-nums;
+}
+
+.marathon-page #marathon-splits-warning {
+    margin: 0;
+
+    padding: 12px 14px;
+
+    border-left: 3px solid #ffb52e;
+    border-radius: 5px;
+
+    background: rgba(255, 181, 46, 0.06);
+
+    color: #e8bc75;
+
+    line-height: 1.6;
+}
+
+
+/* ============================================================
+   25. MAP PRIVACY
+============================================================ */
+
+.marathon-page .marathon-map-privacy {
+    margin-bottom: 15px;
+    padding: 14px 16px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: rgba(255, 181, 46, 0.035);
+}
+
+.marathon-page .marathon-map-privacy .field-hint {
+    margin-top: 8px;
+}
+
+.marathon-page .marathon-map {
+    isolation: isolate;
+
+    background-color: #15110e;
+
+    background-image:
+        linear-gradient(
+            rgba(255, 181, 46, 0.035) 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            rgba(255, 181, 46, 0.035) 1px,
+            transparent 1px
+        );
+
+    background-size: 30px 30px;
+}
+
+
+/* ============================================================
+   26. TABLET
+============================================================ */
+
+@media (max-width: 1050px) {
+
+    .marathon-page .metrics-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .marathon-page .metric-card--water {
+        grid-column: 1 / -1;
+    }
+
+    .marathon-page .coach-speed-grid {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+    }
+
+    .marathon-page .strategy-overview {
+        grid-template-columns:
+            repeat(3, minmax(0, 1fr));
+    }
+
+}
+
+
+/* ============================================================
+   27. MOBILE
+============================================================ */
+
+@media (max-width: 600px) {
+
+    .marathon-page .strategy-card,
+    .marathon-page .coach-card,
+    .marathon-page .marathon-splits-card {
+        padding: 16px;
+    }
+
+    .marathon-page .strategy-description {
+        font-size: 13px;
+    }
+
+    .marathon-page .strategy-actions {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .marathon-page .strategy-actions button {
+        flex: none;
+
+        width: 100%;
+        min-height: 46px;
+    }
+
+    .marathon-page .strategy-overview {
+        grid-template-columns:
+            repeat(2, minmax(0, 1fr));
+
+        gap: 8px;
+    }
+
+    .marathon-page .strategy-stat:last-child {
+        grid-column: 1 / -1;
+    }
+
+    .marathon-page .strategy-stat {
+        min-height: 85px;
+        padding: 12px;
+    }
+
+    .marathon-page .strategy-stat strong {
+        font-size: 21px;
+    }
+
+    .marathon-page .strategy-summary {
+        padding: 12px;
+
+        font-size: 13px;
+    }
+
+    .marathon-page .strategy-table th,
+    .marathon-page .strategy-table td,
+    .marathon-page .marathon-splits-table th,
+    .marathon-page .marathon-splits-table td {
+        padding: 11px 10px;
+    }
+
+    .marathon-page .coach-speed-grid {
+        gap: 8px;
+    }
+
+    .marathon-page .coach-speed-card {
+        padding: 12px;
+        min-height: 85px;
+    }
+
+    .marathon-page .coach-speed-card strong {
+        font-size: clamp(18px, 5.5vw, 24px);
+    }
+
+    .marathon-page .coach-speed-comparison {
+        padding: 12px;
+    }
+
+    .marathon-page .coach-segment {
+        padding: 13px;
+    }
+
+    .marathon-page .coach-settings {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .marathon-page .coach-settings button {
+        width: 100%;
+    }
+
+    .marathon-page .marathon-split-progress {
+        padding: 13px;
+    }
+
+    .marathon-page .marathon-split-meta {
+        flex-direction: column;
+        gap: 6px;
+    }
+
+    .marathon-page .marathon-map-privacy {
+        padding: 12px;
+    }
+
+}
+
+
+/* ============================================================
+   28. SMALL MOBILE
+============================================================ */
+
+@media (max-width: 370px) {
+
+    .marathon-page .metrics-grid {
+        grid-template-columns:
+            minmax(0, 1fr);
+    }
+
+    .marathon-page .coach-speed-card strong {
+        font-size: 18px;
+    }
+
+    .marathon-page .strategy-stat strong {
+        font-size: 19px;
+    }
+
+    .marathon-page .coach-comparison-header {
+        font-size: 12px;
+    }
+
+}
+
+
+/* ============================================================
+   29. REDUCED MOTION
+============================================================ */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .marathon-page,
+    .marathon-page *,
+    .marathon-page *::before,
+    .marathon-page *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
 }
